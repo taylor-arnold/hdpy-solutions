@@ -1,0 +1,19 @@
+[
+  {
+    "objectID": "notebook07a.html",
+    "href": "notebook07a.html",
+    "title": "Humanities Data in Python: Notebooks",
+    "section": "",
+    "text": "1 + 1\n\n2\n\n\nJust seeing if this works!"
+  },
+  {
+    "objectID": "notebook01a.html",
+    "href": "notebook01a.html",
+    "title": "Humanities Data in Python: Notebooks",
+    "section": "",
+    "text": "This is the first notebook that we will be using this semester. The idea is just to have something to show (hopefully!) how easy it is to get up and running in Python using Colab. Anyone can open this file and see the code. In order to run it, you’ll need to be signed into a Google account.\nIn the cell below, run the expression below to get some simple math done in Python:\n\n1 + 1\n\n2\n\n\nChange the result above to see how you can use Python as a fancy calculator. Note that you are only changing your local copy of the script, not the global one that we have for the class.\nWe can also save values in variables to use them later:\n\nmynum = 3 + 5\n\nIf we use the variable again, Python will replace the value we had previously:\n\nmynum + 1\n\n9\n\n\nPython also has a number of built-in functions that take zero or more arguments and return new values. Learning how they work is important for our future work. Let’s see a simple example using round, which takes a number and rounds it to the nearest integer:\n\nround(3.14159)\n\n3\n\n\nFunctions often have additional arguments. For example, round takes an optional second parameter giving the number of digits to round to. Notice what this does:\n\nround(3.14159, 2)\n\n3.14\n\n\nIn addition to defining the arguments by their position in the function, we can also indicate their names. For example, notice that this does the same thing as above:\n\nround(number=3.14159, ndigits=2)\n\n3.14\n\n\nA benefit of named arguments is that we can provide them in any order:\n\nround(ndigits=2, number=3.14159)\n\n3.14\n\n\nWhile some functions exist at the start of our Python sessions, others need to be loaded through additional modules. Here is the code to load the popular numpy module.\n\nimport numpy as np\n\nOnce we have a module loaded, we can call functions from within it using the module name followed by a dot and the function name. For example, here is how we generate a random sample of 5 numbers (try running it multiple times).\n\nnp.random.random(5)\n\narray([0.11749725, 0.19135945, 0.89182191, 0.65756327, 0.9114923 ])\n\n\nDon’t worry about the specifics. We just want to start seeing what it looks like to run Python code. You’ll get more details in the readings in the next few classes and it will quickly all become second nature!",
+    "crumbs": [
+      "notebook01a.html"
+    ]
+  }
+]

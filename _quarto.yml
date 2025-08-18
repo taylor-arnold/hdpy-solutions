@@ -1,0 +1,21 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - "*.qmd"
+
+website:
+  title: "Humanities Data in Python: Notebooks"
+  sidebar:
+    style: docked
+    search: true
+    contents:
+      - notebook01a.qmd
+
+format:
+  html:
+    self-contained: false
+
+execute:
+  echo: true
+  eval: true
