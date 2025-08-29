@@ -10,7 +10,10 @@ website:
     style: docked
     search: true
     contents:
-      - notebook01a.qmd
+      - file: notebook01a.qmd
+        text: notebook01a.qmd
+      - file: notebook01b.qmd
+        text: notebook01b.qmd
 
 format:
   html:
