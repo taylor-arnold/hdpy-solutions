@@ -1,0 +1,24 @@
+We will start by importing the numpy and pandas modules, which will need for
+most of the notebooks. They should already be available in Colab.
+
+```{python}
+#| tags: [noclear]
+import pandas as pd
+import numpy as np
+from plotnine import *
+```
+
+
+```{python}
+#| tags: [noclear]
+ubase = "https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"
+```
+
+
+```{python}
+#| tags: [noclear]
+food = pd.read_csv(ubase + "data/food.csv")
+food
+```
+
+
