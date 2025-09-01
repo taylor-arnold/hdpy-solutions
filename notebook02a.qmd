@@ -1,5 +1,7 @@
-We will start by importing the numpy and pandas modules, which will need for
-most of the notebooks. They should already be available in Colab.
+We will start by importing the numpy, pandas, and plotnine modules, which
+we will need for most of the notebooks. They should already be available in
+Colab. Note that we load all of the functions from plotnine by default, so there
+is no need to start the functions with a prefix.
 
 ```{python}
 #| tags: [noclear]
@@ -8,17 +10,76 @@ import numpy as np
 from plotnine import *
 ```
 
+Next, we'll set a clean, minimal theme for all our plots. This theme removes unnecessary visual clutter and helps focus attention on the data itself.
+
+```{python}
+#| tags: [noclear]
+theme_set(theme_minimal())
+```
+
+We'll define a base URL for accessing our datasets. This makes it easier to load multiple datasets from the same repository without repeating the full URL each time.
 
 ```{python}
 #| tags: [noclear]
 ubase = "https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"
 ```
 
+## Exploring Food Nutrition Data
+
+Now load the `food.csv` dataset containing nutritional information about various food items. Understanding the structure and contents of our data is always the first step in any data analysis project. Load the dataset using the code format we had last time. 
 
 ```{python}
-#| tags: [noclear]
 food = pd.read_csv(ubase + "data/food.csv")
 food
 ```
 
+Using the `describe` method to understand the columns in the dataset.
 
+```{python}
+food.describe()
+```
+
+## Basic Scatter Plots for Exploring Relationships
+
+Scatter plots are one of the most fundamental tools for exploring relationships between two continuous variables. Let's start by examining how sugar and fiber content relate to each other in our food dataset. This can help us understand whether foods high in sugar tend to be low in fiber, or if there are other interesting patterns.
+
+```{python}
+(ggplot(food) +
+   geom_point(aes('sugar', 'fiber')))
+```
+
+Create another scatter plot to explore the relationship between saturated fat and total fat. Since saturated fat is a component of total fat, we might expect to see a strong positive relationship. This type of analysis helps us understand the composition of foods and identify any outliers.
+
+```{python}
+(ggplot(food) +
+   geom_point(aes('sat_fat', 'total_fat')))
+```
+
+## Using Segments to Show Differences
+
+Sometimes we want to visualize the difference or range between two related variables. Line segments can effectively show this relationship. Here, we'll create segments that span from saturated fat to total fat values for each food, positioned along the calorie axis (x-axis). This visualization helps us see both the absolute fat content and the proportion that is saturated for foods with different calorie levels.
+
+```{python}
+(ggplot(food) +
+   geom_segment(aes('calories', 'sat_fat', xend='calories', yend='total_fat')))
+```
+
+## Adding Text Labels to Identify Data Points
+
+While scatter plots show patterns, we often want to identify specific data points. Text labels allow us to see which foods correspond to which points on our plot. This is particularly useful for identifying outliers or foods with interesting nutritional profiles.
+
+```{python}
+(ggplot(food) +
+   geom_text(aes('sat_fat', 'total_fat', label='item')))
+```
+
+## Combining Multiple Geoms for Better Visualization
+
+Often, the most effective visualizations combine multiple geometric elements. Here we'll create a plot that shows both points (to clearly mark data locations) and text labels (to identify specific foods). We'll also adjust the positioning and size of labels to avoid overlap and improve readability. The `nudge_y` parameter shifts labels slightly away from their data points to reduce visual clutter.
+
+```{python}
+(ggplot(food) +
+    geom_point(aes('sat_fat', 'total_fat')) +
+    geom_text(aes('sat_fat', 'total_fat', label='item'), 
+              nudge_y=0.4, size=8))
+```
