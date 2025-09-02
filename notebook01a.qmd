@@ -1,19 +1,13 @@
-This is the first notebook that we will be using this semester. The idea is just
-to have something to show (hopefully!) how easy it is to get up and running in
-Python using Colab. Anyone can open this file and see the code. In order to run
-it, you'll need to be signed into a Google account.
+This is the first notebook that we will be using this semester. The idea is just to have something to show (hopefully!) how easy it is to get up and running in Python using Colab. Anyone can open this file and see the code. In order to run it, you'll need to be signed into a Google account.
 
-In the cell below, run the expression below to get some simple math done in 
-Python:
+In the cell below, run the expression below to get some simple math done in Python:
 
 ```{python}
 #| tags: [noclear]
 1 + 1
 ```
 
-Change the result above to see how you can use Python as a fancy calculator. Note
-that you are only changing your local copy of the script, not the global one that
-we have for the class.
+Change the result above to see how you can use Python as a fancy calculator. Note that you are only changing your local copy of the script, not the global one that we have for the class.
 
 We can also save values in variables to use them later:
 
@@ -29,27 +23,21 @@ If we use the variable again, Python will replace the value we had previously:
 mynum + 1
 ```
 
-Python also has a number of built-in functions that take zero or more arguments
-and return new values. Learning how they work is important for our future work.
-Let's see a simple example using `round`, which takes a number and rounds it to
-the nearest integer:
+Python also has a number of built-in functions that take zero or more arguments and return new values. Learning how they work is important for our future work. Let's see a simple example using `round`, which takes a number and rounds it to the nearest integer:
 
 ```{python}
 #| tags: [noclear]
 round(3.14159)
 ```
 
-Functions often have additional arguments. For example, `round` takes an optional
-second parameter giving the number of digits to round to. Notice what this does:
+Functions often have additional arguments. For example, `round` takes an optional second parameter giving the number of digits to round to. Notice what this does:
 
 ```{python}
 #| tags: [noclear]
 round(3.14159, 2)
 ```
 
-In addition to defining the *arguments* by their position in the function, we can
-also indicate their names. For example, notice that this does the same thing as
-above:
+In addition to defining the *arguments* by their position in the function, we can also indicate their names. For example, notice that this does the same thing as above:
 
 ```{python}
 #| tags: [noclear]
@@ -63,24 +51,18 @@ A benefit of named arguments is that we can provide them in any order:
 round(ndigits=2, number=3.14159)
 ```
 
-While some functions exist at the start of our Python sessions, others need to
-be loaded through additional *modules*. Here is the code to load the popular 
-*numpy* module.
+While some functions exist at the start of our Python sessions, others need to be loaded through additional *modules*. Here is the code to load the popular *numpy* module.
 
 ```{python}
 #| tags: [noclear]
 import numpy as np
 ```
 
-Once we have a module loaded, we can call functions from within it using the 
-module name followed by a dot and the function name. For example, here is how
-we generate a random sample of 5 numbers (try running it multiple times).
+Once we have a module loaded, we can call functions from within it using the module name followed by a dot and the function name. For example, here is how we generate a random sample of 5 numbers (try running it multiple times).
 
 ```{python}
 #| tags: [noclear]
 np.random.random(5)
 ```
 
-Don't worry about the specifics. We just want to start seeing what it looks like
-to run Python code. You'll get more details in the readings in the next few 
-classes and it will quickly all become second nature!
+Don't worry about the specifics. We just want to start seeing what it looks like to run Python code. You'll get more details in the readings in the next few classes and it will quickly all become second nature!
