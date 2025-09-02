@@ -45,14 +45,14 @@ Scatter plots are one of the most fundamental tools for exploring relationships 
 
 ```{python}
 (ggplot(food) +
-   geom_point(aes('sugar', 'fiber')))
+   geom_point(aes(x='sugar', y='fiber')))
 ```
 
 Create another scatter plot to explore the relationship between saturated fat and total fat. Since saturated fat is a component of total fat, we might expect to see a strong positive relationship. This type of analysis helps us understand the composition of foods and identify any outliers.
 
 ```{python}
 (ggplot(food) +
-   geom_point(aes('sat_fat', 'total_fat')))
+   geom_point(aes(x='sat_fat', y='total_fat')))
 ```
 
 ## Using Segments to Show Differences
@@ -61,7 +61,7 @@ Sometimes we want to visualize the difference or range between two related varia
 
 ```{python}
 (ggplot(food) +
-   geom_segment(aes('calories', 'sat_fat', xend='calories', yend='total_fat')))
+   geom_segment(aes(x='calories', y='sat_fat', xend='calories', yend='total_fat')))
 ```
 
 ## Adding Text Labels to Identify Data Points
@@ -70,7 +70,7 @@ While scatter plots show patterns, we often want to identify specific data point
 
 ```{python}
 (ggplot(food) +
-   geom_text(aes('sat_fat', 'total_fat', label='item')))
+   geom_text(aes(x='sat_fat', y='total_fat', label='item')))
 ```
 
 ## Combining Multiple Geoms for Better Visualization
@@ -79,7 +79,7 @@ Often, the most effective visualizations combine multiple geometric elements. He
 
 ```{python}
 (ggplot(food) +
-    geom_point(aes('sat_fat', 'total_fat')) +
-    geom_text(aes('sat_fat', 'total_fat', label='item'), 
+    geom_point(aes(x='sat_fat', y='total_fat')) +
+    geom_text(aes(x='sat_fat', y='total_fat', label='item'), 
               nudge_y=0.4, size=8))
 ```
