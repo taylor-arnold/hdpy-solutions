@@ -27,7 +27,7 @@ to do this next week, but for now just look at and run the code here:
 
 ```{python}
 #| tags: [noclear]
-hans_sml = hans[hans['year'] == 2007]
+hans_sml = hans.loc[hans['year'] == 2007, :]
 hans_sml
 ```
 

@@ -16,6 +16,8 @@ website:
         text: notebook01b.qmd
       - file: notebook02a.qmd
         text: notebook02a.qmd
+      - file: notebook02b.qmd
+        text: notebook02b.qmd
 
 format:
   html:
