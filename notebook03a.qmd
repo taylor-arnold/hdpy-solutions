@@ -1,0 +1,119 @@
+As always, we start by loading our modules and doing a bit of set up:
+
+```{python}
+#| tags: [noclear]
+import pandas as pd
+import numpy as np
+from plotnine import *
+
+theme_set(theme_minimal())
+ubase = "https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"
+```
+
+## Food Dataset: Data Manipulation
+
+To get started, we'll read the food dataset once again into Python:
+
+```{python}
+food = pd.read_csv(ubase + "data/food.csv")
+food
+```
+
+Now, with the new functions you've learned, create counts of the number of food
+items in each food group. Note: Don't literally do this for each food group. There
+is a simplier way!
+
+```{python}
+food['food_group'].value_counts()
+```
+
+Next, create a dataset called `food_group_cnt` that has two columns, one with the
+food group name and another with thee number of items in each food group. Make the
+dataset show up in the notebook after you have created it so that we can verify that
+it looks as expected.
+
+```{python}
+food_group_cnt = food['food_group'].value_counts().reset_index()
+food_group_cnt
+```
+
+With your new dataset, use a col (short for column) geometry to show the food groups
+on the x-axis and the number of items in each food group on the y-axis.
+
+```{python}
+(ggplot(food_group_cnt) +
+   geom_col(aes("food_group", "count")))
+```
+
+Let's now use some of our new row selection logic. Create a new dataset called `food_dairy`
+consisting of only those items that are from the "dairy" food group. Print out the dataset
+in the notebook by putting the name as an extra line in the code.
+
+```{python}
+food_dairy = food.loc[food['food_group'] == "dairy", :]
+food_dairy
+```
+
+Next, using the `food` dataset build a scatter plot with total fat on the x-axis and the
+calories on the y-axis. Try to do this without looking at your notes!
+
+```{python}
+(ggplot(food) +
+   geom_point(aes(x="total_fat", y="calories")))
+```
+
+Finally, we will create a more complex plot with multiple layers. The first layer should
+have all of the food data as points with total fat on the x-axis and the calories on the
+y-axis. Make the color "#eeeeee" (it's a very light grey). The second layer will have
+a scatterplot with just the dairy items in the color "olivedrab". Finally, the third layer
+will have text labels for the dairy food items. Nudge the labels a bit so that we can easily
+see both the labels and the points for the dairy data.
+
+```{python}
+(ggplot(food) +
+   geom_point(aes(x="total_fat", y="calories"), color="#eeeeee") +
+   geom_point(aes(x="total_fat", y="calories"), color="olivedrab", data=food_dairy) +
+   geom_text(aes(x="total_fat", y="calories", label="item"), nudge_y=10, color="olivedrab", data=food_dairy) )
+```
+
+This kind of plot allows us understand a subset of our data in relation to the larger dataset. It
+also helps us include some text labels without having so many that we can't read them easily.
+
+## Lists: A Core Python Collection
+
+As a final step, let's learn about a basic type of Python object called a list (we'll see a few
+more basic types soon). A list is an ordered collection of items; the items can be of any type.
+To create a list, we use square brackets with the elements seperated by commas. Here is an example
+of a list of five numbers:
+
+```{python}
+#| tags: [noclear]
+obj = [1, 5, 12, 2, 17]
+obj
+```
+
+There are a lot of special methods we can use with lists, but for now our main reason for using
+lists will be to provide a list of strings giving one or more column names. For example, we can
+create a list like this:
+
+```{python}
+#| tags: [noclear]
+obj = ["total_fat", "food_group", "sugar"]
+obj
+```
+
+We can use lists of column names to select a subset of columns from a DataFrame:
+
+```{python}
+#| tags: [noclear]
+food.loc[:, ["total_fat", "food_group", "sugar"]]
+```
+
+The other way that we can use lists is in combination with the method, which checks
+if a value is equal to at least one element of a list. This allows us, for example,
+to easily get all food items from two groups:
+
+```{python}
+#| tags: [noclear]
+food.loc[food['food_group'].isin(["dairy", "meat"]), :]
+```
