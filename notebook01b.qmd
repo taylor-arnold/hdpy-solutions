@@ -66,7 +66,7 @@ a positional argument or a named argument here (try to do both!)
 
 ```{python}
 cbsa.sample(n=10) # named argument
-cbsa.sample(n=10) # unnamed argument
+cbsa.sample(10) # unnamed argument
 ```
 
 Sometimes methods can return new DataFrame objects. In the code below, try out
