@@ -1,0 +1,147 @@
+As always, we start by loading our modules and doing a bit of set up:
+
+```{python}
+#| tags: [noclear]
+import pandas as pd
+import numpy as np
+from plotnine import *
+
+theme_set(theme_minimal())
+ubase = "https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"
+```
+
+## Class Dataset
+
+We are going to start by loading the class dataset. You should have uploaded
+this file to your Colab workspace as a CSV file. Then, use `pd.read_csv` to load
+the data into Python. Give it an informative name.
+
+```{python}
+
+```
+
+Next, great a column for the number of calories in 200 grams by doubling the 
+number of calories in 100 grams. 
+
+```{python}
+
+```
+
+Now, build a column called `sugar_value` that provides a categorical summary of
+the sugar content, either "high", "medium", or "low".
+
+```{python}
+
+```
+
+If we use the method `.head(10)`, we will get the first ten rows of a DataFrame
+object. Use this to get the 10 most caloric food items. Save this as a new
+dataset name.
+
+```{python}
+
+```
+
+Finally, in terms of making datasets, create a dataset with only those data from
+others at your table. Save this as a new dataset. Hint: You might need to look at
+the solutions from the last notebook to make this work.
+
+```{python}
+
+```
+
+Create a scatterplot with calories on the x-axis, sugar on the y-axis, and color
+changing by the category of the sugar content.
+
+```{python}
+
+```
+
+Finally, follow the approach from the last notebook to create a plot with calories
+on the x-axis and sugar on the y-axis with the color equal to a light gray. Then
+highlight the items from your group and add labels using a different color.
+Use the site [https://htmlcolorcodes.com/](https://htmlcolorcodes.com/) to find
+a good color. Nudge the labels so that the labels and points are readable.
+
+```{python}
+
+```
+
+## Polars
+
+As a bit of a divergence, let's see how another Python library called polars
+(usually abbreviated to `pl` when loaded in) allows us to apply similar functions
+to a tabular dataset. I will write the code for you, but please take a few minutes
+to look at the code and output and compare with the polars code we have been
+using so far. To start, we load the new module in:
+
+```{python}
+#| tags: [noclear]
+import polars as pl
+```
+
+Next, we use the same-named function to read the csv file into Python. Note that
+the output looks slightly different:
+
+```{python}
+#| tags: [noclear]
+food = pl.read_csv(ubase + "data/food.csv")
+food
+```
+
+Here is an example of filtering rows:
+
+```{python}
+#| tags: [noclear]
+food.filter(pl.col("sat_fat") > 2)
+```
+
+Here is an example of sorting the data (here, in descending order):
+
+```{python}
+#| tags: [noclear]
+food.sort("sat_fat", descending=True)
+```
+
+And here is an example of selecting two columns:
+
+```{python}
+#| tags: [noclear]
+food.select(["item", "sat_fat"])
+```
+
+Creating columns requires a little more work. Here is the method in polars to
+create a new column based on two existing columns:
+
+```{python}
+#| tags: [noclear]
+food.with_columns([
+    (pl.col("sat_fat") / pl.col("total_fat")).alias("ratio")
+])
+```
+
+Finally, we can chain together multiple operations to run them all in polars.
+
+```{python}
+#| tags: [noclear]
+(
+   food
+   .with_columns([
+      (pl.col("sat_fat") / pl.col("total_fat")).alias("ratio")
+   ])
+   .sort("ratio", descending=True)
+)
+```
+
+There are benefits and tradeoffs to using polars in place of pandas. The big ones
+are the polars can require a little bit more code and is less well-integrated
+with other library (plotnine, for example, requires use to convert a polars 
+DataFrame into pandas before we can plot it), but polars can be much faster, 
+particularly for larger datasets. Expect it see it more in the future. What is
+even more important is to understand that while we are learning Python and
+specific functions in pandas and plotnine, the ideas (the Grammar of Graphics; filtering, selecting, sorting, and so forth) are more general techniques that 
+persist across implementations.
+
+
+
+
