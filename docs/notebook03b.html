@@ -192,7 +192,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>As always, we start by loading our modules and doing a bit of set up:</p>
-<div id="a3f3e989" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="bb1247b4" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> <span class="op">*</span></span>
@@ -203,24 +203,1166 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="class-dataset" class="level2">
 <h2 class="anchored" data-anchor-id="class-dataset">Class Dataset</h2>
 <p>We are going to start by loading the class dataset. You should have uploaded this file to your Colab workspace as a CSV file. Then, use <code>pd.read_csv</code> to load the data into Python. Give it an informative name.</p>
+<div id="c01afab9" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># You should have loaded this in using the Colab interface; I'm using</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># the second section's data, which I put on our website for these solutions</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>food <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>ubase<span class="sc">}</span><span class="ss">/data/dsst289-sheet4.csv"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>food</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">student</th>
+<th data-quarto-table-cell-role="th">item</th>
+<th data-quarto-table-cell-role="th">calories</th>
+<th data-quarto-table-cell-role="th">sugar</th>
+<th data-quarto-table-cell-role="th">fat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>purplecat</td>
+<td>mango</td>
+<td>60</td>
+<td>14.00</td>
+<td>0.40</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>zp</td>
+<td>papaya</td>
+<td>43</td>
+<td>7.80</td>
+<td>0.30</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>TojiFushiguro</td>
+<td>guava</td>
+<td>68</td>
+<td>9.00</td>
+<td>1.00</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>madmac</td>
+<td>passionfruit</td>
+<td>17</td>
+<td>2.00</td>
+<td>0.10</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>giraffe</td>
+<td>dragonfruit (pitaya)</td>
+<td>60</td>
+<td>10.00</td>
+<td>0.14</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>lw27sl</td>
+<td>starfruit (carambola)</td>
+<td>31</td>
+<td>4.00</td>
+<td>0.30</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>am8ht</td>
+<td>persimmon</td>
+<td>70</td>
+<td>12.53</td>
+<td>0.19</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>bluedog</td>
+<td>pomegranate</td>
+<td>83</td>
+<td>14.00</td>
+<td>1.20</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>bananabear</td>
+<td>kiwi</td>
+<td>42</td>
+<td>6.00</td>
+<td>0.40</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>bentley</td>
+<td>blood orange</td>
+<td>50</td>
+<td>9.00</td>
+<td>0.10</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10</td>
+<td>cheetah</td>
+<td>clementine</td>
+<td>47</td>
+<td>9.00</td>
+<td>0.20</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">11</td>
+<td>purplegiraffe</td>
+<td>tangerine</td>
+<td>53</td>
+<td>11.00</td>
+<td>0.30</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">12</td>
+<td>ghaha</td>
+<td>mandarin</td>
+<td>47</td>
+<td>10.00</td>
+<td>0.30</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">13</td>
+<td>dolphin06</td>
+<td>meyer lemon</td>
+<td>35</td>
+<td>21.00</td>
+<td>0.60</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">14</td>
+<td>the_toaster</td>
+<td>key lime</td>
+<td>30</td>
+<td>2.99</td>
+<td>0.20</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">15</td>
+<td>purplecat</td>
+<td>plantain</td>
+<td>122</td>
+<td>14.00</td>
+<td>0.20</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">16</td>
+<td>zp</td>
+<td>coconut</td>
+<td>354</td>
+<td>33.50</td>
+<td>15.00</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">17</td>
+<td>TojiFushiguro</td>
+<td>fig</td>
+<td>74</td>
+<td>16.00</td>
+<td>0.30</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">18</td>
+<td>madmac</td>
+<td>date</td>
+<td>66</td>
+<td>16.00</td>
+<td>0.60</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">19</td>
+<td>lw27sl</td>
+<td>sapote (black or mamey)</td>
+<td>124</td>
+<td>20.00</td>
+<td>0.50</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">20</td>
+<td>am8ht</td>
+<td>jackfruit</td>
+<td>94</td>
+<td>19.00</td>
+<td>0.30</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">21</td>
+<td>bluedog</td>
+<td>rambutan</td>
+<td>78</td>
+<td>15.00</td>
+<td>0.25</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">22</td>
+<td>bananabear</td>
+<td>longan</td>
+<td>2</td>
+<td>0.50</td>
+<td>0.10</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">23</td>
+<td>bentley</td>
+<td>loquat</td>
+<td>45</td>
+<td>7.00</td>
+<td>0.20</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">24</td>
+<td>cheetah</td>
+<td>kumquat</td>
+<td>71</td>
+<td>9.00</td>
+<td>0.90</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">25</td>
+<td>purplegiraffe</td>
+<td>mulberry</td>
+<td>43</td>
+<td>8.00</td>
+<td>0.39</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">26</td>
+<td>ghaha</td>
+<td>boysenberry</td>
+<td>66</td>
+<td>9.10</td>
+<td>0.30</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">27</td>
+<td>dolphin06</td>
+<td>gooseberry</td>
+<td>44</td>
+<td>6.00</td>
+<td>0.58</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">28</td>
+<td>the_toaster</td>
+<td>elderberry</td>
+<td>73</td>
+<td>8.30</td>
+<td>0.50</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">29</td>
+<td>golden_bear</td>
+<td>tamarind</td>
+<td>239</td>
+<td>39.00</td>
+<td>0.60</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">30</td>
+<td>golden_bear</td>
+<td>quince</td>
+<td>57</td>
+<td>11.00</td>
+<td>0.30</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
 <p>Next, great a column for the number of calories in 200 grams by doubling the number of calories in 100 grams.</p>
+<div id="776c503c" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>food.loc[:, <span class="st">"calories200g"</span>] <span class="op">=</span> food[<span class="st">"calories"</span>] <span class="op">*</span> <span class="dv">2</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>food</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">student</th>
+<th data-quarto-table-cell-role="th">item</th>
+<th data-quarto-table-cell-role="th">calories</th>
+<th data-quarto-table-cell-role="th">sugar</th>
+<th data-quarto-table-cell-role="th">fat</th>
+<th data-quarto-table-cell-role="th">calories200g</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>purplecat</td>
+<td>mango</td>
+<td>60</td>
+<td>14.00</td>
+<td>0.40</td>
+<td>120</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>zp</td>
+<td>papaya</td>
+<td>43</td>
+<td>7.80</td>
+<td>0.30</td>
+<td>86</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>TojiFushiguro</td>
+<td>guava</td>
+<td>68</td>
+<td>9.00</td>
+<td>1.00</td>
+<td>136</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>madmac</td>
+<td>passionfruit</td>
+<td>17</td>
+<td>2.00</td>
+<td>0.10</td>
+<td>34</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>giraffe</td>
+<td>dragonfruit (pitaya)</td>
+<td>60</td>
+<td>10.00</td>
+<td>0.14</td>
+<td>120</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>lw27sl</td>
+<td>starfruit (carambola)</td>
+<td>31</td>
+<td>4.00</td>
+<td>0.30</td>
+<td>62</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>am8ht</td>
+<td>persimmon</td>
+<td>70</td>
+<td>12.53</td>
+<td>0.19</td>
+<td>140</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>bluedog</td>
+<td>pomegranate</td>
+<td>83</td>
+<td>14.00</td>
+<td>1.20</td>
+<td>166</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>bananabear</td>
+<td>kiwi</td>
+<td>42</td>
+<td>6.00</td>
+<td>0.40</td>
+<td>84</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>bentley</td>
+<td>blood orange</td>
+<td>50</td>
+<td>9.00</td>
+<td>0.10</td>
+<td>100</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10</td>
+<td>cheetah</td>
+<td>clementine</td>
+<td>47</td>
+<td>9.00</td>
+<td>0.20</td>
+<td>94</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">11</td>
+<td>purplegiraffe</td>
+<td>tangerine</td>
+<td>53</td>
+<td>11.00</td>
+<td>0.30</td>
+<td>106</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">12</td>
+<td>ghaha</td>
+<td>mandarin</td>
+<td>47</td>
+<td>10.00</td>
+<td>0.30</td>
+<td>94</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">13</td>
+<td>dolphin06</td>
+<td>meyer lemon</td>
+<td>35</td>
+<td>21.00</td>
+<td>0.60</td>
+<td>70</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">14</td>
+<td>the_toaster</td>
+<td>key lime</td>
+<td>30</td>
+<td>2.99</td>
+<td>0.20</td>
+<td>60</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">15</td>
+<td>purplecat</td>
+<td>plantain</td>
+<td>122</td>
+<td>14.00</td>
+<td>0.20</td>
+<td>244</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">16</td>
+<td>zp</td>
+<td>coconut</td>
+<td>354</td>
+<td>33.50</td>
+<td>15.00</td>
+<td>708</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">17</td>
+<td>TojiFushiguro</td>
+<td>fig</td>
+<td>74</td>
+<td>16.00</td>
+<td>0.30</td>
+<td>148</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">18</td>
+<td>madmac</td>
+<td>date</td>
+<td>66</td>
+<td>16.00</td>
+<td>0.60</td>
+<td>132</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">19</td>
+<td>lw27sl</td>
+<td>sapote (black or mamey)</td>
+<td>124</td>
+<td>20.00</td>
+<td>0.50</td>
+<td>248</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">20</td>
+<td>am8ht</td>
+<td>jackfruit</td>
+<td>94</td>
+<td>19.00</td>
+<td>0.30</td>
+<td>188</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">21</td>
+<td>bluedog</td>
+<td>rambutan</td>
+<td>78</td>
+<td>15.00</td>
+<td>0.25</td>
+<td>156</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">22</td>
+<td>bananabear</td>
+<td>longan</td>
+<td>2</td>
+<td>0.50</td>
+<td>0.10</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">23</td>
+<td>bentley</td>
+<td>loquat</td>
+<td>45</td>
+<td>7.00</td>
+<td>0.20</td>
+<td>90</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">24</td>
+<td>cheetah</td>
+<td>kumquat</td>
+<td>71</td>
+<td>9.00</td>
+<td>0.90</td>
+<td>142</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">25</td>
+<td>purplegiraffe</td>
+<td>mulberry</td>
+<td>43</td>
+<td>8.00</td>
+<td>0.39</td>
+<td>86</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">26</td>
+<td>ghaha</td>
+<td>boysenberry</td>
+<td>66</td>
+<td>9.10</td>
+<td>0.30</td>
+<td>132</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">27</td>
+<td>dolphin06</td>
+<td>gooseberry</td>
+<td>44</td>
+<td>6.00</td>
+<td>0.58</td>
+<td>88</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">28</td>
+<td>the_toaster</td>
+<td>elderberry</td>
+<td>73</td>
+<td>8.30</td>
+<td>0.50</td>
+<td>146</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">29</td>
+<td>golden_bear</td>
+<td>tamarind</td>
+<td>239</td>
+<td>39.00</td>
+<td>0.60</td>
+<td>478</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">30</td>
+<td>golden_bear</td>
+<td>quince</td>
+<td>57</td>
+<td>11.00</td>
+<td>0.30</td>
+<td>114</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
 <p>Now, build a column called <code>sugar_value</code> that provides a categorical summary of the sugar content, either “high”, “medium”, or “low”.</p>
+<div id="eb4549d5" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>food.loc[:, <span class="st">"sugar_value"</span>] <span class="op">=</span> <span class="st">"low"</span>                       <span class="co"># this is my default</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>food.loc[food[<span class="st">"sugar"</span>] <span class="op">&gt;</span> <span class="dv">10</span>, <span class="st">"sugar_value"</span>] <span class="op">=</span> <span class="st">"medium"</span>   <span class="co"># could use any cutoff</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>food.loc[food[<span class="st">"sugar"</span>] <span class="op">&gt;</span> <span class="dv">15</span>, <span class="st">"sugar_value"</span>] <span class="op">=</span> <span class="st">"high"</span>     <span class="co"># for these two</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>food</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">student</th>
+<th data-quarto-table-cell-role="th">item</th>
+<th data-quarto-table-cell-role="th">calories</th>
+<th data-quarto-table-cell-role="th">sugar</th>
+<th data-quarto-table-cell-role="th">fat</th>
+<th data-quarto-table-cell-role="th">calories200g</th>
+<th data-quarto-table-cell-role="th">sugar_value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>purplecat</td>
+<td>mango</td>
+<td>60</td>
+<td>14.00</td>
+<td>0.40</td>
+<td>120</td>
+<td>medium</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>zp</td>
+<td>papaya</td>
+<td>43</td>
+<td>7.80</td>
+<td>0.30</td>
+<td>86</td>
+<td>low</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>TojiFushiguro</td>
+<td>guava</td>
+<td>68</td>
+<td>9.00</td>
+<td>1.00</td>
+<td>136</td>
+<td>low</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>madmac</td>
+<td>passionfruit</td>
+<td>17</td>
+<td>2.00</td>
+<td>0.10</td>
+<td>34</td>
+<td>low</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>giraffe</td>
+<td>dragonfruit (pitaya)</td>
+<td>60</td>
+<td>10.00</td>
+<td>0.14</td>
+<td>120</td>
+<td>low</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>lw27sl</td>
+<td>starfruit (carambola)</td>
+<td>31</td>
+<td>4.00</td>
+<td>0.30</td>
+<td>62</td>
+<td>low</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>am8ht</td>
+<td>persimmon</td>
+<td>70</td>
+<td>12.53</td>
+<td>0.19</td>
+<td>140</td>
+<td>medium</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>bluedog</td>
+<td>pomegranate</td>
+<td>83</td>
+<td>14.00</td>
+<td>1.20</td>
+<td>166</td>
+<td>medium</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>bananabear</td>
+<td>kiwi</td>
+<td>42</td>
+<td>6.00</td>
+<td>0.40</td>
+<td>84</td>
+<td>low</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>bentley</td>
+<td>blood orange</td>
+<td>50</td>
+<td>9.00</td>
+<td>0.10</td>
+<td>100</td>
+<td>low</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10</td>
+<td>cheetah</td>
+<td>clementine</td>
+<td>47</td>
+<td>9.00</td>
+<td>0.20</td>
+<td>94</td>
+<td>low</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">11</td>
+<td>purplegiraffe</td>
+<td>tangerine</td>
+<td>53</td>
+<td>11.00</td>
+<td>0.30</td>
+<td>106</td>
+<td>medium</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">12</td>
+<td>ghaha</td>
+<td>mandarin</td>
+<td>47</td>
+<td>10.00</td>
+<td>0.30</td>
+<td>94</td>
+<td>low</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">13</td>
+<td>dolphin06</td>
+<td>meyer lemon</td>
+<td>35</td>
+<td>21.00</td>
+<td>0.60</td>
+<td>70</td>
+<td>high</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">14</td>
+<td>the_toaster</td>
+<td>key lime</td>
+<td>30</td>
+<td>2.99</td>
+<td>0.20</td>
+<td>60</td>
+<td>low</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">15</td>
+<td>purplecat</td>
+<td>plantain</td>
+<td>122</td>
+<td>14.00</td>
+<td>0.20</td>
+<td>244</td>
+<td>medium</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">16</td>
+<td>zp</td>
+<td>coconut</td>
+<td>354</td>
+<td>33.50</td>
+<td>15.00</td>
+<td>708</td>
+<td>high</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">17</td>
+<td>TojiFushiguro</td>
+<td>fig</td>
+<td>74</td>
+<td>16.00</td>
+<td>0.30</td>
+<td>148</td>
+<td>high</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">18</td>
+<td>madmac</td>
+<td>date</td>
+<td>66</td>
+<td>16.00</td>
+<td>0.60</td>
+<td>132</td>
+<td>high</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">19</td>
+<td>lw27sl</td>
+<td>sapote (black or mamey)</td>
+<td>124</td>
+<td>20.00</td>
+<td>0.50</td>
+<td>248</td>
+<td>high</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">20</td>
+<td>am8ht</td>
+<td>jackfruit</td>
+<td>94</td>
+<td>19.00</td>
+<td>0.30</td>
+<td>188</td>
+<td>high</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">21</td>
+<td>bluedog</td>
+<td>rambutan</td>
+<td>78</td>
+<td>15.00</td>
+<td>0.25</td>
+<td>156</td>
+<td>medium</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">22</td>
+<td>bananabear</td>
+<td>longan</td>
+<td>2</td>
+<td>0.50</td>
+<td>0.10</td>
+<td>4</td>
+<td>low</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">23</td>
+<td>bentley</td>
+<td>loquat</td>
+<td>45</td>
+<td>7.00</td>
+<td>0.20</td>
+<td>90</td>
+<td>low</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">24</td>
+<td>cheetah</td>
+<td>kumquat</td>
+<td>71</td>
+<td>9.00</td>
+<td>0.90</td>
+<td>142</td>
+<td>low</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">25</td>
+<td>purplegiraffe</td>
+<td>mulberry</td>
+<td>43</td>
+<td>8.00</td>
+<td>0.39</td>
+<td>86</td>
+<td>low</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">26</td>
+<td>ghaha</td>
+<td>boysenberry</td>
+<td>66</td>
+<td>9.10</td>
+<td>0.30</td>
+<td>132</td>
+<td>low</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">27</td>
+<td>dolphin06</td>
+<td>gooseberry</td>
+<td>44</td>
+<td>6.00</td>
+<td>0.58</td>
+<td>88</td>
+<td>low</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">28</td>
+<td>the_toaster</td>
+<td>elderberry</td>
+<td>73</td>
+<td>8.30</td>
+<td>0.50</td>
+<td>146</td>
+<td>low</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">29</td>
+<td>golden_bear</td>
+<td>tamarind</td>
+<td>239</td>
+<td>39.00</td>
+<td>0.60</td>
+<td>478</td>
+<td>high</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">30</td>
+<td>golden_bear</td>
+<td>quince</td>
+<td>57</td>
+<td>11.00</td>
+<td>0.30</td>
+<td>114</td>
+<td>medium</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
 <p>If we use the method <code>.head(10)</code>, we will get the first ten rows of a DataFrame object. Use this to get the 10 most caloric food items. Save this as a new dataset name.</p>
+<div id="baadc1e6" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>food_most_caloric <span class="op">=</span> food.sort_values(<span class="st">"calories"</span>, ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">10</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>food_most_caloric</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">student</th>
+<th data-quarto-table-cell-role="th">item</th>
+<th data-quarto-table-cell-role="th">calories</th>
+<th data-quarto-table-cell-role="th">sugar</th>
+<th data-quarto-table-cell-role="th">fat</th>
+<th data-quarto-table-cell-role="th">calories200g</th>
+<th data-quarto-table-cell-role="th">sugar_value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">16</td>
+<td>zp</td>
+<td>coconut</td>
+<td>354</td>
+<td>33.5</td>
+<td>15.00</td>
+<td>708</td>
+<td>high</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">29</td>
+<td>golden_bear</td>
+<td>tamarind</td>
+<td>239</td>
+<td>39.0</td>
+<td>0.60</td>
+<td>478</td>
+<td>high</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">19</td>
+<td>lw27sl</td>
+<td>sapote (black or mamey)</td>
+<td>124</td>
+<td>20.0</td>
+<td>0.50</td>
+<td>248</td>
+<td>high</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">15</td>
+<td>purplecat</td>
+<td>plantain</td>
+<td>122</td>
+<td>14.0</td>
+<td>0.20</td>
+<td>244</td>
+<td>medium</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">20</td>
+<td>am8ht</td>
+<td>jackfruit</td>
+<td>94</td>
+<td>19.0</td>
+<td>0.30</td>
+<td>188</td>
+<td>high</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>bluedog</td>
+<td>pomegranate</td>
+<td>83</td>
+<td>14.0</td>
+<td>1.20</td>
+<td>166</td>
+<td>medium</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">21</td>
+<td>bluedog</td>
+<td>rambutan</td>
+<td>78</td>
+<td>15.0</td>
+<td>0.25</td>
+<td>156</td>
+<td>medium</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">17</td>
+<td>TojiFushiguro</td>
+<td>fig</td>
+<td>74</td>
+<td>16.0</td>
+<td>0.30</td>
+<td>148</td>
+<td>high</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">28</td>
+<td>the_toaster</td>
+<td>elderberry</td>
+<td>73</td>
+<td>8.3</td>
+<td>0.50</td>
+<td>146</td>
+<td>low</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">24</td>
+<td>cheetah</td>
+<td>kumquat</td>
+<td>71</td>
+<td>9.0</td>
+<td>0.90</td>
+<td>142</td>
+<td>low</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
 <p>Finally, in terms of making datasets, create a dataset with only those data from others at your table. Save this as a new dataset. Hint: You might need to look at the solutions from the last notebook to make this work.</p>
+<div id="1224566b" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># I just picked two students at random for my list</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>food_my_table <span class="op">=</span> food.loc[food[<span class="st">"student"</span>].isin([<span class="st">"bluedog"</span>, <span class="st">"golden_bear"</span>])]</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>food_my_table</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">student</th>
+<th data-quarto-table-cell-role="th">item</th>
+<th data-quarto-table-cell-role="th">calories</th>
+<th data-quarto-table-cell-role="th">sugar</th>
+<th data-quarto-table-cell-role="th">fat</th>
+<th data-quarto-table-cell-role="th">calories200g</th>
+<th data-quarto-table-cell-role="th">sugar_value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">7</td>
+<td>bluedog</td>
+<td>pomegranate</td>
+<td>83</td>
+<td>14.0</td>
+<td>1.20</td>
+<td>166</td>
+<td>medium</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">21</td>
+<td>bluedog</td>
+<td>rambutan</td>
+<td>78</td>
+<td>15.0</td>
+<td>0.25</td>
+<td>156</td>
+<td>medium</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">29</td>
+<td>golden_bear</td>
+<td>tamarind</td>
+<td>239</td>
+<td>39.0</td>
+<td>0.60</td>
+<td>478</td>
+<td>high</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">30</td>
+<td>golden_bear</td>
+<td>quince</td>
+<td>57</td>
+<td>11.0</td>
+<td>0.30</td>
+<td>114</td>
+<td>medium</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
 <p>Create a scatterplot with calories on the x-axis, sugar on the y-axis, and color changing by the category of the sugar content.</p>
+<div id="b1a73d88" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>(ggplot(food) <span class="op">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>   geom_point(aes(x<span class="op">=</span><span class="st">"calories"</span>, y<span class="op">=</span><span class="st">"sugar"</span>, color<span class="op">=</span><span class="st">"sugar_value"</span>))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook03b_files/figure-html/cell-8-output-1.png" width="672" height="480" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
 <p>Finally, follow the approach from the last notebook to create a plot with calories on the x-axis and sugar on the y-axis with the color equal to a light gray. Then highlight the items from your group and add labels using a different color. Use the site <a href="https://htmlcolorcodes.com/">https://htmlcolorcodes.com/</a> to find a good color. Nudge the labels so that the labels and points are readable.</p>
+<div id="89c2d4b3" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(ggplot(food) <span class="op">+</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>   geom_point(aes(x<span class="op">=</span><span class="st">"calories"</span>, y<span class="op">=</span><span class="st">"sugar"</span>), color<span class="op">=</span><span class="st">"#dddddd"</span>) <span class="op">+</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>   geom_point(aes(x<span class="op">=</span><span class="st">"calories"</span>, y<span class="op">=</span><span class="st">"sugar"</span>), color<span class="op">=</span><span class="st">"#F5276C"</span>, data<span class="op">=</span>food_my_table) <span class="op">+</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>   geom_text(aes(x<span class="op">=</span><span class="st">"calories"</span>, y<span class="op">=</span><span class="st">"sugar"</span>, label<span class="op">=</span><span class="st">"item"</span>),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>             color<span class="op">=</span><span class="st">"#F5276C"</span>, data<span class="op">=</span>food_my_table, nudge_y<span class="op">=</span><span class="fl">1.5</span>, size<span class="op">=</span><span class="dv">8</span>)   </span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook03b_files/figure-html/cell-9-output-1.png" width="672" height="480" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="polars" class="level2">
 <h2 class="anchored" data-anchor-id="polars">Polars</h2>
 <p>As a bit of a divergence, let’s see how another Python library called polars (usually abbreviated to <code>pl</code> when loaded in) allows us to apply similar functions to a tabular dataset. I will write the code for you, but please take a few minutes to look at the code and output and compare with the polars code we have been using so far. To start, we load the new module in:</p>
-<div id="ee32138c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="aeba2dc4" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Next, we use the same-named function to read the csv file into Python. Note that the output looks slightly different:</p>
-<div id="405e6ad0" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>food <span class="op">=</span> pl.read_csv(ubase <span class="op">+</span> <span class="st">"data/food.csv"</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>food</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div id="7e35c933" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>food <span class="op">=</span> pl.read_csv(ubase <span class="op">+</span> <span class="st">"data/food.csv"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>food</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="10">
 <div><style>
 .dataframe > thead > tr,
 .dataframe > tbody > tr {
@@ -486,9 +1628,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Here is an example of filtering rows:</p>
-<div id="9e0409d4" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>food.<span class="bu">filter</span>(pl.col(<span class="st">"sat_fat"</span>) <span class="op">&gt;</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div id="655b5ae0" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>food.<span class="bu">filter</span>(pl.col(<span class="st">"sat_fat"</span>) <span class="op">&gt;</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="11">
 <div><style>
 .dataframe > thead > tr,
 .dataframe > tbody > tr {
@@ -754,9 +1896,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Here is an example of sorting the data (here, in descending order):</p>
-<div id="7871abee" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>food.sort(<span class="st">"sat_fat"</span>, descending<span class="op">=</span><span class="va">True</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div id="3037441f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>food.sort(<span class="st">"sat_fat"</span>, descending<span class="op">=</span><span class="va">True</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="12">
 <div><style>
 .dataframe > thead > tr,
 .dataframe > tbody > tr {
@@ -1022,9 +2164,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And here is an example of selecting two columns:</p>
-<div id="38c12690" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="6">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>food.select([<span class="st">"item"</span>, <span class="st">"sat_fat"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div id="26795d5a" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>food.select([<span class="st">"item"</span>, <span class="st">"sat_fat"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="13">
 <div><style>
 .dataframe > thead > tr,
 .dataframe > tbody > tr {
@@ -1095,11 +2237,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Creating columns requires a little more work. Here is the method in polars to create a new column based on two existing columns:</p>
-<div id="0b43780c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>food.with_columns([</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    (pl.col(<span class="st">"sat_fat"</span>) <span class="op">/</span> pl.col(<span class="st">"total_fat"</span>)).alias(<span class="st">"ratio"</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div id="cfc64496" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>food.with_columns([</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    (pl.col(<span class="st">"sat_fat"</span>) <span class="op">/</span> pl.col(<span class="st">"total_fat"</span>)).alias(<span class="st">"ratio"</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
 <div><style>
 .dataframe > thead > tr,
 .dataframe > tbody > tr {
@@ -1378,15 +2520,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Finally, we can chain together multiple operations to run them all in polars.</p>
-<div id="04e21dc0" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="8">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>   food</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>   .with_columns([</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>      (pl.col(<span class="st">"sat_fat"</span>) <span class="op">/</span> pl.col(<span class="st">"total_fat"</span>)).alias(<span class="st">"ratio"</span>)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>   ])</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>   .sort(<span class="st">"ratio"</span>, descending<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="8">
+<div id="088321dd" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>   food</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>   .with_columns([</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>      (pl.col(<span class="st">"sat_fat"</span>) <span class="op">/</span> pl.col(<span class="st">"total_fat"</span>)).alias(<span class="st">"ratio"</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>   ])</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>   .sort(<span class="st">"ratio"</span>, descending<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="15">
 <div><style>
 .dataframe > thead > tr,
 .dataframe > tbody > tr {

@@ -17,21 +17,29 @@ this file to your Colab workspace as a CSV file. Then, use `pd.read_csv` to load
 the data into Python. Give it an informative name.
 
 ```{python}
+# You should have loaded this in using the Colab interface; I'm using
+# the second section's data, which I put on our website for these solutions
 
+food = pd.read_csv(f"{ubase}/data/dsst289-sheet4.csv")
+food
 ```
 
 Next, great a column for the number of calories in 200 grams by doubling the 
 number of calories in 100 grams. 
 
 ```{python}
-
+food.loc[:, "calories200g"] = food["calories"] * 2
+food
 ```
 
 Now, build a column called `sugar_value` that provides a categorical summary of
 the sugar content, either "high", "medium", or "low".
 
 ```{python}
-
+food.loc[:, "sugar_value"] = "low"                       # this is my default
+food.loc[food["sugar"] > 10, "sugar_value"] = "medium"   # could use any cutoff
+food.loc[food["sugar"] > 15, "sugar_value"] = "high"     # for these two
+food
 ```
 
 If we use the method `.head(10)`, we will get the first ten rows of a DataFrame
@@ -39,7 +47,8 @@ object. Use this to get the 10 most caloric food items. Save this as a new
 dataset name.
 
 ```{python}
-
+food_most_caloric = food.sort_values("calories", ascending=False).head(10)
+food_most_caloric
 ```
 
 Finally, in terms of making datasets, create a dataset with only those data from
@@ -47,14 +56,18 @@ others at your table. Save this as a new dataset. Hint: You might need to look a
 the solutions from the last notebook to make this work.
 
 ```{python}
-
+# I just picked two students at random for my list
+food_my_table = food.loc[food["student"].isin(["bluedog", "golden_bear"])]
+food_my_table
 ```
 
 Create a scatterplot with calories on the x-axis, sugar on the y-axis, and color
 changing by the category of the sugar content.
 
 ```{python}
-
+(ggplot(food) +
+   geom_point(aes(x="calories", y="sugar", color="sugar_value"))
+)
 ```
 
 Finally, follow the approach from the last notebook to create a plot with calories
@@ -64,7 +77,12 @@ Use the site [https://htmlcolorcodes.com/](https://htmlcolorcodes.com/) to find
 a good color. Nudge the labels so that the labels and points are readable.
 
 ```{python}
-
+(ggplot(food) +
+   geom_point(aes(x="calories", y="sugar"), color="#dddddd") +
+   geom_point(aes(x="calories", y="sugar"), color="#F5276C", data=food_my_table) +
+   geom_text(aes(x="calories", y="sugar", label="item"),
+             color="#F5276C", data=food_my_table, nudge_y=1.5, size=8)   
+)
 ```
 
 ## Polars
@@ -141,7 +159,4 @@ particularly for larger datasets. Expect it see it more in the future. What is
 even more important is to understand that while we are learning Python and
 specific functions in pandas and plotnine, the ideas (the Grammar of Graphics; filtering, selecting, sorting, and so forth) are more general techniques that 
 persist across implementations.
-
-
-
 
