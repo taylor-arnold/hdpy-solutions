@@ -1,0 +1,93 @@
+As always, we start by loading our modules and doing a bit of set up:
+
+```{python}
+#| tags: [noclear]
+import pandas as pd
+import numpy as np
+from plotnine import *
+
+theme_set(theme_minimal())
+ubase = "https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"
+```
+
+# Visualizing the Paris Metro System
+
+To start, let's read into Python a new dataset. Take a few moments to understand its
+structure:
+
+```{python}
+#| tags: [noclear]
+metro = pd.read_csv(f"{ubase}/data/geo_paris_metro.csv")
+metro
+```
+
+Now, plot the dataset with longitude on the x-axis and latitude on the y-axis.
+This is just a map!
+
+```{python}
+(ggplot(metro) +
+   geom_point(aes(x="lon", y="lat")))
+```
+
+Adding to what you had above, include color for the points by setting color equal
+to "line_color":
+
+```{python}
+(ggplot(metro) +
+   geom_point(aes(x="lon", y="lat", color="line_color")))
+```
+
+You'll notice that the line colors are hex codes, but Python isn't using the codes
+themselves. It doesn't know that these are colors. Modify the plot by adding the
+`scale_color_identity()` to the plot as an extra line. Compare this to an official
+map of the Paris Metro [here](http://www.vidiani.com/maps/maps_of_europe/maps_of_france/paris/detailed_metro_system_map_of_paris_city.jpg).
+
+```{python}
+(ggplot(metro) +
+   geom_point(aes(x="lon", y="lat", color="line_color")) +
+   scale_color_identity())
+```
+
+This is a perfect dataset to use the `geom_segement` function. Add this to the points
+you had above by setting xend to "lon_end" and yend to "lat_end". Include the line
+colors for the segments again. This should look even more like the official map.
+
+```{python}
+(ggplot(metro) +
+   geom_point(aes(x="lon", y="lat", color="line_color")) +
+   geom_segment(aes(x="lon", y="lat", xend="lon_end", yend="lat_end", color="line_color")) +
+   scale_color_identity())
+```
+
+Create a new dataset called `metro_one` consisting of just those points that are from the
+metro line 1.
+
+```{python}
+metro_one = metro.loc[metro['line'] == 1, :]
+```
+
+Modify our previous plot by only having a segment and color for line one. Think about
+what steps are needed before you start coding.
+
+```{python}
+(ggplot(metro) +
+   geom_point(aes(x="lon", y="lat"), color="#dedede") +
+   geom_point(aes(x="lon", y="lat", color="line_color"), data=metro_one) +   
+   geom_segment(aes(x="lon", y="lat", xend="lon_end", yend="lat_end", color="line_color"), data=metro_one) +
+   scale_color_identity())
+```
+
+Finally, recreate the plot above with line 4, but here include another layer consisting
+of the labels for the line using `geom_text`. Add an option `ha="left"` to make the labels
+go to the size of the station rather making it overrun the points. 
+
+```{python}
+metro_four = metro.loc[metro['line'] == 4, :]
+(ggplot(metro) +
+   geom_point(aes(x="lon", y="lat"), color="#dedede") +
+   geom_point(aes(x="lon", y="lat", color="line_color"), data=metro_four) +   
+   geom_text(aes(x="lon", y="lat", color="line_color", label="name"),
+             data=metro_four, nudge_x=0.004, size=5, ha="left") +   
+   geom_segment(aes(x="lon", y="lat", xend="lon_end", yend="lat_end", color="line_color"), data=metro_four) +
+   scale_color_identity())
+```
