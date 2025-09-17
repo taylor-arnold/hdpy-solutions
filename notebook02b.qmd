@@ -36,16 +36,20 @@ Note: Try to do this without copy-pasting the code. It's good to be able to do t
 simple plot yourself directly.
 
 ```{python}
-(ggplot(hans_sml) +
-   geom_point(aes(x="life_exp", y="gdp")))
+(
+   ggplot(hans_sml)
+   + geom_point(aes(x="life_exp", y="gdp"))
+)
 ```
 
 Next, take the plot from above and change the points so that they are pink and five
 times as big as the default.
 
 ```{python}
-(ggplot(hans_sml) +
-   geom_point(aes(x="gdp", y="life_exp"), color="pink", size=5))
+(
+   ggplot(hans_sml)
+   + geom_point(aes(x="gdp", y="life_exp"), color="pink", size=5)
+)
 ```
 
 There is another optional aesthetic called `alpha`. We can set it to any value
@@ -53,8 +57,10 @@ between 0 and 1. Below, modify your previous plot by adding an alpha value. Try
 different numbers to see what it does.
 
 ```{python}
-(ggplot(hans_sml) +
-   geom_point(aes(x="gdp", y="life_exp"), color="pink", size=5, alpha=0.2))
+(
+   ggplot(hans_sml)
+   + geom_point(aes(x="gdp", y="life_exp"), color="pink", size=5, alpha=0.2)
+)
 ```
 
 Add a scale to the plot below to make the x-axis look more like Han's Roslins.
@@ -62,9 +68,11 @@ If you're not sure what scale to use (it's not one in the notes for class!),
 start by typing `scale_` and seeing the options. Ask for help if you need it!
 
 ```{python}
-(ggplot(hans_sml) +
-   geom_point(aes(x="gdp", y="life_exp"), color="pink", size=5, alpha=0.2) +
-   scale_x_log10())
+(
+   ggplot(hans_sml)
+   + geom_point(aes(x="gdp", y="life_exp"), color="pink", size=5, alpha=0.2)
+   + scale_x_log10()
+)
 ```
 
 Modify the plot again to set the size and continent to the values from Han's
@@ -72,55 +80,65 @@ Roslin's presentation. The scales won't be right, but that's okay for now. Keep
 a smaller alpha value to make the plot easier to read.
 
 ```{python}
-(ggplot(hans_sml) +
-   geom_point(aes(x="gdp", y="life_exp", size="pop", color="continent"), alpha=0.2) +
-   scale_x_log10() +
-   scale_size_area())
+(
+   ggplot(hans_sml)
+   + geom_point(aes(x="gdp", y="life_exp", size="pop", color="continent"), alpha=0.2)
+   + scale_x_log10()
+   + scale_size_area()
+)
 ```
 
 Next, add the scale `scale_size_area` to the plot from above. Take careful note of
 how it changes the output. It should be subtle but easier to read now.
 
 ```{python}
-(ggplot(hans_sml) +
-   geom_point(aes(x="gdp", y="life_exp", size="pop", color="continent"), alpha=0.2) +
-   scale_x_log10() +
-   scale_size_area())
+(
+   ggplot(hans_sml)
+   + geom_point(aes(x="gdp", y="life_exp", size="pop", color="continent"), alpha=0.2)
+   + scale_x_log10()
+   + scale_size_area()
+)
 ```
 
 Next, change the default colors to the color-blind friendly scale from the notes.
 
 ```{python}
-(ggplot(hans_sml) +
-   geom_point(aes(x="gdp", y="life_exp", size="pop", color="continent"), alpha=0.2) +
-   scale_x_log10() +
-   scale_size_area() +
-   scale_color_cmap_d())
+(
+   ggplot(hans_sml)
+   + geom_point(aes(x="gdp", y="life_exp", size="pop", color="continent"), alpha=0.2)
+   + scale_x_log10()
+   + scale_size_area()
+   + scale_color_cmap_d()
+)
 ```
 
 Now, add the scale `scale_y_continuous` to the plot. What happens? Hint: It's probably
 nothing.
 
 ```{python}
-(ggplot(hans_sml) +
-   geom_point(aes(x="gdp", y="life_exp", size="pop", color="continent"), alpha=0.2) +
-   scale_x_log10() +
-   scale_size_area() +
-   scale_color_cmap_d() +
-   scale_y_continuous())
+(
+   ggplot(hans_sml)
+   + geom_point(aes(x="gdp", y="life_exp", size="pop", color="continent"), alpha=0.2)
+   + scale_x_log10()
+   + scale_size_area()
+   + scale_color_cmap_d()
+   + scale_y_continuous()
+)
 ```
 
-Modify your previous code to add two parameters to the scale: `breaks=[25, 50, 75]`
-and `limits=[25,80]`. If you are unclear on what these do, change the values and 
-take note of what happens.
+Modify your previous code to add two parameters to the scale:
+`breaks=[25, 50, 75]` and `limits=[25,80]`. If you are unclear on what these
+do, change the values and take note of what happens.
 
 ```{python}
-(ggplot(hans_sml) +
-   geom_point(aes(x="gdp", y="life_exp", size="pop", color="continent"), alpha=0.2) +
-   scale_x_log10() +
-   scale_size_area() +
-   scale_color_cmap_d() +
-   scale_y_continuous(breaks=[25, 50, 75], limits=[25, 80]))
+(
+   ggplot(hans_sml)
+   + geom_point(aes(x="gdp", y="life_exp", size="pop", color="continent"), alpha=0.2)
+   + scale_x_log10()
+   + scale_size_area()
+   + scale_color_cmap_d()
+   + scale_y_continuous(breaks=[25, 50, 75], limits=[25, 80])
+)
 ```
 
 

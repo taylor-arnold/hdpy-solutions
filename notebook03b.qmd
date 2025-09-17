@@ -65,8 +65,9 @@ Create a scatterplot with calories on the x-axis, sugar on the y-axis, and color
 changing by the category of the sugar content.
 
 ```{python}
-(ggplot(food) +
-   geom_point(aes(x="calories", y="sugar", color="sugar_value"))
+(
+   ggplot(food)
+   + geom_point(aes(x="calories", y="sugar", color="sugar_value"))
 )
 ```
 
@@ -77,11 +78,13 @@ Use the site [https://htmlcolorcodes.com/](https://htmlcolorcodes.com/) to find
 a good color. Nudge the labels so that the labels and points are readable.
 
 ```{python}
-(ggplot(food) +
-   geom_point(aes(x="calories", y="sugar"), color="#dddddd") +
-   geom_point(aes(x="calories", y="sugar"), color="#F5276C", data=food_my_table) +
-   geom_text(aes(x="calories", y="sugar", label="item"),
-             color="#F5276C", data=food_my_table, nudge_y=1.5, size=8)   
+(
+   ggplot(food)
+   + geom_point(aes(x="calories", y="sugar"), color="#dddddd")
+   + geom_point(aes(x="calories", y="sugar"),
+                color="#F5276C", data=food_my_table)
+   + geom_text(aes(x="calories", y="sugar", label="item"),
+               color="#F5276C", data=food_my_table, nudge_y=1.5, size=8)   
 )
 ```
 
@@ -157,6 +160,6 @@ with other library (plotnine, for example, requires use to convert a polars
 DataFrame into pandas before we can plot it), but polars can be much faster, 
 particularly for larger datasets. Expect it see it more in the future. What is
 even more important is to understand that while we are learning Python and
-specific functions in pandas and plotnine, the ideas (the Grammar of Graphics; filtering, selecting, sorting, and so forth) are more general techniques that 
+specific functions in pandas and plotnine, the ideas (the Grammar of Graphics;
+filtering, selecting, sorting, and so forth) are more general techniques that 
 persist across implementations.
-

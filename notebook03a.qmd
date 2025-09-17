@@ -41,8 +41,10 @@ With your new dataset, use a col (short for column) geometry to show the food gr
 on the x-axis and the number of items in each food group on the y-axis.
 
 ```{python}
-(ggplot(food_group_cnt) +
-   geom_col(aes("food_group", "count")))
+(
+   ggplot(food_group_cnt)
+   + geom_col(aes("food_group", "count"))
+)
 ```
 
 Let's now use some of our new row selection logic. Create a new dataset called `food_dairy`
@@ -58,33 +60,40 @@ Next, using the `food` dataset build a scatter plot with total fat on the x-axis
 calories on the y-axis. Try to do this without looking at your notes!
 
 ```{python}
-(ggplot(food) +
-   geom_point(aes(x="total_fat", y="calories")))
+(
+   ggplot(food)
+   + geom_point(aes(x="total_fat", y="calories"))
+)
 ```
 
-Finally, we will create a more complex plot with multiple layers. The first layer should
-have all of the food data as points with total fat on the x-axis and the calories on the
-y-axis. Make the color "#eeeeee" (it's a very light grey). The second layer will have
-a scatterplot with just the dairy items in the color "olivedrab". Finally, the third layer
-will have text labels for the dairy food items. Nudge the labels a bit so that we can easily
-see both the labels and the points for the dairy data.
+Finally, we will create a more complex plot with multiple layers. The first
+layer should have all of the food data as points with total fat on the x-axis
+and the calories on the y-axis. Make the color "#eeeeee" (it's a very light
+grey). The second layer will have a scatterplot with just the dairy items in the
+color "olivedrab". Finally, the third layer will have text labels for the dairy
+food items. Nudge the labels a bit so that we can easily see both the labels and
+the points for the dairy data.
 
 ```{python}
-(ggplot(food) +
-   geom_point(aes(x="total_fat", y="calories"), color="#eeeeee") +
-   geom_point(aes(x="total_fat", y="calories"), color="olivedrab", data=food_dairy) +
-   geom_text(aes(x="total_fat", y="calories", label="item"), nudge_y=10, color="olivedrab", data=food_dairy) )
+(
+   ggplot(food)
+   + geom_point(aes(x="total_fat", y="calories"), color="#eeeeee")
+   + geom_point(aes(x="total_fat", y="calories"), color="olivedrab", data=food_dairy)
+   + geom_text(aes(x="total_fat", y="calories", label="item"), nudge_y=10, color="olivedrab", data=food_dairy)
+)
 ```
 
-This kind of plot allows us understand a subset of our data in relation to the larger dataset. It
-also helps us include some text labels without having so many that we can't read them easily.
+This kind of plot allows us understand a subset of our data in relation to the
+larger dataset. It also helps us include some text labels without having so many
+that we can't read them easily.
 
 ## Lists: A Core Python Collection
 
-As a final step, let's learn about a basic type of Python object called a list (we'll see a few
-more basic types soon). A list is an ordered collection of items; the items can be of any type.
-To create a list, we use square brackets with the elements seperated by commas. Here is an example
-of a list of five numbers:
+As a final step, let's learn about a basic type of Python object called a list
+(we'll see a few more basic types soon). A list is an ordered collection of
+items; the items can be of any type. To create a list, we use square brackets
+with the elements seperated by commas. Here is an example of a list of five
+numbers:
 
 ```{python}
 #| tags: [noclear]
@@ -92,9 +101,9 @@ obj = [1, 5, 12, 2, 17]
 obj
 ```
 
-There are a lot of special methods we can use with lists, but for now our main reason for using
-lists will be to provide a list of strings giving one or more column names. For example, we can
-create a list like this:
+There are a lot of special methods we can use with lists, but for now our main
+reason for using lists will be to provide a list of strings giving one or more
+column names. For example, we can create a list like this:
 
 ```{python}
 #| tags: [noclear]
@@ -109,9 +118,9 @@ We can use lists of column names to select a subset of columns from a DataFrame:
 food.loc[:, ["total_fat", "food_group", "sugar"]]
 ```
 
-The other way that we can use lists is in combination with the method, which checks
-if a value is equal to at least one element of a list. This allows us, for example,
-to easily get all food items from two groups:
+The other way that we can use lists is in combination with the method, which
+checks if a value is equal to at least one element of a list. This allows us,
+for example, to easily get all food items from two groups:
 
 ```{python}
 #| tags: [noclear]

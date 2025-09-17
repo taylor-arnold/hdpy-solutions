@@ -44,15 +44,19 @@ food.describe()
 Scatter plots are one of the most fundamental tools for exploring relationships between two continuous variables. Let's start by examining how sugar and fiber content relate to each other in our food dataset. This can help us understand whether foods high in sugar tend to be low in fiber, or if there are other interesting patterns.
 
 ```{python}
-(ggplot(food) +
-   geom_point(aes(x='sugar', y='fiber')))
+(
+   ggplot(food)
+   + geom_point(aes(x='sugar', y='fiber'))
+)
 ```
 
 Create another scatter plot to explore the relationship between saturated fat and total fat. Since saturated fat is a component of total fat, we might expect to see a strong positive relationship. This type of analysis helps us understand the composition of foods and identify any outliers.
 
 ```{python}
-(ggplot(food) +
-   geom_point(aes(x='sat_fat', y='total_fat')))
+(
+   ggplot(food)
+   + geom_point(aes(x='sat_fat', y='total_fat'))
+)
 ```
 
 ## Using Segments to Show Differences
@@ -60,8 +64,10 @@ Create another scatter plot to explore the relationship between saturated fat an
 Sometimes we want to visualize the difference or range between two related variables. Line segments can effectively show this relationship. Here, we'll create segments that span from saturated fat to total fat values for each food, positioned along the calorie axis (x-axis). This visualization helps us see both the absolute fat content and the proportion that is saturated for foods with different calorie levels.
 
 ```{python}
-(ggplot(food) +
-   geom_segment(aes(x='calories', y='sat_fat', xend='calories', yend='total_fat')))
+(
+   ggplot(food)
+   + geom_segment(aes(x='calories', y='sat_fat', xend='calories', yend='total_fat'))
+)
 ```
 
 ## Adding Text Labels to Identify Data Points
@@ -69,8 +75,10 @@ Sometimes we want to visualize the difference or range between two related varia
 While scatter plots show patterns, we often want to identify specific data points. Text labels allow us to see which foods correspond to which points on our plot. This is particularly useful for identifying outliers or foods with interesting nutritional profiles.
 
 ```{python}
-(ggplot(food) +
-   geom_text(aes(x='sat_fat', y='total_fat', label='item')))
+(
+   ggplot(food)
+   + geom_text(aes(x='sat_fat', y='total_fat', label='item'))
+)
 ```
 
 ## Combining Multiple Geoms for Better Visualization
@@ -78,8 +86,10 @@ While scatter plots show patterns, we often want to identify specific data point
 Often, the most effective visualizations combine multiple geometric elements. Here we'll create a plot that shows both points (to clearly mark data locations) and text labels (to identify specific foods). We'll also adjust the positioning and size of labels to avoid overlap and improve readability. The `nudge_y` parameter shifts labels slightly away from their data points to reduce visual clutter.
 
 ```{python}
-(ggplot(food) +
-    geom_point(aes(x='sat_fat', y='total_fat')) +
-    geom_text(aes(x='sat_fat', y='total_fat', label='item'), 
-              nudge_y=0.4, size=8))
+(
+   ggplot(food)
+   + geom_point(aes(x='sat_fat', y='total_fat'))
+   + geom_text(aes(x='sat_fat', y='total_fat', label='item'), 
+               nudge_y=0.4, size=8)
+)
 ```
