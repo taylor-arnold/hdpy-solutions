@@ -185,6 +185,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook03c.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook03d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook03d.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -198,18 +204,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>We will start by importing the numpy and pandas modules, which will need for most of the notebooks. They should already be available in Colab.</p>
-<div id="16f4b7af" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="6c7d8aae" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <section id="exploring-the-core-based-statistical-areas-cbsa-dataset" class="level2">
 <h2 class="anchored" data-anchor-id="exploring-the-core-based-statistical-areas-cbsa-dataset">Exploring the core-based statistical areas (CBSA) dataset</h2>
 <p>Now, as in the text, we want to load the <code>cbsa</code> dataset. You should have seen the code to do this already, but we need to make an adjustment. In the text it is assumed that the data lives in the same place as our code. Here, our code is in Colab but the data is still over on GitHub. In order to load in the data, we have to start our path with the right address for the book on GitHub. It will be helpful to store this as a variable in Python, which we can do with the following code:</p>
-<div id="feebd542" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div id="5bc119d3" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>ubase <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>All of the datasets in the book can be accessed by combining the url base above with the code that you see in the book. In Python, we can combine two strings by simply adding them together. So, here is the code to read the <code>cbsa</code> dataset. Make sure you compare it to what is in the text of the book.</p>
-<div id="9c741bfd" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div id="a5367d82" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>cbsa <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/acs_cbsa.csv"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>cbsa</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -420,7 +426,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>A <em>method</em> is a function attached to an object. It is called by using the object name followed by the name of the function. From there, it works just like any other function. As shown in the text, use the <code>describe</code> method below to see a description of the columns in the <code>cbsa</code> dataset.</p>
-<div id="e7bed471" class="cell" data-execution_count="4">
+<div id="0b9cd24c" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>cbsa.describe()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
@@ -554,7 +560,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And, now, use the <code>info</code> method to find basic information about each of the columns in the dataset.</p>
-<div id="05d28985" class="cell" data-execution_count="5">
+<div id="d9039ea1" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>cbsa.info()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;class 'pandas.core.frame.DataFrame'&gt;
@@ -580,7 +586,7 @@ memory usage: 95.0+ KB</code></pre>
 </div>
 </div>
 <p>There are many more methods for DataFrame objects than the two shown in the text. Below, use the <code>nunique</code> method to see the number of unique values in each column. Go through each and make sure that they seem reasonable to you. Does anything seem surprising?</p>
-<div id="8c1356cb" class="cell" data-execution_count="6">
+<div id="f37f8689" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>cbsa.nunique()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <pre><code>name                835
@@ -600,7 +606,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>Some methods also take arguments. For example, the <code>sample</code> method takes an argument called <code>n</code>. It will return a random set of <code>n</code> rows from the dataset. Call this method below with a value of 10. Think about how random samples of the rows might be helpful in a data analysis project. Note that you can use either a positional argument or a named argument here (try to do both!)</p>
-<div id="b3a9f555" class="cell" data-execution_count="7">
+<div id="dc07e928" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cbsa.sample(n<span class="op">=</span><span class="dv">10</span>) <span class="co"># named argument</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>cbsa.sample(<span class="dv">10</span>) <span class="co"># unnamed argument</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
@@ -628,163 +634,163 @@ dtype: int64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">801</td>
-<td>Las Vegas</td>
-<td>29780</td>
+<td data-quarto-table-cell-role="th">602</td>
+<td>Newport</td>
+<td>35440</td>
 <td>W</td>
-<td>-104.852936</td>
-<td>35.634612</td>
-<td>0.031589</td>
-<td>1.828711</td>
-<td>44.1</td>
-<td>36538</td>
-<td>76.1</td>
-<td>529</td>
-<td>30.2</td>
+<td>-123.868285</td>
+<td>44.641351</td>
+<td>0.049866</td>
+<td>19.427228</td>
+<td>46.4</td>
+<td>54961</td>
+<td>69.9</td>
+<td>750</td>
+<td>29.5</td>
+<td>Pacific</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">401</td>
+<td>Moses Lake</td>
+<td>34180</td>
+<td>W</td>
+<td>-119.453473</td>
+<td>47.204349</td>
+<td>0.097874</td>
+<td>13.574575</td>
+<td>39.7</td>
+<td>63566</td>
+<td>64.0</td>
+<td>636</td>
+<td>25.1</td>
+<td>Pacific</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">29</td>
+<td>Las Vegas</td>
+<td>29820</td>
+<td>W</td>
+<td>-115.013625</td>
+<td>36.213907</td>
+<td>2.231147</td>
+<td>106.878725</td>
+<td>41.0</td>
+<td>64210</td>
+<td>57.1</td>
+<td>1004</td>
+<td>31.8</td>
 <td>Mountain</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">325</td>
-<td>Pittsfield</td>
-<td>38340</td>
-<td>NE</td>
-<td>-73.206656</td>
-<td>42.370146</td>
-<td>0.129089</td>
-<td>52.753268</td>
-<td>46.3</td>
-<td>63159</td>
-<td>74.4</td>
-<td>757</td>
-<td>31.4</td>
-<td>New England</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">786</td>
-<td>Malvern</td>
-<td>31680</td>
-<td>S</td>
-<td>-92.946114</td>
-<td>34.317750</td>
-<td>0.033096</td>
-<td>20.530199</td>
-<td>43.0</td>
-<td>46724</td>
-<td>78.7</td>
-<td>421</td>
-<td>26.8</td>
-<td>West South Central</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">141</td>
-<td>Trenton</td>
-<td>45940</td>
-<td>NE</td>
-<td>-74.701703</td>
-<td>40.283417</td>
-<td>0.384951</td>
-<td>650.172055</td>
-<td>44.7</td>
-<td>85687</td>
-<td>65.7</td>
-<td>1126</td>
-<td>30.2</td>
-<td>Middle Atlantic</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">555</td>
-<td>Ontario</td>
-<td>36620</td>
+<td data-quarto-table-cell-role="th">167</td>
+<td>Kennewick</td>
+<td>28420</td>
 <td>W</td>
-<td>-117.589277</td>
-<td>43.218942</td>
-<td>0.056241</td>
-<td>2.103687</td>
-<td>42.9</td>
-<td>52486</td>
-<td>65.8</td>
-<td>538</td>
-<td>23.4</td>
-<td>Pacific</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">266</td>
-<td>Kahului</td>
-<td>27980</td>
-<td>O</td>
-<td>-156.564321</td>
-<td>20.859779</td>
-<td>0.164568</td>
-<td>54.266649</td>
-<td>44.2</td>
-<td>88249</td>
-<td>67.1</td>
-<td>1241</td>
-<td>32.2</td>
+<td>-119.256001</td>
+<td>46.363146</td>
+<td>0.299864</td>
+<td>38.367645</td>
+<td>40.2</td>
+<td>75505</td>
+<td>70.6</td>
+<td>853</td>
+<td>28.2</td>
 <td>Pacific</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">60</td>
-<td>Greenville</td>
-<td>24860</td>
-<td>S</td>
-<td>-82.413329</td>
-<td>34.684806</td>
-<td>0.918166</td>
-<td>127.182460</td>
+<td data-quarto-table-cell-role="th">230</td>
+<td>Racine</td>
+<td>39540</td>
+<td>NC</td>
+<td>-88.061305</td>
+<td>42.747509</td>
+<td>0.197379</td>
+<td>224.255757</td>
+<td>43.2</td>
+<td>67224</td>
+<td>70.5</td>
+<td>659</td>
+<td>28.3</td>
+<td>East North Central</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">232</td>
+<td>Saginaw</td>
+<td>40980</td>
+<td>NC</td>
+<td>-84.053270</td>
+<td>43.335002</td>
+<td>0.190540</td>
+<td>90.318077</td>
+<td>41.5</td>
+<td>52749</td>
+<td>73.1</td>
+<td>602</td>
+<td>32.0</td>
+<td>East North Central</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">504</td>
+<td>Red Bluff</td>
+<td>39780</td>
+<td>W</td>
+<td>-122.234702</td>
+<td>40.125978</td>
+<td>0.065345</td>
+<td>8.523573</td>
 <td>41.8</td>
-<td>60544</td>
-<td>72.4</td>
-<td>821</td>
-<td>28.9</td>
+<td>52901</td>
+<td>67.6</td>
+<td>682</td>
+<td>32.4</td>
+<td>Pacific</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">513</td>
+<td>Forest City</td>
+<td>22580</td>
+<td>S</td>
+<td>-81.919799</td>
+<td>35.402527</td>
+<td>0.064592</td>
+<td>43.969614</td>
+<td>44.1</td>
+<td>45500</td>
+<td>73.3</td>
+<td>528</td>
+<td>30.4</td>
+<td>South Atlantic</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">42</td>
+<td>Raleigh</td>
+<td>39580</td>
+<td>S</td>
+<td>-78.461010</td>
+<td>35.756718</td>
+<td>1.391801</td>
+<td>250.282432</td>
+<td>41.8</td>
+<td>83581</td>
+<td>69.6</td>
+<td>1104</td>
+<td>28.1</td>
 <td>South Atlantic</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">99</td>
-<td>Spokane</td>
-<td>44060</td>
-<td>W</td>
-<td>-117.667867</td>
-<td>48.076990</td>
-<td>0.577534</td>
-<td>51.756249</td>
-<td>41.1</td>
-<td>63524</td>
-<td>67.7</td>
-<td>779</td>
-<td>29.9</td>
-<td>Pacific</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">185</td>
-<td>Amarillo</td>
-<td>11100</td>
+<td data-quarto-table-cell-role="th">673</td>
+<td>Cedartown</td>
+<td>16340</td>
 <td>S</td>
-<td>-101.908428</td>
-<td>35.249333</td>
-<td>0.268306</td>
-<td>19.984554</td>
-<td>40.3</td>
-<td>58878</td>
-<td>66.4</td>
-<td>745</td>
-<td>27.4</td>
-<td>West South Central</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">447</td>
-<td>Hinesville</td>
-<td>25980</td>
-<td>S</td>
-<td>-81.601903</td>
-<td>31.795903</td>
-<td>0.080732</td>
-<td>32.963160</td>
-<td>34.5</td>
-<td>50966</td>
-<td>50.9</td>
-<td>843</td>
-<td>29.4</td>
+<td>-85.188169</td>
+<td>34.001819</td>
+<td>0.042692</td>
+<td>52.794087</td>
+<td>41.8</td>
+<td>48958</td>
+<td>64.2</td>
+<td>477</td>
+<td>32.3</td>
 <td>South Atlantic</td>
 </tr>
 </tbody>
@@ -794,7 +800,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>Sometimes methods can return new DataFrame objects. In the code below, try out the <code>isnull</code> method. What happens?</p>
-<div id="095434c0" class="cell" data-execution_count="8">
+<div id="a96a6b38" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>cbsa.isnull()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
 <div>
@@ -1004,7 +1010,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>When one method returns another object, we can <em>chain</em> together methods by adding another method at the end of the result. Below, chain the <code>isnull</code> method with the <code>sum</code> method. Do you understand what this is doing?</p>
-<div id="0cceb1d5" class="cell" data-execution_count="9">
+<div id="34b90d3d" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>cbsa.isnull().<span class="bu">sum</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
 <pre><code>name                0
@@ -1024,7 +1030,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>The <code>get</code> method is another common DataFrame method that takes one argument which has the name of a column in the dataset. Use it below to get the ‘division’ column of the data.</p>
-<div id="2eeaff96" class="cell" data-execution_count="10">
+<div id="c6aab94b" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>cbsa.get(<span class="st">'division'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="10">
 <pre><code>0         Middle Atlantic
@@ -1042,7 +1048,7 @@ Name: division, Length: 934, dtype: object</code></pre>
 </div>
 </div>
 <p>The value returned by the <code>get</code> method is a new kind of object called a <em>Series</em>. It represents a single column of the data. Series objects have their own methods. One particularly helpful method is <code>value_counts</code>. Chain this together below to see the number of areas in each region of the country.</p>
-<div id="c3e53549" class="cell" data-execution_count="11">
+<div id="63a4cdaa" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>cbsa[<span class="st">'division'</span>].value_counts()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="11">
 <pre><code>division
@@ -1068,7 +1074,7 @@ Name: count, dtype: int64</code></pre>
 <section id="loading-other-datasets-from-the-book." class="level2">
 <h2 class="anchored" data-anchor-id="loading-other-datasets-from-the-book.">Loading other datasets from the book.</h2>
 <p>Now that you have an idea of how to load datasets from the book’s GitHub repository, modify the code from the text to load the food prices dataset in the chunk below:</p>
-<div id="67bb2cf1" class="cell" data-execution_count="12">
+<div id="49e2a2b6" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>food_prices <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/food_prices.csv"</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>food_prices</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="12">
@@ -1291,7 +1297,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>And, similarly, load the Wikipedia UK authors dataset.</p>
-<div id="34d69288" class="cell" data-execution_count="13">
+<div id="90572d5d" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/wiki_uk_meta.csv.gz"</span>)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>meta</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="13">
@@ -1435,7 +1441,7 @@ Name: count, dtype: int64</code></pre>
 <h2 class="anchored" data-anchor-id="loading-data-from-google-sheets">Loading data from Google sheets</h2>
 <p>Only working with data that has already been put online is fairly limiting. We will want to be able to get data in Python that we have created ourselves. Let’s see how to read data in from public Google sheets.</p>
 <p>Before we get there, it will be helpful to see a very nice feature of Python called f-strings. If you put the letter “f” before a string, then anything in the string inside of curly braces will be evaluated as a Python variable and stuck inside of the string. That sounds more complicated than it really is. Change the code below to have your name in the variable called <code>my_name</code> and run it. Notice what happens with the string. Feel free to experiment and see what else this can do.</p>
-<div id="92eb4a13" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="14">
+<div id="cd457bf7" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>my_name <span class="op">=</span> <span class="st">"Taylor"</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ss">f"My name is </span><span class="sc">{</span>my_name<span class="sc">}</span><span class="ss">"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="14">
@@ -1443,12 +1449,12 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Now, to read data in from Google sheets we need to know the file id and the sheet id. The file ID is in the url of the sheet after the “/d/” and the sheet id is after the variable <code>gid=</code>. Adjust the values below to match the sheet that we have from class:</p>
-<div id="9afeea3b" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="15">
+<div id="bccd6321" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>file_id <span class="op">=</span> <span class="st">"1CVHofm5ukU3CRh2-jvJdu_t4jPXRPFryOTZIo-lWN6E"</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>sheet_id <span class="op">=</span> <span class="st">"0"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Now that you have those, we can use them to construct a path the sheet that returns a CSV file. Run the code below to see what this looks like:</p>
-<div id="53a81ec9" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="16">
+<div id="6a19c67e" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="ss">f"https://docs.google.com/spreadsheets/d/</span><span class="sc">{</span>file_id<span class="sc">}</span><span class="ss">/export?format=csv&amp;gid=</span><span class="sc">{</span>sheet_id<span class="sc">}</span><span class="ss">"</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>url</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="16">
@@ -1456,7 +1462,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Now that we have a URL, it is straightforward to download the dataset just as we did with the book ones above. Do that below:</p>
-<div id="1789cbe3" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="17">
+<div id="bc2b8577" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="17">
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(url)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="17">
@@ -1636,7 +1642,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Try out a few of the functions that we have above in the code block below. If you want, you can add new code blocks in order to have multiple outputs of each.</p>
-<div id="185a6035" class="cell" data-execution_count="18">
+<div id="027eb390" class="cell" data-execution_count="18">
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>df.describe()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="18">
 <div>
