@@ -1,0 +1,126 @@
+As always, we start by loading our modules and doing a bit of set up:
+
+```{python}
+#| tags: [noclear]
+import pandas as pd
+import numpy as np
+from plotnine import *
+
+theme_set(theme_minimal())
+ubase = "https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"
+```
+
+We are going to load three different datasets today regarding the CBSA regions.
+The first is the main one we have seen many times:
+
+```{python}
+#| tags: [noclear]
+cbsa = pd.read_csv(ubase + "data/acs_cbsa.csv")
+cbsa
+```
+
+The second is the one you should have seen in the notes:
+
+```{python}
+#| tags: [noclear]
+lookup = pd.read_csv(ubase + "data/acs_cbsa_to_state.csv")
+lookup
+```
+
+And the final one is metadata about each of the states.
+
+```{python}
+#| tags: [noclear]
+state = pd.read_csv(ubase + "data/acs_state.csv")
+state
+```
+
+Before continuing, make sure you understand what the primary key(s) are for
+each of these three datasets.
+
+We are going to have a small set of difficult questions today. In the code below,
+make a dataset called `state_pop` that has one row for each state giving the total
+population that is within a CBSA region from that state. Try to use our new chain
+methods (hint: you'll need eval) and do this all in one big block. This is not easy!
+Take your time. Sort the final result by the population from largest to smallest and
+make sure to reset the index.
+
+```{python}
+state_pop = (
+    lookup.merge(cbsa, on="geoid")
+    .eval("pop_prop = prop * pop")
+    .groupby("state")
+    .agg(
+        pop_sum = ("pop_prop", "sum")
+    )
+    .reset_index()
+    .sort_values("pop_sum", ascending=False)
+)
+state_pop
+```
+
+Now, join the data you made above with the state dataset. These have different key
+names and you'll need to use `left_on` and `right_on` to make it work. Note what happens
+to the duplicated column name `state`. You don't need to save the output. We'll just recreate
+it in the next question.
+
+```{python}
+state.merge(state_pop, left_on="abb", right_on="state")
+```
+
+Now, copy our answer from above and use a chain of methods to compute the percentage of
+people in each state that are in a CBSA region. Save the results as `state_percent`.
+Make sure to sort the dataset from lowest to highest percentage. Note: Youd should 
+notice something strange with a couple of states due to an issue with the data (the
+populations can from a slightly different year than the CBSA data).
+
+```{python}
+state_percent = (
+    state
+    .merge(state_pop, left_on="abb", right_on="state")
+    .eval("pop_percent = 100 * pop_sum / pop")
+    .sort_values("pop_percent", ascending=False)
+)
+state_percent
+```
+
+Next, use the new dataset you just created to plot a scatter plot with the total
+population on the x-axis and the CBSA population on the y-axis. Add a line using the
+layer `geom_abline(slope=1, intercept=0)` and make sure to use our new format!
+
+```{python}
+(
+    ggplot(state_percent, aes("pop", "pop_sum"))
+    + geom_point()
+    + geom_abline(slope=1, intercept=0)
+)
+```
+
+We have now verified that the vast majority of people in a state live within a CBSA 
+region (well, hopefully you've done that).
+
+Using all of the tools that we have learned, compute the number of people in each state
+that own a home (in millions) and the percentage of people that own a home. Sort by the percentage.
+Try to do this all in one chain!
+
+```{python}
+percentage_own = (
+    lookup.merge(cbsa, on="geoid")
+    .eval("num_own = prop * pop * age_median")
+    .eval("pop_prop = prop * pop")
+    .groupby("state")
+    .agg(
+        num_own = ("num_own", "sum"),
+        pop_sum = ("pop_prop", "sum")
+    )
+    .reset_index()
+    .eval("prop_own = num_own / pop_sum")
+    .merge(state, left_on="state", right_on="abb")
+    .sort_values("prop_own", ascending=False)
+)
+percentage_own
+```
+
+Phew. That's a lot. If you finished this in class excellent work. If you needed more time or
+a lot of help, that's totally normal. Consider starting from scratch and tryin again sometime
+before next class.
