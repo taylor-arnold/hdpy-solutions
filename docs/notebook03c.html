@@ -191,6 +191,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook03d.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook04a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook04a.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -204,7 +210,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>As always, we start by loading our modules and doing a bit of set up:</p>
-<div id="b1a21d3c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="772e66b0" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> <span class="op">*</span></span>
@@ -215,7 +221,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="visualizing-the-paris-metro-system" class="level1">
 <h1>Visualizing the Paris Metro System</h1>
 <p>To start, let’s read into Python a new dataset. Take a few moments to understand its structure:</p>
-<div id="bb400240" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div id="4c608095" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>metro <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>ubase<span class="sc">}</span><span class="ss">/data/geo_paris_metro.csv"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>metro</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -354,7 +360,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, plot the dataset with longitude on the x-axis and latitude on the y-axis. This is just a map!</p>
-<div id="8a68ba0f" class="cell" data-execution_count="3">
+<div id="3dcd40ef" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>   ggplot(metro)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"lon"</span>, y<span class="op">=</span><span class="st">"lat"</span>))</span>
@@ -368,7 +374,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Adding to what you had above, include color for the points by setting color equal to “line_color”:</p>
-<div id="d47d9d7d" class="cell" data-execution_count="4">
+<div id="5ab67ff4" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>   ggplot(metro)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"lon"</span>, y<span class="op">=</span><span class="st">"lat"</span>, color<span class="op">=</span><span class="st">"line_color"</span>))</span>
@@ -382,7 +388,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>You’ll notice that the line colors are hex codes, but Python isn’t using the codes themselves. It doesn’t know that these are colors. Modify the plot by adding the <code>scale_color_identity()</code> to the plot as an extra line. Compare this to an official <a href="http://www.vidiani.com/maps/maps_of_europe/maps_of_france/paris/detailed_metro_system_map_of_paris_city.jpg">map of the Paris Metro</a>.</p>
-<div id="c2714af9" class="cell" data-execution_count="5">
+<div id="52641d28" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>   ggplot(metro)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"lon"</span>, y<span class="op">=</span><span class="st">"lat"</span>, color<span class="op">=</span><span class="st">"line_color"</span>))</span>
@@ -397,7 +403,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>This is a perfect dataset to use the <code>geom_segement</code> function. Add this to the points you had above by setting xend to “lon_end” and yend to “lat_end”. Include the line colors for the segments again. This should look even more like the official map.</p>
-<div id="23debb6e" class="cell" data-execution_count="6">
+<div id="acf3fc4c" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>   ggplot(metro)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"lon"</span>, y<span class="op">=</span><span class="st">"lat"</span>, color<span class="op">=</span><span class="st">"line_color"</span>))</span>
@@ -416,11 +422,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Create a new dataset called <code>metro_one</code> consisting of just those points that are from the metro line 1.</p>
-<div id="55a969c0" class="cell" data-execution_count="7">
+<div id="b9ead9ca" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>metro_one <span class="op">=</span> metro.loc[metro[<span class="st">'line'</span>] <span class="op">==</span> <span class="dv">1</span>, :]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Modify our previous plot by only having a segment and color for line one. Think about what steps are needed before you start coding.</p>
-<div id="66ebc538" class="cell" data-execution_count="8">
+<div id="c5ca27b4" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>   ggplot(metro)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"lon"</span>, y<span class="op">=</span><span class="st">"lat"</span>), color<span class="op">=</span><span class="st">"#dedede"</span>)</span>
@@ -440,7 +446,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Finally, recreate the plot above with line 4, but here include another layer consisting of the labels for the line using <code>geom_text</code>. Add an option <code>ha="left"</code> to make the labels go to the size of the station rather making it overrun the points.</p>
-<div id="6492cca2" class="cell" data-execution_count="9">
+<div id="a4397d64" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>metro_four <span class="op">=</span> metro.loc[metro[<span class="st">'line'</span>] <span class="op">==</span> <span class="dv">4</span>, :]</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>   ggplot(metro)</span>

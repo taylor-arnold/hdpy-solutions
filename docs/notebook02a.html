@@ -191,6 +191,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook03d.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook04a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook04a.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -204,23 +210,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>We will start by importing the numpy, pandas, and plotnine modules, which we will need for most of the notebooks. They should already be available in Colab. Note that we load all of the functions from plotnine by default, so there is no need to start the functions with a prefix.</p>
-<div id="fe20a81d" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="69547d80" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> <span class="op">*</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Next, we’ll set a clean, minimal theme for all our plots. This theme removes unnecessary visual clutter and helps focus attention on the data itself.</p>
-<div id="da118894" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div id="eb03d8a7" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>theme_set(theme_minimal())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>We’ll define a base URL for accessing our datasets. This makes it easier to load multiple datasets from the same repository without repeating the full URL each time.</p>
-<div id="16d20903" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div id="adc9ca23" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ubase <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <section id="exploring-food-nutrition-data" class="level2">
 <h2 class="anchored" data-anchor-id="exploring-food-nutrition-data">Exploring Food Nutrition Data</h2>
 <p>Now load the <code>food.csv</code> dataset containing nutritional information about various food items. Understanding the structure and contents of our data is always the first step in any data analysis project. Load the dataset using the code format we had last time.</p>
-<div id="b3df83f7" class="cell" data-execution_count="4">
+<div id="f5fb6dea" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>food <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/food.csv"</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>food</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
@@ -479,7 +485,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Using the <code>describe</code> method to understand the columns in the dataset.</p>
-<div id="1c7f2846" class="cell" data-execution_count="5">
+<div id="307a9a33" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>food.describe()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <div>
@@ -634,7 +640,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="basic-scatter-plots-for-exploring-relationships" class="level2">
 <h2 class="anchored" data-anchor-id="basic-scatter-plots-for-exploring-relationships">Basic Scatter Plots for Exploring Relationships</h2>
 <p>Scatter plots are one of the most fundamental tools for exploring relationships between two continuous variables. Let’s start by examining how sugar and fiber content relate to each other in our food dataset. This can help us understand whether foods high in sugar tend to be low in fiber, or if there are other interesting patterns.</p>
-<div id="6b128101" class="cell" data-execution_count="6">
+<div id="91b20f84" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>   ggplot(food)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">'sugar'</span>, y<span class="op">=</span><span class="st">'fiber'</span>))</span>
@@ -648,7 +654,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Create another scatter plot to explore the relationship between saturated fat and total fat. Since saturated fat is a component of total fat, we might expect to see a strong positive relationship. This type of analysis helps us understand the composition of foods and identify any outliers.</p>
-<div id="98cdc00c" class="cell" data-execution_count="7">
+<div id="610be8f4" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>   ggplot(food)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">'sat_fat'</span>, y<span class="op">=</span><span class="st">'total_fat'</span>))</span>
@@ -665,7 +671,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="using-segments-to-show-differences" class="level2">
 <h2 class="anchored" data-anchor-id="using-segments-to-show-differences">Using Segments to Show Differences</h2>
 <p>Sometimes we want to visualize the difference or range between two related variables. Line segments can effectively show this relationship. Here, we’ll create segments that span from saturated fat to total fat values for each food, positioned along the calorie axis (x-axis). This visualization helps us see both the absolute fat content and the proportion that is saturated for foods with different calorie levels.</p>
-<div id="f2ae9f91" class="cell" data-execution_count="8">
+<div id="3b64f7e6" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>   ggplot(food)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_segment(aes(x<span class="op">=</span><span class="st">'calories'</span>, y<span class="op">=</span><span class="st">'sat_fat'</span>, xend<span class="op">=</span><span class="st">'calories'</span>, yend<span class="op">=</span><span class="st">'total_fat'</span>))</span>
@@ -682,7 +688,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="adding-text-labels-to-identify-data-points" class="level2">
 <h2 class="anchored" data-anchor-id="adding-text-labels-to-identify-data-points">Adding Text Labels to Identify Data Points</h2>
 <p>While scatter plots show patterns, we often want to identify specific data points. Text labels allow us to see which foods correspond to which points on our plot. This is particularly useful for identifying outliers or foods with interesting nutritional profiles.</p>
-<div id="ff457bd8" class="cell" data-execution_count="9">
+<div id="07e4f29a" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>   ggplot(food)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_text(aes(x<span class="op">=</span><span class="st">'sat_fat'</span>, y<span class="op">=</span><span class="st">'total_fat'</span>, label<span class="op">=</span><span class="st">'item'</span>))</span>
@@ -699,7 +705,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="combining-multiple-geoms-for-better-visualization" class="level2">
 <h2 class="anchored" data-anchor-id="combining-multiple-geoms-for-better-visualization">Combining Multiple Geoms for Better Visualization</h2>
 <p>Often, the most effective visualizations combine multiple geometric elements. Here we’ll create a plot that shows both points (to clearly mark data locations) and text labels (to identify specific foods). We’ll also adjust the positioning and size of labels to avoid overlap and improve readability. The <code>nudge_y</code> parameter shifts labels slightly away from their data points to reduce visual clutter.</p>
-<div id="1d40d632" class="cell" data-execution_count="10">
+<div id="5e378b54" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>   ggplot(food)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">'sat_fat'</span>, y<span class="op">=</span><span class="st">'total_fat'</span>))</span>

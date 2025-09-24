@@ -191,6 +191,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook03d.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook04a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook04a.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -204,7 +210,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>As always, we start by loading our modules and doing a bit of set up:</p>
-<div id="aef87a2c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="5d194f89" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> <span class="op">*</span></span>
@@ -215,7 +221,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="class-dataset" class="level2">
 <h2 class="anchored" data-anchor-id="class-dataset">Class Dataset</h2>
 <p>We are going to start by loading the class dataset. You should have uploaded this file to your Colab workspace as a CSV file. Then, use <code>pd.read_csv</code> to load the data into Python. Give it an informative name.</p>
-<div id="22ece824" class="cell" data-execution_count="2">
+<div id="513f91b5" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># You should have loaded this in using the Colab interface; I'm using</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># the second section's data, which I put on our website for these solutions</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -492,7 +498,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Next, great a column for the number of calories in 200 grams by doubling the number of calories in 100 grams.</p>
-<div id="9e1eb776" class="cell" data-execution_count="3">
+<div id="780254c9" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>food.loc[:, <span class="st">"calories200g"</span>] <span class="op">=</span> food[<span class="st">"calories"</span>] <span class="op">*</span> <span class="dv">2</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>food</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -798,7 +804,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, build a column called <code>sugar_value</code> that provides a categorical summary of the sugar content, either “high”, “medium”, or “low”.</p>
-<div id="722d94a4" class="cell" data-execution_count="4">
+<div id="6dd3008a" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>food.loc[:, <span class="st">"sugar_value"</span>] <span class="op">=</span> <span class="st">"low"</span>                       <span class="co"># this is my default</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>food.loc[food[<span class="st">"sugar"</span>] <span class="op">&gt;</span> <span class="dv">10</span>, <span class="st">"sugar_value"</span>] <span class="op">=</span> <span class="st">"medium"</span>   <span class="co"># could use any cutoff</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>food.loc[food[<span class="st">"sugar"</span>] <span class="op">&gt;</span> <span class="dv">15</span>, <span class="st">"sugar_value"</span>] <span class="op">=</span> <span class="st">"high"</span>     <span class="co"># for these two</span></span>
@@ -1138,7 +1144,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>If we use the method <code>.head(10)</code>, we will get the first ten rows of a DataFrame object. Use this to get the 10 most caloric food items. Save this as a new dataset name.</p>
-<div id="e36d3737" class="cell" data-execution_count="5">
+<div id="6084a099" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>food_most_caloric <span class="op">=</span> food.sort_values(<span class="st">"calories"</span>, ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">10</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>food_most_caloric</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
@@ -1266,7 +1272,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Finally, in terms of making datasets, create a dataset with only those data from others at your table. Save this as a new dataset. Hint: You might need to look at the solutions from the last notebook to make this work.</p>
-<div id="7ed20e96" class="cell" data-execution_count="6">
+<div id="ec8058d7" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># I just picked two students at random for my list</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>food_my_table <span class="op">=</span> food.loc[food[<span class="st">"student"</span>].isin([<span class="st">"bluedog"</span>, <span class="st">"golden_bear"</span>])]</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>food_my_table</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -1335,7 +1341,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Create a scatterplot with calories on the x-axis, sugar on the y-axis, and color changing by the category of the sugar content.</p>
-<div id="aaba5b0d" class="cell" data-execution_count="7">
+<div id="948382bc" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>   ggplot(food)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"calories"</span>, y<span class="op">=</span><span class="st">"sugar"</span>, color<span class="op">=</span><span class="st">"sugar_value"</span>))</span>
@@ -1349,7 +1355,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Finally, follow the approach from the last notebook to create a plot with calories on the x-axis and sugar on the y-axis with the color equal to a light gray. Then highlight the items from your group and add labels using a different color. Use the site <a href="https://htmlcolorcodes.com/">https://htmlcolorcodes.com/</a> to find a good color. Nudge the labels so that the labels and points are readable.</p>
-<div id="c0953fcb" class="cell" data-execution_count="8">
+<div id="39b2cd90" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>   ggplot(food)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"calories"</span>, y<span class="op">=</span><span class="st">"sugar"</span>), color<span class="op">=</span><span class="st">"#dddddd"</span>)</span>
@@ -1370,11 +1376,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="polars" class="level2">
 <h2 class="anchored" data-anchor-id="polars">Polars</h2>
 <p>As a bit of a divergence, let’s see how another Python library called polars (usually abbreviated to <code>pl</code> when loaded in) allows us to apply similar functions to a tabular dataset. I will write the code for you, but please take a few minutes to look at the code and output and compare with the polars code we have been using so far. To start, we load the new module in:</p>
-<div id="57d20a99" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="9">
+<div id="51aad4e5" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Next, we use the same-named function to read the csv file into Python. Note that the output looks slightly different:</p>
-<div id="b3a3d38d" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="10">
+<div id="a8f07c5a" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>food <span class="op">=</span> pl.read_csv(ubase <span class="op">+</span> <span class="st">"data/food.csv"</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>food</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="10">
@@ -1643,7 +1649,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Here is an example of filtering rows:</p>
-<div id="48553bab" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="11">
+<div id="f5bb2d70" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>food.<span class="bu">filter</span>(pl.col(<span class="st">"sat_fat"</span>) <span class="op">&gt;</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="11">
 <div><style>
@@ -1911,7 +1917,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Here is an example of sorting the data (here, in descending order):</p>
-<div id="9c363cfe" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="12">
+<div id="ba22415b" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>food.sort(<span class="st">"sat_fat"</span>, descending<span class="op">=</span><span class="va">True</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="12">
 <div><style>
@@ -2179,7 +2185,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And here is an example of selecting two columns:</p>
-<div id="c8f5094e" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="13">
+<div id="573f827f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>food.select([<span class="st">"item"</span>, <span class="st">"sat_fat"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="13">
 <div><style>
@@ -2252,7 +2258,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Creating columns requires a little more work. Here is the method in polars to create a new column based on two existing columns:</p>
-<div id="825f0df5" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="14">
+<div id="ea08bdd5" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>food.with_columns([</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    (pl.col(<span class="st">"sat_fat"</span>) <span class="op">/</span> pl.col(<span class="st">"total_fat"</span>)).alias(<span class="st">"ratio"</span>)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -2535,7 +2541,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Finally, we can chain together multiple operations to run them all in polars.</p>
-<div id="a41f34a8" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="15">
+<div id="79b2e06d" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>   food</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>   .with_columns([</span>
