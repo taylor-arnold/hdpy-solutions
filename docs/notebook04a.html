@@ -210,7 +210,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>As always, we start by loading our modules and doing a bit of set up:</p>
-<div id="f0b613eb" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="177b1fb0" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> <span class="op">*</span></span>
@@ -219,7 +219,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>ubase <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>We are going to load three different datasets today regarding the CBSA regions. The first is the main one we have seen many times:</p>
-<div id="f503327c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div id="46ffccb6" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>cbsa <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/acs_cbsa.csv"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>cbsa</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -430,7 +430,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>The second is the one you should have seen in the notes:</p>
-<div id="ae98fa8a" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div id="7305ad2e" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>lookup <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/acs_cbsa_to_state.csv"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>lookup</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -521,7 +521,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And the final one is metadata about each of the states.</p>
-<div id="41361ed3" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
+<div id="301e0b96" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>state <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/acs_state.csv"</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>state</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
@@ -846,7 +846,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Before continuing, make sure you understand what the primary key(s) are for each of these three datasets.</p>
 <p>We are going to have a small set of difficult questions today. In the code below, make a dataset called <code>state_pop</code> that has one row for each state giving the total population that is within a CBSA region from that state. Try to use our new chain methods (hint: you’ll need eval) and do this all in one big block. This is not easy! Take your time. Sort the final result by the population from largest to smallest and make sure to reset the index.</p>
-<div id="20398c4a" class="cell" data-execution_count="5">
+<div id="9ce80cf5" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>state_pop <span class="op">=</span> (</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    lookup.merge(cbsa, on<span class="op">=</span><span class="st">"geoid"</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">eval</span>(<span class="st">"pop_prop = prop * pop"</span>)</span>
@@ -1133,7 +1133,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, join the data you made above with the state dataset. These have different key names and you’ll need to use <code>left_on</code> and <code>right_on</code> to make it work. Note what happens to the duplicated column name <code>state</code>. You don’t need to save the output. We’ll just recreate it in the next question.</p>
-<div id="e71fd91f" class="cell" data-execution_count="6">
+<div id="04138660" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>state.merge(state_pop, left_on<span class="op">=</span><span class="st">"abb"</span>, right_on<span class="op">=</span><span class="st">"state"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <div>
@@ -1558,7 +1558,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, copy our answer from above and use a chain of methods to compute the percentage of people in each state that are in a CBSA region. Save the results as <code>state_percent</code>. Make sure to sort the dataset from lowest to highest percentage. Note: Youd should notice something strange with a couple of states due to an issue with the data (the populations can from a slightly different year than the CBSA data).</p>
-<div id="ae8df08f" class="cell" data-execution_count="7">
+<div id="458e8a60" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>state_percent <span class="op">=</span> (</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    state</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    .merge(state_pop, left_on<span class="op">=</span><span class="st">"abb"</span>, right_on<span class="op">=</span><span class="st">"state"</span>)</span>
@@ -2040,7 +2040,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Next, use the new dataset you just created to plot a scatter plot with the total population on the x-axis and the CBSA population on the y-axis. Add a line using the layer <code>geom_abline(slope=1, intercept=0)</code> and make sure to use our new format!</p>
-<div id="84d054b5" class="cell" data-execution_count="8">
+<div id="da08ac38" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    ggplot(state_percent, aes(<span class="st">"pop"</span>, <span class="st">"pop_sum"</span>))</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_point()</span>
@@ -2056,10 +2056,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>We have now verified that the vast majority of people in a state live within a CBSA region (well, hopefully you’ve done that).</p>
 <p>Using all of the tools that we have learned, compute the number of people in each state that own a home (in millions) and the percentage of people that own a home. Sort by the percentage. Try to do this all in one chain!</p>
-<div id="54249d4e" class="cell" data-execution_count="9">
+<div id="ede336ab" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>percentage_own <span class="op">=</span> (</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    lookup.merge(cbsa, on<span class="op">=</span><span class="st">"geoid"</span>)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">eval</span>(<span class="st">"num_own = prop * pop * age_median"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">eval</span>(<span class="st">"num_own = prop * pop * percent_own / 100"</span>)</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">eval</span>(<span class="st">"pop_prop = prop * pop"</span>)</span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"state"</span>)</span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
@@ -2091,504 +2091,504 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">6</td>
-<td>CT</td>
-<td>158.985836</td>
-<td>3.604946</td>
-<td>44.102145</td>
-<td>Connecticut</td>
-<td>CT</td>
-<td>3.605330</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">45</td>
-<td>VT</td>
-<td>20.648201</td>
-<td>0.469582</td>
-<td>43.971421</td>
-<td>Vermont</td>
-<td>VT</td>
-<td>0.641637</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">29</td>
-<td>NH</td>
-<td>58.411643</td>
-<td>1.328683</td>
-<td>43.962063</td>
-<td>New Hampshire</td>
-<td>NH</td>
-<td>1.372175</td>
-</tr>
-<tr class="even">
 <td data-quarto-table-cell-role="th">20</td>
 <td>ME</td>
-<td>40.818960</td>
+<td>0.704607</td>
 <td>0.933674</td>
-<td>43.718643</td>
+<td>0.754660</td>
 <td>Maine</td>
 <td>ME</td>
 <td>1.357046</td>
 </tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">37</td>
-<td>PA</td>
-<td>544.695119</td>
-<td>12.598877</td>
-<td>43.233624</td>
-<td>Pennsylvania</td>
-<td>PA</td>
-<td>12.970650</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">8</td>
-<td>FL</td>
-<td>900.354830</td>
-<td>20.891949</td>
-<td>43.095780</td>
-<td>Florida</td>
-<td>FL</td>
-<td>21.339762</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">38</td>
-<td>RI</td>
-<td>46.921097</td>
-<td>1.091188</td>
-<td>43.000000</td>
-<td>Rhode Island</td>
-<td>RI</td>
-<td>1.091949</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">30</td>
-<td>NJ</td>
-<td>401.832519</td>
-<td>9.345089</td>
-<td>42.999323</td>
-<td>New Jersey</td>
-<td>NJ</td>
-<td>9.234024</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">7</td>
-<td>DE</td>
-<td>42.441488</td>
-<td>0.988162</td>
-<td>42.949928</td>
-<td>Delaware</td>
-<td>DE</td>
-<td>0.981892</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">33</td>
-<td>NY</td>
-<td>841.870825</td>
-<td>19.611244</td>
-<td>42.927967</td>
-<td>New York</td>
-<td>NY</td>
-<td>20.114745</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">48</td>
-<td>WV</td>
-<td>62.886764</td>
-<td>1.465027</td>
-<td>42.925330</td>
-<td>West Virginia</td>
-<td>WV</td>
-<td>1.801049</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">18</td>
-<td>MA</td>
-<td>298.658323</td>
-<td>6.972060</td>
-<td>42.836455</td>
-<td>Massachusetts</td>
-<td>MA</td>
-<td>6.991852</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">19</td>
-<td>MD</td>
-<td>257.869806</td>
-<td>6.061999</td>
-<td>42.538740</td>
-<td>Maryland</td>
-<td>MD</td>
-<td>6.148545</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">34</td>
-<td>OH</td>
-<td>479.596474</td>
-<td>11.323343</td>
-<td>42.354670</td>
-<td>Ohio</td>
-<td>OH</td>
-<td>11.769923</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">10</td>
-<td>HI</td>
-<td>61.495504</td>
-<td>1.453450</td>
-<td>42.310023</td>
-<td>Hawaii</td>
-<td>HI</td>
-<td>1.453498</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">21</td>
-<td>MI</td>
-<td>389.347777</td>
-<td>9.260404</td>
-<td>42.044362</td>
-<td>Michigan</td>
-<td>MI</td>
-<td>10.062512</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">26</td>
-<td>NC</td>
-<td>411.324706</td>
-<td>9.798834</td>
-<td>41.976904</td>
-<td>North Carolina</td>
-<td>NC</td>
-<td>10.367022</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">13</td>
-<td>IL</td>
-<td>511.726130</td>
-<td>12.193872</td>
-<td>41.965843</td>
-<td>Illinois</td>
-<td>IL</td>
-<td>12.821813</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">44</td>
-<td>VA</td>
-<td>326.794614</td>
-<td>7.797492</td>
-<td>41.910220</td>
-<td>Virginia</td>
-<td>VA</td>
-<td>8.582479</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
-<td>AL</td>
-<td>191.948176</td>
-<td>4.586499</td>
-<td>41.850693</td>
-<td>Alabama</td>
-<td>AL</td>
-<td>4.997675</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">47</td>
-<td>WI</td>
-<td>214.842971</td>
-<td>5.135194</td>
-<td>41.837365</td>
-<td>Wisconsin</td>
-<td>WI</td>
-<td>5.871661</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">39</td>
-<td>SC</td>
-<td>200.196700</td>
-<td>4.799287</td>
-<td>41.713842</td>
-<td>South Carolina</td>
-<td>SC</td>
-<td>5.078903</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">41</td>
-<td>TN</td>
-<td>260.779460</td>
-<td>6.260600</td>
-<td>41.654071</td>
-<td>Tennessee</td>
-<td>TN</td>
-<td>6.859497</td>
-</tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">22</td>
 <td>MN</td>
-<td>214.299068</td>
+<td>3.879909</td>
 <td>5.148717</td>
-<td>41.621837</td>
+<td>0.753568</td>
 <td>Minnesota</td>
 <td>MN</td>
 <td>5.670472</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">14</td>
-<td>IN</td>
-<td>264.597333</td>
-<td>6.358915</td>
-<td>41.610453</td>
-<td>Indiana</td>
-<td>IN</td>
-<td>6.751340</td>
+<td data-quarto-table-cell-role="th">21</td>
+<td>MI</td>
+<td>6.880380</td>
+<td>9.260404</td>
+<td>0.742989</td>
+<td>Michigan</td>
+<td>MI</td>
+<td>10.062512</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">24</td>
-<td>MS</td>
-<td>100.074337</td>
-<td>2.408367</td>
-<td>41.552775</td>
-<td>Mississippi</td>
-<td>MS</td>
-<td>2.967023</td>
+<td data-quarto-table-cell-role="th">48</td>
+<td>WV</td>
+<td>1.087376</td>
+<td>1.465027</td>
+<td>0.742223</td>
+<td>West Virginia</td>
+<td>WV</td>
+<td>1.801049</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">9</td>
-<td>GA</td>
-<td>409.540547</td>
-<td>9.857468</td>
-<td>41.546220</td>
-<td>Georgia</td>
-<td>GA</td>
-<td>10.625615</td>
+<td data-quarto-table-cell-role="th">43</td>
+<td>UT</td>
+<td>2.285234</td>
+<td>3.087787</td>
+<td>0.740088</td>
+<td>Utah</td>
+<td>UT</td>
+<td>3.231370</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">36</td>
-<td>OR</td>
-<td>169.681190</td>
-<td>4.092180</td>
-<td>41.464744</td>
-<td>Oregon</td>
-<td>OR</td>
-<td>4.207177</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
-<td>AR</td>
-<td>104.112366</td>
-<td>2.515792</td>
-<td>41.383540</td>
-<td>Arkansas</td>
-<td>AR</td>
-<td>3.006309</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">16</td>
-<td>KY</td>
-<td>148.155912</td>
-<td>3.583282</td>
-<td>41.346433</td>
-<td>Kentucky</td>
-<td>KY</td>
-<td>4.494141</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">23</td>
-<td>MO</td>
-<td>220.099145</td>
-<td>5.329427</td>
-<td>41.298842</td>
-<td>Missouri</td>
-<td>MO</td>
-<td>6.141534</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">17</td>
-<td>LA</td>
-<td>180.262571</td>
-<td>4.369329</td>
-<td>41.256349</td>
-<td>Louisiana</td>
-<td>LA</td>
-<td>4.657305</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">11</td>
-<td>IA</td>
-<td>99.625612</td>
-<td>2.417281</td>
-<td>41.213914</td>
-<td>Iowa</td>
-<td>IA</td>
-<td>3.179090</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">31</td>
-<td>NM</td>
-<td>83.258097</td>
-<td>2.021296</td>
-<td>41.190452</td>
-<td>New Mexico</td>
-<td>NM</td>
-<td>2.109366</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">32</td>
-<td>NV</td>
-<td>124.648020</td>
-<td>3.027510</td>
-<td>41.171795</td>
-<td>Nevada</td>
-<td>NV</td>
-<td>3.059238</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">4</td>
-<td>CA</td>
-<td>1611.173325</td>
-<td>39.177388</td>
-<td>41.125083</td>
-<td>California</td>
-<td>CA</td>
-<td>39.455353</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">25</td>
-<td>MT</td>
-<td>29.678715</td>
-<td>0.722093</td>
-<td>41.100959</td>
-<td>Montana</td>
-<td>MT</td>
-<td>1.077978</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
-<td>AZ</td>
-<td>285.536925</td>
-<td>6.986343</td>
-<td>40.870728</td>
-<td>Arizona</td>
-<td>AZ</td>
-<td>7.079203</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">28</td>
-<td>NE</td>
-<td>65.741969</td>
-<td>1.609239</td>
-<td>40.852838</td>
-<td>Nebraska</td>
-<td>NE</td>
-<td>1.951480</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">15</td>
-<td>KS</td>
-<td>103.879198</td>
-<td>2.544964</td>
-<td>40.817549</td>
-<td>Kansas</td>
-<td>KS</td>
-<td>2.932099</td>
+<td data-quarto-table-cell-role="th">45</td>
+<td>VT</td>
+<td>0.347151</td>
+<td>0.469582</td>
+<td>0.739275</td>
+<td>Vermont</td>
+<td>VT</td>
+<td>0.641637</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">49</td>
 <td>WY</td>
-<td>17.684611</td>
+<td>0.319759</td>
 <td>0.433545</td>
-<td>40.790722</td>
+<td>0.737546</td>
 <td>Wyoming</td>
 <td>WY</td>
 <td>0.576641</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">46</td>
-<td>WA</td>
-<td>303.644334</td>
-<td>7.448831</td>
-<td>40.764022</td>
-<td>Washington</td>
-<td>WA</td>
-<td>7.617364</td>
+<td data-quarto-table-cell-role="th">11</td>
+<td>IA</td>
+<td>1.772993</td>
+<td>2.417281</td>
+<td>0.733466</td>
+<td>Iowa</td>
+<td>IA</td>
+<td>3.179090</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">37</td>
+<td>PA</td>
+<td>9.189211</td>
+<td>12.598877</td>
+<td>0.729367</td>
+<td>Pennsylvania</td>
+<td>PA</td>
+<td>12.970650</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">12</td>
+<td>ID</td>
+<td>1.219229</td>
+<td>1.671641</td>
+<td>0.729361</td>
+<td>Idaho</td>
+<td>ID</td>
+<td>1.811617</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">40</td>
 <td>SD</td>
-<td>27.152759</td>
+<td>0.479704</td>
 <td>0.667290</td>
-<td>40.691080</td>
+<td>0.718884</td>
 <td>South Dakota</td>
 <td>SD</td>
 <td>0.881785</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">42</td>
-<td>TX</td>
-<td>1116.998235</td>
-<td>27.498906</td>
-<td>40.619734</td>
-<td>Texas</td>
-<td>TX</td>
-<td>28.862581</td>
+<td data-quarto-table-cell-role="th">7</td>
+<td>DE</td>
+<td>0.709275</td>
+<td>0.988162</td>
+<td>0.717772</td>
+<td>Delaware</td>
+<td>DE</td>
+<td>0.981892</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">35</td>
-<td>OK</td>
-<td>137.754501</td>
-<td>3.397962</td>
-<td>40.540324</td>
-<td>Oklahoma</td>
-<td>OK</td>
-<td>3.948136</td>
+<td data-quarto-table-cell-role="th">29</td>
+<td>NH</td>
+<td>0.951051</td>
+<td>1.328683</td>
+<td>0.715785</td>
+<td>New Hampshire</td>
+<td>NH</td>
+<td>1.372175</td>
 </tr>
 <tr class="even">
+<td data-quarto-table-cell-role="th">14</td>
+<td>IN</td>
+<td>4.538872</td>
+<td>6.358915</td>
+<td>0.713781</td>
+<td>Indiana</td>
+<td>IN</td>
+<td>6.751340</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">25</td>
+<td>MT</td>
+<td>0.512696</td>
+<td>0.722093</td>
+<td>0.710014</td>
+<td>Montana</td>
+<td>MT</td>
+<td>1.077978</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>AL</td>
+<td>3.252592</td>
+<td>4.586499</td>
+<td>0.709167</td>
+<td>Alabama</td>
+<td>AL</td>
+<td>4.997675</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">39</td>
+<td>SC</td>
+<td>3.401112</td>
+<td>4.799287</td>
+<td>0.708670</td>
+<td>South Carolina</td>
+<td>SC</td>
+<td>5.078903</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">23</td>
+<td>MO</td>
+<td>3.765948</td>
+<td>5.329427</td>
+<td>0.706633</td>
+<td>Missouri</td>
+<td>MO</td>
+<td>6.141534</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">31</td>
+<td>NM</td>
+<td>1.419125</td>
+<td>2.021296</td>
+<td>0.702087</td>
+<td>New Mexico</td>
+<td>NM</td>
+<td>2.109366</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">28</td>
+<td>NE</td>
+<td>1.126595</td>
+<td>1.609239</td>
+<td>0.700079</td>
+<td>Nebraska</td>
+<td>NE</td>
+<td>1.951480</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">47</td>
+<td>WI</td>
+<td>3.584113</td>
+<td>5.135194</td>
+<td>0.697951</td>
+<td>Wisconsin</td>
+<td>WI</td>
+<td>5.871661</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">13</td>
+<td>IL</td>
+<td>8.509923</td>
+<td>12.193872</td>
+<td>0.697885</td>
+<td>Illinois</td>
+<td>IL</td>
+<td>12.821813</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>CT</td>
+<td>2.511938</td>
+<td>3.604946</td>
+<td>0.696803</td>
+<td>Connecticut</td>
+<td>CT</td>
+<td>3.605330</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">34</td>
+<td>OH</td>
+<td>7.886580</td>
+<td>11.323343</td>
+<td>0.696489</td>
+<td>Ohio</td>
+<td>OH</td>
+<td>11.769923</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">19</td>
+<td>MD</td>
+<td>4.214688</td>
+<td>6.061999</td>
+<td>0.695264</td>
+<td>Maryland</td>
+<td>MD</td>
+<td>6.148545</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">16</td>
+<td>KY</td>
+<td>2.474625</td>
+<td>3.583282</td>
+<td>0.690603</td>
+<td>Kentucky</td>
+<td>KY</td>
+<td>4.494141</td>
+</tr>
+<tr class="odd">
 <td data-quarto-table-cell-role="th">5</td>
 <td>CO</td>
-<td>218.828857</td>
+<td>3.732222</td>
 <td>5.418010</td>
-<td>40.389157</td>
+<td>0.688855</td>
 <td>Colorado</td>
 <td>CO</td>
 <td>5.723176</td>
 </tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">41</td>
+<td>TN</td>
+<td>4.293221</td>
+<td>6.260600</td>
+<td>0.685752</td>
+<td>Tennessee</td>
+<td>TN</td>
+<td>6.859497</td>
+</tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">12</td>
-<td>ID</td>
-<td>67.385181</td>
-<td>1.671641</td>
-<td>40.310808</td>
-<td>Idaho</td>
-<td>ID</td>
-<td>1.811617</td>
+<td data-quarto-table-cell-role="th">17</td>
+<td>LA</td>
+<td>2.986713</td>
+<td>4.369329</td>
+<td>0.683563</td>
+<td>Louisiana</td>
+<td>LA</td>
+<td>4.657305</td>
 </tr>
 <tr class="even">
+<td data-quarto-table-cell-role="th">15</td>
+<td>KS</td>
+<td>1.730480</td>
+<td>2.544964</td>
+<td>0.679963</td>
+<td>Kansas</td>
+<td>KS</td>
+<td>2.932099</td>
+</tr>
+<tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
 <td>AK</td>
-<td>21.440755</td>
+<td>0.367462</td>
 <td>0.542680</td>
-<td>39.509021</td>
+<td>0.677125</td>
 <td>Alaska</td>
 <td>AK</td>
 <td>0.735951</td>
 </tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">18</td>
+<td>MA</td>
+<td>4.717138</td>
+<td>6.972060</td>
+<td>0.676577</td>
+<td>Massachusetts</td>
+<td>MA</td>
+<td>6.991852</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">26</td>
+<td>NC</td>
+<td>6.620766</td>
+<td>9.798834</td>
+<td>0.675669</td>
+<td>North Carolina</td>
+<td>NC</td>
+<td>10.367022</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">24</td>
+<td>MS</td>
+<td>1.624731</td>
+<td>2.408367</td>
+<td>0.674619</td>
+<td>Mississippi</td>
+<td>MS</td>
+<td>2.967023</td>
+</tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">27</td>
 <td>ND</td>
-<td>22.337544</td>
+<td>0.389245</td>
 <td>0.577765</td>
-<td>38.661993</td>
+<td>0.673708</td>
 <td>North Dakota</td>
 <td>ND</td>
 <td>0.773344</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">43</td>
-<td>UT</td>
-<td>116.338630</td>
-<td>3.087787</td>
-<td>37.677023</td>
-<td>Utah</td>
-<td>UT</td>
-<td>3.231370</td>
+<td data-quarto-table-cell-role="th">44</td>
+<td>VA</td>
+<td>5.253001</td>
+<td>7.797492</td>
+<td>0.673678</td>
+<td>Virginia</td>
+<td>VA</td>
+<td>8.582479</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">3</td>
+<td>AZ</td>
+<td>4.682000</td>
+<td>6.986343</td>
+<td>0.670165</td>
+<td>Arizona</td>
+<td>AZ</td>
+<td>7.079203</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">2</td>
+<td>AR</td>
+<td>1.677433</td>
+<td>2.515792</td>
+<td>0.666762</td>
+<td>Arkansas</td>
+<td>AR</td>
+<td>3.006309</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">35</td>
+<td>OK</td>
+<td>2.264952</td>
+<td>3.397962</td>
+<td>0.666562</td>
+<td>Oklahoma</td>
+<td>OK</td>
+<td>3.948136</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">38</td>
+<td>RI</td>
+<td>0.725640</td>
+<td>1.091188</td>
+<td>0.665000</td>
+<td>Rhode Island</td>
+<td>RI</td>
+<td>1.091949</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>FL</td>
+<td>13.869195</td>
+<td>20.891949</td>
+<td>0.663854</td>
+<td>Florida</td>
+<td>FL</td>
+<td>21.339762</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">46</td>
+<td>WA</td>
+<td>4.930126</td>
+<td>7.448831</td>
+<td>0.661866</td>
+<td>Washington</td>
+<td>WA</td>
+<td>7.617364</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">36</td>
+<td>OR</td>
+<td>2.706834</td>
+<td>4.092180</td>
+<td>0.661465</td>
+<td>Oregon</td>
+<td>OR</td>
+<td>4.207177</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>GA</td>
+<td>6.514362</td>
+<td>9.857468</td>
+<td>0.660856</td>
+<td>Georgia</td>
+<td>GA</td>
+<td>10.625615</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">42</td>
+<td>TX</td>
+<td>17.979384</td>
+<td>27.498906</td>
+<td>0.653822</td>
+<td>Texas</td>
+<td>TX</td>
+<td>28.862581</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">10</td>
+<td>HI</td>
+<td>0.919852</td>
+<td>1.453450</td>
+<td>0.632875</td>
+<td>Hawaii</td>
+<td>HI</td>
+<td>1.453498</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">33</td>
+<td>NY</td>
+<td>11.899509</td>
+<td>19.611244</td>
+<td>0.606770</td>
+<td>New York</td>
+<td>NY</td>
+<td>20.114745</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">32</td>
+<td>NV</td>
+<td>1.791059</td>
+<td>3.027510</td>
+<td>0.591595</td>
+<td>Nevada</td>
+<td>NV</td>
+<td>3.059238</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">30</td>
+<td>NJ</td>
+<td>5.515252</td>
+<td>9.345089</td>
+<td>0.590176</td>
+<td>New Jersey</td>
+<td>NJ</td>
+<td>9.234024</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">4</td>
+<td>CA</td>
+<td>22.322343</td>
+<td>39.177388</td>
+<td>0.569776</td>
+<td>California</td>
+<td>CA</td>
+<td>39.455353</td>
 </tr>
 </tbody>
 </table>

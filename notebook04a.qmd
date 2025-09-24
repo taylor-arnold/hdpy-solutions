@@ -106,7 +106,7 @@ Try to do this all in one chain!
 ```{python}
 percentage_own = (
     lookup.merge(cbsa, on="geoid")
-    .eval("num_own = prop * pop * age_median")
+    .eval("num_own = prop * pop * (percent_own / 100)")
     .eval("pop_prop = prop * pop")
     .groupby("state")
     .agg(
