@@ -1,0 +1,177 @@
+As always, we start by loading our modules and doing a bit of set up:
+
+```{python}
+#| tags: [noclear]
+import pandas as pd
+import numpy as np
+from plotnine import *
+
+theme_set(theme_minimal())
+ubase = "https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"
+```
+
+## Datasets
+
+We are going to read into Python five different datasets that are all interrelated with one
+another. Let's read them all into the notebook below. I will put them in their own cells so
+that they all print out the first few rows of each.
+
+```{python}
+#| tags: [noclear]
+flights = pd.read_csv(ubase + "data/flightsrva_flights.csv.gz")
+flights.head(10)
+```
+
+```{python}
+#| tags: [noclear]
+airlines = pd.read_csv(ubase + "data/flightsrva_airlines.csv.gz")
+airlines
+```
+
+```{python}
+#| tags: [noclear]
+airports = pd.read_csv(ubase + "data/flightsrva_airports.csv.gz")
+airports.head(10)
+```
+
+```{python}
+#| tags: [noclear]
+planes = pd.read_csv(ubase + "data/flightsrva_planes.csv.gz")
+planes.head(10)
+```
+
+```{python}
+#| tags: [noclear]
+weather = pd.read_csv(ubase + "data/flightsrva_weather.csv.gz")
+weather.head(10)
+```
+
+## Questions
+
+Create a dataset that gives the number of flights each day.
+
+```{python}
+(
+    flights
+    .groupby(["year", "month", "day"])
+    .agg(
+        num_flights = ("year", "count")
+    )
+    .reset_index()
+)
+```
+
+Compute the average, minimum, and maximum number of flights per day.
+
+```{python}
+(
+    flights
+    .groupby(["year", "month", "day"])
+    .agg(
+        num_flights = ("year", "count")
+    )
+    .reset_index()
+    .agg(
+        num_flights_min = ("num_flights", "min"),
+        num_flights_mean = ("num_flights", "mean"),
+        num_flights_max = ("num_flights", "max")        
+    )
+)
+```
+
+Compute the number of flights over the course of the year by each airline. Use the
+proper airline names by joining to the `airlines` dataset. Note: This can be done
+before or after the aggregation.
+
+```{python}
+(
+    flights
+    .merge(airlines, on="carrier")
+    .groupby("name")
+    .agg(
+        count = ("carrier", "count")
+    )
+    .reset_index()
+    .sort_values("count", ascending=False)
+)
+```
+
+Compute the average departure delay (`dep_delay`) for each value of the the 
+visibility score (`visib` on the `weather` table). Does there seem to be a
+relationship between visibility and delay?
+
+```{python}
+(
+    flights
+    .merge(weather, on=["year", "month", "day", "hour"])
+    .groupby("visib")
+    .agg(
+        count = ("visib", "count"),
+        dep_mean = ("dep_delay", "mean")
+    )
+    .reset_index()
+)
+```
+
+By creating a new variable called `delayed` when a flight is delayed for more
+than 15 minutes (hint: use `.eval`), compute the percentage of flights delayed
+more than 15 minutes by the hour of the day. What tends to be the best approach
+for not having your flight delayed?
+
+```{python}
+(
+    flights
+    .eval("delayed = (dep_delay > 15)")
+    .groupby("hour")
+    .agg(
+        dep_percet = ("delayed", "mean")
+    )
+    .reset_index()
+)
+```
+
+Now, create a dataset that counts the number of flights by their destination. Join it
+to the `airports` data so that we have all the metadata. Sort by the count.
+Save this as a dataset for the next (final) question.
+
+```{python}
+airports_count = (
+    flights
+    .groupby("dest")
+    .agg(
+        count = ("dest", "count")
+    )
+    .merge(airports, left_on="dest", right_on="faa")
+    .reset_index()
+)
+airports_count
+```
+
+Finally, use the dataset you created in the previous section to create a map that shows the
+cities that flights fly to from Richmond with the sizes scaled by the number of flights. 
+
+```{python}
+(
+    ggplot(airports_count, aes("lon", "lat"))
+    + geom_point(aes(size="count"), color="green")
+    + scale_size_area(max_size=15)
+)
+```
+
+**Extra**: If you have time, try to add a few items to the plot
+above to make it more useful: (1) color the points, (2) add labels to
+the cities, and (3) add a point for Richmond. 
+
+```{python}
+rva = airports.loc[airports["faa"] == "RIC", :]
+
+(
+    ggplot(airports_count, aes("lon", "lat"))
+    + geom_point(aes(size="count"), color="green", alpha=0.5)
+    + geom_text(aes(label="faa"), size=8)
+    + geom_point(data=rva, color="red", size=5, shape="X")
+    + scale_size_area(max_size=15)
+)
+```
+
+
