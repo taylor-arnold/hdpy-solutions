@@ -75,10 +75,12 @@ notice something strange with a couple of states due to an issue with the data (
 populations can from a slightly different year than the CBSA data).
 
 ```{python}
+# Colab's .eval doesn't like division (it's no known issue apparently); we can
+# get around this by multiplying by the population raised to the -1 power
 state_percent = (
     state
     .merge(state_pop, left_on="abb", right_on="state")
-    .eval("pop_percent = 100 * pop_sum / pop")
+    .eval("pop_percent = 100 * pop_sum * (pop)**(-1)")  
     .sort_values("pop_percent", ascending=False)
 )
 state_percent
@@ -106,7 +108,7 @@ Try to do this all in one chain!
 ```{python}
 percentage_own = (
     lookup.merge(cbsa, on="geoid")
-    .eval("num_own = prop * pop * (percent_own / 100)")
+    .eval("num_own = prop * pop * percent_own * 0.01")
     .eval("pop_prop = prop * pop")
     .groupby("state")
     .agg(

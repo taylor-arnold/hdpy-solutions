@@ -1,0 +1,178 @@
+As always, we start by loading our modules and doing a bit of set up:
+
+```{python}
+#| tags: [noclear]
+import pandas as pd
+import numpy as np
+from plotnine import *
+
+theme_set(theme_minimal())
+ubase = "https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"
+```
+
+## Movies Datasets
+
+Here are four related datasets concerning the top 100 grossing films from each year
+between 1970 and 2019. We'll talk about these in class and identify the units of
+observation, primary keys, and foreign keys of each.
+
+```{python}
+#| tags: [noclear]
+movies = pd.read_csv(ubase + "data/movies_50_years.csv")
+movies.head(10)
+```
+
+```{python}
+#| tags: [noclear]
+people = pd.read_csv(ubase + "data/movies_50_years_people.csv")
+people.head(10)
+```
+
+```{python}
+#| tags: [noclear]
+genre = pd.read_csv(ubase + "data/movies_50_years_genre.csv")
+genre.head(10)
+```
+
+```{python}
+#| tags: [noclear]
+color = pd.read_csv(ubase + "data/movies_50_years_color.csv")
+color.head(10)
+```
+
+Finally, we are going to use the pivot method to create a modified version of the color
+dataset.
+
+```{python}
+#| tags: [noclear]
+color_pivot = (
+    color
+    .pivot(
+        columns="color", values="percentage", index=["year", "title"]
+    )
+    .reset_index()
+)
+color_pivot
+```
+
+## Analysis: Part I
+
+Below, create a dataset named `movies_agg` that has one row for each year in our dataset 
+with the average poster brightness for movies made in that year as a variable.
+
+```{python}
+movies_agg = (
+    movies
+    .groupby("year")
+    .agg(
+        poster_brightness_avg = ("poster_brightness", "mean")
+    )
+    .reset_index()
+)
+movies_agg
+```
+
+Using the dataset that you made above, draw a line plot (`geom_line`) with year
+on the x-axis and the average poster brightness on the y-axis. Take note of any 
+patterns.
+
+```{python}
+(
+    ggplot(movies_agg, aes("year", "poster_brightness_avg"))
+    + geom_line()
+)
+```
+
+Now, compute the proportion of starring actors (I'll use this term to include all
+genders) that are labelled as "female" in our dataset by year. So, each row of the
+output you create should have a single year and the proportion of female leads.
+
+```{python}
+(
+    people
+    .query("role == 'starring'")
+    .eval("is_female = (gender == 'female')")
+    .groupby("year")
+    .agg(
+        female_proportion = ("is_female", "mean")
+    )
+    .reset_index()
+)
+```
+
+Now, create a dataset named `director_gender` that has one rowfor each film and a True/False
+flag indicating whether at least one of the directors (a few have multiple) is listed as 
+female. Hint: Use the "max" aggregation function.
+
+```{python}
+director_gender = (
+    people
+    .query("role == 'director'")
+    .eval("female_director = (gender == 'female')")
+    .groupby(["year", "title"])
+    .agg(
+        female_director = ("female_director", "max")
+    )
+    .reset_index()
+)
+director_gender
+```
+
+Finally, merge the `genre` datasett with the `director_gender` dataset you created above.
+Group by the genre categories and compute the percentage of films by genre that have at
+least one female director. Sort the results. Do this follow or resist stereotypes of Women's
+cinema?
+
+```{python}
+(
+    genre
+    .merge(director_gender, on=["year", "title"])
+    .groupby("genre")
+    .agg(
+        female_director_percent = ("female_director", "mean")
+    )
+    .reset_index()
+    .sort_values("female_director_percent")
+)
+```
+
+
+## Analysis: Part II
+
+Use the `color_pivot` dataset to draw a plot showning the relationship between
+white and red on a movie poster. In other words, just draw a simple scatterplot.
+This should be easy, but take note of how hard (impossible?) it would be to do this
+with the `color` dataset as given before the pivot.
+
+```{python}
+(
+    ggplot(color_pivot, aes("white", "red"))
+    + geom_point()
+)
+```
+
+Finally, we want to `color` dataset to compute the number of movie posters with a 
+specific dominant color (i.e., the color with the largest proportion on a poster).
+To do this, query just the rows that have `color_type=='hue'`. Then, sort by 
+"title", "year", and "percentage" in descending order. Then, group by year and title
+and take the head of the first row. From there, it's a straightforward group + agg +
+reset_index and sort as usual. Take your time, looking at the results step-by-step.
+What color(s) is/are the most dominant? Note how this would be extremely difficult
+(impossible?) using the pivoted dataset.
+
+```{python}
+(
+    color
+    .query("color_type=='hue'")
+    .sort_values(["title", "year", "percentage"], ascending=False)
+    .groupby(["year", "title"])
+    .head(1)
+    .groupby("color")
+    .agg(
+        count = ("color", "count")
+    )
+    .reset_index()
+    .sort_values("count")
+)
+```
+
