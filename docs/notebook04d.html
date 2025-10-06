@@ -118,9 +118,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">
-      Humanities Data in Python: Notebooks
-      </li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./notebook04d.html">notebook04d.qmd</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -211,6 +209,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook04c.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook04d.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">notebook04d.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -224,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>As always, we start by loading our modules and doing a bit of set up:</p>
-<div id="796044b9" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="e01dddda" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> <span class="op">*</span></span>
@@ -232,12 +236,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>theme_set(theme_minimal())</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>ubase <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<section id="movies-datasets" class="level2">
-<h2 class="anchored" data-anchor-id="movies-datasets">Movies Datasets</h2>
-<p>Here are four related datasets concerning the top 100 grossing films from each year between 1970 and 2019. We’ll talk about these in class and identify the units of observation, primary keys, and foreign keys of each.</p>
-<div id="787011ed" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>movies <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/movies_50_years.csv"</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>movies.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="shakespeare-datasets" class="level2">
+<h2 class="anchored" data-anchor-id="shakespeare-datasets">Shakespeare Datasets</h2>
+<p>We are going to briefly look at four datasets related the Shakespeare’s plays. Here is a dataset of the plays themselves:</p>
+<div id="147e8871" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>plays <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/shakespeare_plays.csv"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>plays.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <div>
 
@@ -246,170 +250,93 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th">title</th>
-<th data-quarto-table-cell-role="th">mpa</th>
-<th data-quarto-table-cell-role="th">runtime</th>
-<th data-quarto-table-cell-role="th">gross</th>
-<th data-quarto-table-cell-role="th">rating_count</th>
-<th data-quarto-table-cell-role="th">rating</th>
-<th data-quarto-table-cell-role="th">metacritic</th>
-<th data-quarto-table-cell-role="th">poster_brightness</th>
-<th data-quarto-table-cell-role="th">poster_saturation</th>
-<th data-quarto-table-cell-role="th">poster_edgeness</th>
-<th data-quarto-table-cell-role="th">description</th>
+<th data-quarto-table-cell-role="th">play</th>
+<th data-quarto-table-cell-role="th">genre</th>
+<th data-quarto-table-cell-role="th">year_post_quem</th>
+<th data-quarto-table-cell-role="th">year_ante_quem</th>
+<th data-quarto-table-cell-role="th">problem_play</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>PG</td>
-<td>100.0</td>
-<td>106.40</td>
-<td>28330</td>
-<td>6.9</td>
-<td>NaN</td>
-<td>79.039734</td>
-<td>8.029792</td>
-<td>4.586166</td>
-<td>A boy and a girl from different backgrounds fa...</td>
+<td>All's Well That Ends Well</td>
+<td>comedy</td>
+<td>1602</td>
+<td>1603</td>
+<td>1</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
-<td>1970</td>
-<td>Airport</td>
-<td>G</td>
-<td>137.0</td>
-<td>100.49</td>
-<td>16512</td>
-<td>6.6</td>
-<td>42.0</td>
-<td>70.735160</td>
-<td>29.284572</td>
-<td>4.954735</td>
-<td>A bomber on board an airplane, an airport almo...</td>
+<td>Antony and Cleopatra</td>
+<td>tragedy</td>
+<td>1606</td>
+<td>1607</td>
+<td>0</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
-<td>1970</td>
-<td>MASH</td>
-<td>R</td>
-<td>116.0</td>
-<td>81.60</td>
-<td>64989</td>
-<td>7.5</td>
-<td>NaN</td>
-<td>74.540002</td>
-<td>40.103629</td>
-<td>3.510285</td>
-<td>The staff of a Korean War field hospital use h...</td>
+<td>As You Like It</td>
+<td>comedy</td>
+<td>1599</td>
+<td>1600</td>
+<td>0</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
-<td>1970</td>
-<td>Patton</td>
-<td>GP</td>
-<td>172.0</td>
-<td>61.70</td>
-<td>90461</td>
-<td>7.9</td>
-<td>NaN</td>
-<td>83.128991</td>
-<td>17.433850</td>
-<td>3.657574</td>
-<td>The World War II phase of the career of contro...</td>
+<td>Comedie of Errors</td>
+<td>comedy</td>
+<td>1592</td>
+<td>1593</td>
+<td>0</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
-<td>1970</td>
-<td>The AristoCats</td>
-<td>G</td>
-<td>78.0</td>
-<td>37.68</td>
-<td>87551</td>
-<td>7.1</td>
-<td>NaN</td>
-<td>79.794746</td>
-<td>12.481992</td>
-<td>4.400358</td>
-<td>With the help of a smooth talking tomcat, a fa...</td>
+<td>Coriolanus</td>
+<td>tragedy</td>
+<td>1607</td>
+<td>1608</td>
+<td>0</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">5</td>
-<td>1970</td>
-<td>Little Big Man</td>
-<td>PG-13</td>
-<td>139.0</td>
-<td>31.56</td>
-<td>31412</td>
-<td>7.6</td>
-<td>NaN</td>
-<td>67.965838</td>
-<td>9.016387</td>
-<td>5.359520</td>
-<td>Jack Crabb, looking back from extreme old age,...</td>
+<td>Cymbeline</td>
+<td>tragedy</td>
+<td>1609</td>
+<td>1610</td>
+<td>1</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">6</td>
-<td>1970</td>
-<td>Tora! Tora! Tora!</td>
-<td>G</td>
-<td>144.0</td>
-<td>29.55</td>
-<td>30347</td>
-<td>7.5</td>
-<td>46.0</td>
-<td>39.795288</td>
-<td>48.606459</td>
-<td>2.112136</td>
-<td>In 1941, following months of economic embargo,...</td>
+<td>Hamlet</td>
+<td>tragedy</td>
+<td>1600</td>
+<td>1601</td>
+<td>0</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">7</td>
-<td>1970</td>
-<td>Catch-22</td>
-<td>R</td>
-<td>122.0</td>
-<td>24.91</td>
-<td>20997</td>
-<td>7.2</td>
-<td>NaN</td>
-<td>62.280545</td>
-<td>35.966209</td>
-<td>3.654681</td>
-<td>A man is trying desperately to be certified in...</td>
+<td>Henry IV, Pt. 1</td>
+<td>history</td>
+<td>1597</td>
+<td>1598</td>
+<td>0</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">8</td>
-<td>1970</td>
-<td>The Owl and the Pussycat</td>
-<td>PG</td>
-<td>95.0</td>
-<td>23.68</td>
-<td>3107</td>
-<td>6.5</td>
-<td>NaN</td>
-<td>67.221139</td>
-<td>10.242554</td>
-<td>4.894551</td>
-<td>A stuffy author enters into an explosive relat...</td>
+<td>Henry IV, Pt. 2</td>
+<td>history</td>
+<td>1597</td>
+<td>1598</td>
+<td>0</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">9</td>
-<td>1970</td>
-<td>Joe</td>
-<td>R</td>
-<td>107.0</td>
-<td>19.32</td>
-<td>2633</td>
-<td>6.8</td>
-<td>NaN</td>
-<td>31.826858</td>
-<td>27.578054</td>
-<td>4.229543</td>
-<td>Two men, Bill, a wealthy conservative, and Joe...</td>
+<td>Henry V</td>
+<td>history</td>
+<td>1598</td>
+<td>1599</td>
+<td>0</td>
 </tr>
 </tbody>
 </table>
@@ -417,9 +344,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="713472b7" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>people <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/movies_50_years_people.csv"</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>people.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Here is one for each line spoken in every play (we’ll add a new option to make sure that the scene and act numbers are treated as strings and not numbers). Note that global number is an id for the line within a play and number is an id for a line within an act.</p>
+<div id="6711dc78" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> pd.read_csv(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    ubase <span class="op">+</span> <span class="st">"data/shakespeare_lines.csv.bz2"</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>{<span class="st">"act"</span>: <span class="st">"object"</span>, <span class="st">"scene"</span>: <span class="st">"object"</span>}</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>lines.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/var/folders/5w/rxshd8hd6vv8mxsbj211mr_m0000gn/T/ipykernel_46632/98673072.py:1: DtypeWarning: Columns (3) have mixed types. Specify dtype option on import or set low_memory=False.</code></pre>
+</div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 
@@ -428,115 +362,137 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th">title</th>
-<th data-quarto-table-cell-role="th">role</th>
-<th data-quarto-table-cell-role="th">rank</th>
-<th data-quarto-table-cell-role="th">person</th>
-<th data-quarto-table-cell-role="th">gender</th>
-<th data-quarto-table-cell-role="th">gender_conf</th>
+<th data-quarto-table-cell-role="th">play</th>
+<th data-quarto-table-cell-role="th">act</th>
+<th data-quarto-table-cell-role="th">scene</th>
+<th data-quarto-table-cell-role="th">act_scene</th>
+<th data-quarto-table-cell-role="th">globalnumber</th>
+<th data-quarto-table-cell-role="th">number</th>
+<th data-quarto-table-cell-role="th">full_name</th>
+<th data-quarto-table-cell-role="th">text</th>
+<th data-quarto-table-cell-role="th">speech_id</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>director</td>
+<td>All's Well That Ends Well</td>
 <td>1</td>
-<td>Arthur Hiller</td>
-<td>male</td>
-<td>0.9937</td>
+<td>1</td>
+<td>1.1</td>
+<td>1</td>
+<td>1</td>
+<td>Countess of Roussillon</td>
+<td>In deliuering my sonne from me, I burie a se -</td>
+<td>1</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>starring</td>
+<td>All's Well That Ends Well</td>
 <td>1</td>
-<td>Ali MacGraw</td>
-<td>male</td>
-<td>0.6877</td>
+<td>1</td>
+<td>1.1</td>
+<td>2</td>
+<td>2</td>
+<td>Countess of Roussillon</td>
+<td>cond husband.</td>
+<td>1</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>starring</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>1.1</td>
+<td>3</td>
+<td>3</td>
+<td>Bertram, Count of Roussillon</td>
+<td>And I in going Madam, weep ore my</td>
 <td>2</td>
-<td>Ryan O'Neal</td>
-<td>male</td>
-<td>0.9768</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>starring</td>
-<td>3</td>
-<td>John Marley</td>
-<td>male</td>
-<td>0.9961</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>1.1</td>
+<td>4</td>
+<td>4</td>
+<td>Bertram, Count of Roussillon</td>
+<td>fathers death anew; but I must attend his maie -</td>
+<td>2</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>starring</td>
-<td>4</td>
-<td>Ray Milland</td>
-<td>male</td>
-<td>0.9840</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>1.1</td>
+<td>5</td>
+<td>5</td>
+<td>Bertram, Count of Roussillon</td>
+<td>sties command, to whom I am now in Ward, ouermore</td>
+<td>2</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">5</td>
-<td>1970</td>
-<td>Airport</td>
-<td>director</td>
+<td>All's Well That Ends Well</td>
 <td>1</td>
-<td>George Seaton</td>
-<td>male</td>
-<td>0.9932</td>
+<td>1</td>
+<td>1.1</td>
+<td>6</td>
+<td>6</td>
+<td>Bertram, Count of Roussillon</td>
+<td>in subieion.</td>
+<td>2</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">6</td>
-<td>1970</td>
-<td>Airport</td>
-<td>director</td>
-<td>2</td>
-<td>Henry Hathaway</td>
-<td>male</td>
-<td>0.9935</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>1.1</td>
+<td>7</td>
+<td>7</td>
+<td>Lafew</td>
+<td>You shall find of the King a husband Madame,</td>
+<td>3</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">7</td>
-<td>1970</td>
-<td>Airport</td>
-<td>starring</td>
+<td>All's Well That Ends Well</td>
 <td>1</td>
-<td>Burt Lancaster</td>
-<td>male</td>
-<td>1.0000</td>
+<td>1</td>
+<td>1.1</td>
+<td>8</td>
+<td>8</td>
+<td>Lafew</td>
+<td>you sir a father. He that so generally is at a...</td>
+<td>3</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">8</td>
-<td>1970</td>
-<td>Airport</td>
-<td>starring</td>
-<td>2</td>
-<td>Dean Martin</td>
-<td>male</td>
-<td>0.9875</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>1.1</td>
+<td>9</td>
+<td>9</td>
+<td>Lafew</td>
+<td>must of necessitie hold his vertue to you, who...</td>
+<td>3</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">9</td>
-<td>1970</td>
-<td>Airport</td>
-<td>starring</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>1.1</td>
+<td>10</td>
+<td>10</td>
+<td>Lafew</td>
+<td>nesse would stirre it vp where it wanted rathe...</td>
 <td>3</td>
-<td>George Kennedy</td>
-<td>male</td>
-<td>0.9932</td>
 </tr>
 </tbody>
 </table>
@@ -544,9 +500,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="d18013fc" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>genre <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/movies_50_years_genre.csv"</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>genre.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Here is another about each of the characters in each play:</p>
+<div id="9d2f693e" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>people <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/shakespeare_people.csv.bz2"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>people.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
 
@@ -555,71 +512,82 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th">title</th>
-<th data-quarto-table-cell-role="th">genre</th>
+<th data-quarto-table-cell-role="th">play</th>
+<th data-quarto-table-cell-role="th">full_name</th>
+<th data-quarto-table-cell-role="th">short_name</th>
+<th data-quarto-table-cell-role="th">gender</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>Drama</td>
+<td>All's Well That Ends Well</td>
+<td>King of France</td>
+<td>KING.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>Romance</td>
+<td>All's Well That Ends Well</td>
+<td>Duke of Florence</td>
+<td>DUKE.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
-<td>1970</td>
-<td>Airport</td>
-<td>Action</td>
+<td>All's Well That Ends Well</td>
+<td>Bertram, Count of Roussillon</td>
+<td>BER.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
-<td>1970</td>
-<td>Airport</td>
-<td>Drama</td>
+<td>All's Well That Ends Well</td>
+<td>Lafew</td>
+<td>LAF.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
-<td>1970</td>
-<td>Airport</td>
-<td>Thriller</td>
+<td>All's Well That Ends Well</td>
+<td>Parolles</td>
+<td>PAR.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">5</td>
-<td>1970</td>
-<td>MASH</td>
-<td>Comedy</td>
+<td>All's Well That Ends Well</td>
+<td>Rinaldo</td>
+<td>STEW.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">6</td>
-<td>1970</td>
-<td>MASH</td>
-<td>Drama</td>
+<td>All's Well That Ends Well</td>
+<td>Lavatch</td>
+<td>CLO.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">7</td>
-<td>1970</td>
-<td>MASH</td>
-<td>War</td>
+<td>All's Well That Ends Well</td>
+<td>Countess's Page</td>
+<td>PAGE.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">8</td>
-<td>1970</td>
-<td>Patton</td>
-<td>Biography</td>
+<td>All's Well That Ends Well</td>
+<td>Gentleman</td>
+<td>GENT.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">9</td>
-<td>1970</td>
-<td>Patton</td>
-<td>Drama</td>
+<td>All's Well That Ends Well</td>
+<td>Countess of Roussillon</td>
+<td>COUNT.</td>
+<td>female</td>
 </tr>
 </tbody>
 </table>
@@ -627,9 +595,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="9eb68cf3" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>color <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/movies_50_years_color.csv"</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>color.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>And finally here is one that gives the stage directions for each play:</p>
+<div id="2523fe48" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>stage <span class="op">=</span> pd.read_csv(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    ubase <span class="op">+</span> <span class="st">"data/shakespeare_sd.csv.bz2"</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>{<span class="st">"act"</span>: <span class="st">"object"</span>, <span class="st">"scene"</span>: <span class="st">"object"</span>}</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>stage.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <div>
 
@@ -638,93 +610,104 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th">title</th>
-<th data-quarto-table-cell-role="th">color_type</th>
-<th data-quarto-table-cell-role="th">color</th>
-<th data-quarto-table-cell-role="th">percentage</th>
+<th data-quarto-table-cell-role="th">play</th>
+<th data-quarto-table-cell-role="th">act</th>
+<th data-quarto-table-cell-role="th">scene</th>
+<th data-quarto-table-cell-role="th">sdglobalnumber</th>
+<th data-quarto-table-cell-role="th">sdnumber</th>
+<th data-quarto-table-cell-role="th">direction</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>hue</td>
-<td>red</td>
-<td>2.635655</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>0.01</td>
+<td>0.01</td>
+<td>Enter yong Bertram Count of Rossillion, his Mo...</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>hue</td>
-<td>orange</td>
-<td>3.093356</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>98.01</td>
+<td>98.01</td>
+<td>Enter Parrolles.</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>hue</td>
-<td>yellow</td>
-<td>0.054209</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>185.01</td>
+<td>185.01</td>
+<td>Enter Page.</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>hue</td>
-<td>green</td>
-<td>0.236061</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>230.01</td>
+<td>230.01</td>
+<td>Exit</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>hue</td>
-<td>blue</td>
-<td>0.319376</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>230.02</td>
+<td>230.02</td>
+<td>Flourish Cornets. Enter the King of France wit...</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">5</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>hue</td>
-<td>violet</td>
-<td>0.000534</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>252.01</td>
+<td>252.01</td>
+<td>Enter Bertram, Lafew, and Parolles.</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">6</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>greyscale</td>
-<td>black</td>
-<td>10.963736</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>316.01</td>
+<td>316.01</td>
+<td>Exit</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">7</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>greyscale</td>
-<td>grey</td>
-<td>6.908246</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>316.02</td>
+<td>316.02</td>
+<td>Flourish.</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">8</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>greyscale</td>
-<td>white</td>
-<td>75.788827</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>316.03</td>
+<td>316.03</td>
+<td>Enter Countesse, Steward, and Clowne.</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">9</td>
-<td>1970</td>
-<td>Love Story</td>
-<td>hue</td>
-<td>other</td>
-<td>0.000000</td>
+<td>All's Well That Ends Well</td>
+<td>1</td>
+<td>1</td>
+<td>405.01</td>
+<td>405.01</td>
+<td>Exit.</td>
 </tr>
 </tbody>
 </table>
@@ -732,16 +715,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Finally, we are going to use the pivot method to create a modified version of the color dataset.</p>
-<div id="a254c711" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="6">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>color_pivot <span class="op">=</span> (</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    color</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    .pivot(</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        columns<span class="op">=</span><span class="st">"color"</span>, values<span class="op">=</span><span class="st">"percentage"</span>, index<span class="op">=</span>[<span class="st">"year"</span>, <span class="st">"title"</span>]</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>color_pivot</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="analysis-i" class="level2">
+<h2 class="anchored" data-anchor-id="analysis-i">Analysis I</h2>
+<p>To start, create a dataset called <code>lines_per_play</code> that has the number of lines in each play, joined to the <code>plays</code> dataset to get the metadata about each play. Note: do the as the last step.</p>
+<div id="dd4b95dc" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>lines_per_play <span class="op">=</span> (</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    lines</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"play"</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        count <span class="op">=</span> (<span class="st">"text"</span>, <span class="st">"count"</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    .merge(plays, on<span class="op">=</span><span class="st">"play"</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>lines_per_play</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <div>
 
@@ -749,96 +737,437 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th">color</th>
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th">title</th>
-<th data-quarto-table-cell-role="th">black</th>
-<th data-quarto-table-cell-role="th">blue</th>
-<th data-quarto-table-cell-role="th">green</th>
-<th data-quarto-table-cell-role="th">grey</th>
-<th data-quarto-table-cell-role="th">orange</th>
-<th data-quarto-table-cell-role="th">other</th>
-<th data-quarto-table-cell-role="th">red</th>
-<th data-quarto-table-cell-role="th">violet</th>
-<th data-quarto-table-cell-role="th">white</th>
-<th data-quarto-table-cell-role="th">yellow</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">play</th>
+<th data-quarto-table-cell-role="th">count</th>
+<th data-quarto-table-cell-role="th">genre</th>
+<th data-quarto-table-cell-role="th">year_post_quem</th>
+<th data-quarto-table-cell-role="th">year_ante_quem</th>
+<th data-quarto-table-cell-role="th">problem_play</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
-<td>1970</td>
-<td>...tick... tick... tick...</td>
-<td>7.693657</td>
-<td>0.295277</td>
-<td>0.000000</td>
-<td>69.617274</td>
-<td>0.343320</td>
-<td>0.0</td>
-<td>1.547368</td>
-<td>0.015924</td>
-<td>20.471525</td>
-<td>0.015655</td>
+<td>All's Well That Ends Well</td>
+<td>2970</td>
+<td>comedy</td>
+<td>1602</td>
+<td>1603</td>
+<td>1</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
-<td>1970</td>
-<td>A Man Called Horse</td>
-<td>18.366367</td>
-<td>12.353823</td>
-<td>0.015141</td>
-<td>14.469906</td>
-<td>2.297008</td>
-<td>0.0</td>
-<td>12.074866</td>
-<td>0.143672</td>
-<td>40.190771</td>
-<td>0.088447</td>
+<td>Antony and Cleopatra</td>
+<td>3993</td>
+<td>tragedy</td>
+<td>1606</td>
+<td>1607</td>
+<td>0</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
-<td>1970</td>
-<td>A Voyage to Arcturus</td>
-<td>1.063675</td>
-<td>0.007574</td>
-<td>2.259748</td>
-<td>15.857784</td>
-<td>3.911641</td>
-<td>0.0</td>
-<td>65.069285</td>
-<td>0.029734</td>
-<td>11.253576</td>
-<td>0.546985</td>
+<td>As You Like It</td>
+<td>2627</td>
+<td>comedy</td>
+<td>1599</td>
+<td>1600</td>
+<td>0</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
-<td>1970</td>
-<td>Airport</td>
-<td>1.420563</td>
-<td>39.505519</td>
-<td>0.144491</td>
-<td>9.650144</td>
-<td>4.989765</td>
-<td>0.0</td>
-<td>0.590809</td>
-<td>0.044953</td>
-<td>40.172854</td>
-<td>3.480902</td>
+<td>Comedie of Errors</td>
+<td>1836</td>
+<td>comedy</td>
+<td>1592</td>
+<td>1593</td>
+<td>0</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
-<td>1970</td>
-<td>Alex in Wonderland</td>
-<td>73.455914</td>
-<td>0.002765</td>
-<td>0.013210</td>
-<td>1.507220</td>
-<td>1.445008</td>
-<td>0.0</td>
-<td>1.046237</td>
-<td>0.000307</td>
-<td>12.547773</td>
-<td>9.981567</td>
+<td>Coriolanus</td>
+<td>4140</td>
+<td>tragedy</td>
+<td>1607</td>
+<td>1608</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>Cymbeline</td>
+<td>3942</td>
+<td>tragedy</td>
+<td>1609</td>
+<td>1610</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>Hamlet</td>
+<td>3623</td>
+<td>tragedy</td>
+<td>1600</td>
+<td>1601</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>Henry IV, Pt. 1</td>
+<td>3038</td>
+<td>history</td>
+<td>1597</td>
+<td>1598</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>Henry IV, Pt. 2</td>
+<td>3223</td>
+<td>history</td>
+<td>1597</td>
+<td>1598</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>Henry V</td>
+<td>3123</td>
+<td>history</td>
+<td>1598</td>
+<td>1599</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10</td>
+<td>Henry VI, Pt. 1</td>
+<td>2982</td>
+<td>history</td>
+<td>1612</td>
+<td>1613</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">11</td>
+<td>Henry VI, Pt. 2</td>
+<td>3443</td>
+<td>history</td>
+<td>1590</td>
+<td>1591</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">12</td>
+<td>Henry VI, Pt. 3</td>
+<td>3152</td>
+<td>history</td>
+<td>1590</td>
+<td>1591</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">13</td>
+<td>Henry VIII</td>
+<td>3193</td>
+<td>history</td>
+<td>1591</td>
+<td>1592</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">14</td>
+<td>Julius Caesar</td>
+<td>2801</td>
+<td>tragedy</td>
+<td>1599</td>
+<td>1600</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">15</td>
+<td>King John</td>
+<td>2645</td>
+<td>history</td>
+<td>1596</td>
+<td>1597</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">16</td>
+<td>King Lear</td>
+<td>3170</td>
+<td>tragedy</td>
+<td>1605</td>
+<td>1606</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">17</td>
+<td>King Richard II</td>
+<td>2817</td>
+<td>history</td>
+<td>1595</td>
+<td>1596</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">18</td>
+<td>Loves Labour's lost</td>
+<td>3234</td>
+<td>comedy</td>
+<td>1594</td>
+<td>1595</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">19</td>
+<td>Macbeth</td>
+<td>2729</td>
+<td>tragedy</td>
+<td>1605</td>
+<td>1606</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">20</td>
+<td>Measure for Measure</td>
+<td>2857</td>
+<td>comedy</td>
+<td>1604</td>
+<td>1605</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">21</td>
+<td>Merchant of Venice</td>
+<td>2647</td>
+<td>comedy</td>
+<td>1596</td>
+<td>1597</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">22</td>
+<td>Merry Wives of Windsor</td>
+<td>2731</td>
+<td>comedy</td>
+<td>1600</td>
+<td>1601</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">23</td>
+<td>Midsommer Nights Dreame</td>
+<td>2295</td>
+<td>comedy</td>
+<td>1595</td>
+<td>1596</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">24</td>
+<td>Much Ado About Nothing</td>
+<td>2656</td>
+<td>comedy</td>
+<td>1598</td>
+<td>1599</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">25</td>
+<td>Othello</td>
+<td>3550</td>
+<td>tragedy</td>
+<td>1604</td>
+<td>1605</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">26</td>
+<td>Pericles</td>
+<td>2295</td>
+<td>comedy</td>
+<td>1608</td>
+<td>1609</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">27</td>
+<td>Richard III</td>
+<td>4217</td>
+<td>history</td>
+<td>1592</td>
+<td>1593</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">28</td>
+<td>Romeo and Juliet</td>
+<td>2185</td>
+<td>tragedy</td>
+<td>1594</td>
+<td>1595</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">29</td>
+<td>Taming of the Shrew</td>
+<td>2709</td>
+<td>comedy</td>
+<td>1593</td>
+<td>1594</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">30</td>
+<td>The Tempest</td>
+<td>2237</td>
+<td>comedy</td>
+<td>1611</td>
+<td>1612</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">31</td>
+<td>Timon of Athens</td>
+<td>4668</td>
+<td>tragedy</td>
+<td>1607</td>
+<td>1608</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">32</td>
+<td>Titus Andronicus</td>
+<td>2755</td>
+<td>tragedy</td>
+<td>1593</td>
+<td>1594</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">33</td>
+<td>Troilus and Cressida</td>
+<td>3567</td>
+<td>tragedy</td>
+<td>1601</td>
+<td>1602</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">34</td>
+<td>Twelfth Night</td>
+<td>2427</td>
+<td>comedy</td>
+<td>1599</td>
+<td>1600</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">35</td>
+<td>Two Gentlemen of Verona</td>
+<td>2234</td>
+<td>comedy</td>
+<td>1594</td>
+<td>1595</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">36</td>
+<td>Winter's Tale</td>
+<td>3386</td>
+<td>comedy</td>
+<td>1610</td>
+<td>1611</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Plot the <code>lines_per_play</code> with <code>year_post_quem</code> on the x-axis and <code>count</code> on the y-axis. Make the color correspond with the genre of the play. If you have time, try to change the scale to use our color-blind friendly version.</p>
+<div id="8fde0fdb" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    ggplot(lines_per_play, aes(<span class="st">"year_post_quem"</span>, <span class="st">"count"</span>))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_point(aes(color<span class="op">=</span><span class="st">"genre"</span>))</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> scale_color_cmap_d()</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook04d_files/figure-html/cell-8-output-1.png" width="672" height="480" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Create a dataset called <code>lines_per_character</code> that counts the number of lines for each character and joins in the metadata from the <code>people</code> dataset. Note that you need to use two variables for the grouping and merging.</p>
+<div id="84569c6d" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>lines_per_character <span class="op">=</span> (</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    lines</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    .groupby([<span class="st">"play"</span>, <span class="st">"full_name"</span>])</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        count <span class="op">=</span> (<span class="st">"text"</span>, <span class="st">"count"</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    .merge(people, on<span class="op">=</span>[<span class="st">"play"</span>, <span class="st">"full_name"</span>])</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>lines_per_character</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">play</th>
+<th data-quarto-table-cell-role="th">full_name</th>
+<th data-quarto-table-cell-role="th">count</th>
+<th data-quarto-table-cell-role="th">short_name</th>
+<th data-quarto-table-cell-role="th">gender</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>All's Well That Ends Well</td>
+<td>An Old Widow of Florence</td>
+<td>67</td>
+<td>WID.</td>
+<td>female</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>All's Well That Ends Well</td>
+<td>Bertram, Count of Roussillon</td>
+<td>281</td>
+<td>BER.</td>
+<td>male</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>All's Well That Ends Well</td>
+<td>Countess of Roussillon</td>
+<td>185</td>
+<td>COUNT.</td>
+<td>female</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>All's Well That Ends Well</td>
+<td>Countess's Page</td>
+<td>2</td>
+<td>PAGE.</td>
+<td>male</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>All's Well That Ends Well</td>
+<td>Diana</td>
+<td>138</td>
+<td>DIA.</td>
+<td>female</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">...</td>
@@ -847,402 +1176,64 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>...</td>
 <td>...</td>
 <td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">4693</td>
-<td>2019</td>
-<td>What Men Want</td>
-<td>29.076901</td>
-<td>38.574819</td>
-<td>0.072359</td>
-<td>11.781887</td>
-<td>0.111860</td>
-<td>0.0</td>
-<td>13.918736</td>
-<td>0.002509</td>
-<td>6.435349</td>
-<td>0.025580</td>
+<td data-quarto-table-cell-role="th">1283</td>
+<td>Winter's Tale</td>
+<td>Second Servant</td>
+<td>55</td>
+<td>2. SERV.</td>
+<td>male</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">4694</td>
-<td>2019</td>
-<td>Where'd You Go, Bernadette</td>
-<td>23.628922</td>
-<td>34.696724</td>
-<td>0.010288</td>
-<td>4.638156</td>
-<td>2.206716</td>
-<td>0.0</td>
-<td>25.003951</td>
-<td>0.000000</td>
-<td>6.392313</td>
-<td>3.422930</td>
+<td data-quarto-table-cell-role="th">1284</td>
+<td>Winter's Tale</td>
+<td>Servant of the Old Shepherd</td>
+<td>55</td>
+<td>SERV. OLD.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">4695</td>
-<td>2019</td>
-<td>Wonder Park</td>
-<td>10.924539</td>
-<td>15.640755</td>
-<td>0.032813</td>
-<td>10.076509</td>
-<td>8.586227</td>
-<td>0.0</td>
-<td>36.912200</td>
-<td>1.543952</td>
-<td>13.389633</td>
-<td>2.893374</td>
+<td data-quarto-table-cell-role="th">1285</td>
+<td>Winter's Tale</td>
+<td>Third Gentleman</td>
+<td>64</td>
+<td>3. GENT.</td>
+<td>male</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">4696</td>
-<td>2019</td>
-<td>X-Men: Dark Phoenix</td>
-<td>22.710550</td>
-<td>20.454946</td>
-<td>0.001308</td>
-<td>10.444815</td>
-<td>1.397973</td>
-<td>0.0</td>
-<td>36.381574</td>
-<td>3.053637</td>
-<td>5.380717</td>
-<td>0.174481</td>
+<td data-quarto-table-cell-role="th">1286</td>
+<td>Winter's Tale</td>
+<td>Third Servant</td>
+<td>5</td>
+<td>3. SERV.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">4697</td>
-<td>2019</td>
-<td>Zombieland: Double Tap</td>
-<td>41.832634</td>
-<td>0.001539</td>
-<td>0.367453</td>
-<td>30.176889</td>
-<td>9.417753</td>
-<td>0.0</td>
-<td>2.528947</td>
-<td>0.000000</td>
-<td>6.858819</td>
-<td>8.815967</td>
+<td data-quarto-table-cell-role="th">1287</td>
+<td>Winter's Tale</td>
+<td>Time, as Chorus</td>
+<td>32</td>
+<td>TIME.</td>
+<td>male</td>
 </tr>
 </tbody>
 </table>
 
-<p>4698 rows × 12 columns</p>
+<p>1288 rows × 5 columns</p>
 </div>
 </div>
 </div>
-</section>
-<section id="analysis-part-i" class="level2">
-<h2 class="anchored" data-anchor-id="analysis-part-i">Analysis: Part I</h2>
-<div id="4b141b19" class="cell" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>movies_agg <span class="op">=</span> (</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    movies</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"year"</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        poster_brightness_avg <span class="op">=</span> (<span class="st">"poster_brightness"</span>, <span class="st">"mean"</span>)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>movies_agg</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="7">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th">poster_brightness_avg</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
-<td>1970</td>
-<td>61.754469</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
-<td>1971</td>
-<td>59.226516</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
-<td>1972</td>
-<td>54.266977</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
-<td>1973</td>
-<td>56.035649</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
-<td>1974</td>
-<td>56.891644</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">5</td>
-<td>1975</td>
-<td>55.947459</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">6</td>
-<td>1976</td>
-<td>53.696600</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">7</td>
-<td>1977</td>
-<td>53.716219</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">8</td>
-<td>1978</td>
-<td>50.764021</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">9</td>
-<td>1979</td>
-<td>49.980686</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">10</td>
-<td>1980</td>
-<td>50.332120</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">11</td>
-<td>1981</td>
-<td>47.000794</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">12</td>
-<td>1982</td>
-<td>46.069878</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">13</td>
-<td>1983</td>
-<td>45.087754</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">14</td>
-<td>1984</td>
-<td>47.292465</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">15</td>
-<td>1985</td>
-<td>44.205727</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">16</td>
-<td>1986</td>
-<td>43.649293</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">17</td>
-<td>1987</td>
-<td>44.766244</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">18</td>
-<td>1988</td>
-<td>44.787507</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">19</td>
-<td>1989</td>
-<td>44.441020</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">20</td>
-<td>1990</td>
-<td>39.300857</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">21</td>
-<td>1991</td>
-<td>43.791004</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">22</td>
-<td>1992</td>
-<td>36.883015</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">23</td>
-<td>1993</td>
-<td>43.288752</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">24</td>
-<td>1994</td>
-<td>41.135974</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">25</td>
-<td>1995</td>
-<td>35.255143</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">26</td>
-<td>1996</td>
-<td>40.720291</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">27</td>
-<td>1997</td>
-<td>37.217889</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">28</td>
-<td>1998</td>
-<td>35.198141</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">29</td>
-<td>1999</td>
-<td>38.111265</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">30</td>
-<td>2000</td>
-<td>42.163859</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">31</td>
-<td>2001</td>
-<td>43.140345</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">32</td>
-<td>2002</td>
-<td>39.020737</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">33</td>
-<td>2003</td>
-<td>41.614384</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">34</td>
-<td>2004</td>
-<td>42.852162</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">35</td>
-<td>2005</td>
-<td>43.360384</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">36</td>
-<td>2006</td>
-<td>45.760736</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">37</td>
-<td>2007</td>
-<td>41.032043</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">38</td>
-<td>2008</td>
-<td>44.072295</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">39</td>
-<td>2009</td>
-<td>44.895381</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">40</td>
-<td>2010</td>
-<td>42.017926</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">41</td>
-<td>2011</td>
-<td>39.457576</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">42</td>
-<td>2012</td>
-<td>40.568147</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">43</td>
-<td>2013</td>
-<td>38.270797</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">44</td>
-<td>2014</td>
-<td>39.570651</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">45</td>
-<td>2015</td>
-<td>41.314043</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">46</td>
-<td>2016</td>
-<td>41.375978</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">47</td>
-<td>2017</td>
-<td>39.738677</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">48</td>
-<td>2018</td>
-<td>43.124326</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">49</td>
-<td>2019</td>
-<td>39.594290</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-<div id="a9436655" class="cell" data-execution_count="8">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    ggplot(movies_agg, aes(<span class="st">"year"</span>, <span class="st">"poster_brightness_avg"</span>))</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_line()</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="notebook04d_files/figure-html/cell-9-output-1.png" width="672" height="480" class="figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div id="8931fd8b" class="cell" data-execution_count="9">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>(</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    people</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">"role == 'starring'"</span>)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">eval</span>(<span class="st">"is_female = (gender == 'female')"</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"year"</span>)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        female_percentage <span class="op">=</span> (<span class="st">"is_female"</span>, <span class="st">"mean"</span>)</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Starting with the <code>lines_per_character</code> dataset you created above, create a table showing the character from each play that has the highest number of lines. Save the result as a dataset <code>protagonist</code></p>
+<div id="8604e5ec" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>protagonist <span class="op">=</span> (</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    lines_per_character</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    .sort_values([<span class="st">"play"</span>, <span class="st">"count"</span>], ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"play"</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    .head(<span class="dv">1</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>protagonist</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
 <div>
 
@@ -1251,260 +1242,347 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th">female_percentage</th>
+<th data-quarto-table-cell-role="th">index</th>
+<th data-quarto-table-cell-role="th">play</th>
+<th data-quarto-table-cell-role="th">full_name</th>
+<th data-quarto-table-cell-role="th">count</th>
+<th data-quarto-table-cell-role="th">short_name</th>
+<th data-quarto-table-cell-role="th">gender</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
-<td>1970</td>
-<td>0.330667</td>
+<td>1272</td>
+<td>Winter's Tale</td>
+<td>Leontes, King of Sicilia</td>
+<td>683</td>
+<td>LEON.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
-<td>1971</td>
-<td>0.366771</td>
+<td>1249</td>
+<td>Two Gentlemen of Verona</td>
+<td>Proteus</td>
+<td>446</td>
+<td>PRO.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
-<td>1972</td>
-<td>0.339181</td>
+<td>1239</td>
+<td>Twelfth Night</td>
+<td>Viola</td>
+<td>337</td>
+<td>VIO.</td>
+<td>female</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
-<td>1973</td>
-<td>0.320000</td>
+<td>1219</td>
+<td>Troilus and Cressida</td>
+<td>Troilus</td>
+<td>546</td>
+<td>TRO.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
-<td>1974</td>
-<td>0.320872</td>
+<td>1190</td>
+<td>Titus Andronicus</td>
+<td>Titus Andronicus</td>
+<td>729</td>
+<td>TIT.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">5</td>
-<td>1975</td>
-<td>0.332335</td>
+<td>1162</td>
+<td>Timon of Athens</td>
+<td>Timon of Athens</td>
+<td>872</td>
+<td>TIM.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">6</td>
-<td>1976</td>
-<td>0.336735</td>
+<td>1115</td>
+<td>The Tempest</td>
+<td>Prospero</td>
+<td>642</td>
+<td>PROS.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">7</td>
-<td>1977</td>
-<td>0.321981</td>
+<td>1090</td>
+<td>Taming of the Shrew</td>
+<td>Petruchio</td>
+<td>594</td>
+<td>PET.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">8</td>
-<td>1978</td>
-<td>0.296512</td>
+<td>1045</td>
+<td>Romeo and Juliet</td>
+<td>Juliet</td>
+<td>558</td>
+<td>JUL.</td>
+<td>female</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">9</td>
-<td>1979</td>
-<td>0.284916</td>
+<td>1011</td>
+<td>Richard III</td>
+<td>Richard, Duke of Gloucester</td>
+<td>1067</td>
+<td>GLOU.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">10</td>
-<td>1980</td>
-<td>0.336815</td>
+<td>956</td>
+<td>Pericles</td>
+<td>Pericles</td>
+<td>576</td>
+<td>PER.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">11</td>
-<td>1981</td>
-<td>0.310606</td>
+<td>913</td>
+<td>Othello</td>
+<td>Iago</td>
+<td>1109</td>
+<td>IAGO.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">12</td>
-<td>1982</td>
-<td>0.337500</td>
+<td>881</td>
+<td>Much Ado About Nothing</td>
+<td>Benedick</td>
+<td>433</td>
+<td>BENE.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">13</td>
-<td>1983</td>
-<td>0.332500</td>
+<td>855</td>
+<td>Midsommer Nights Dreame</td>
+<td>Bottom</td>
+<td>248</td>
+<td>BOT.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">14</td>
-<td>1984</td>
-<td>0.327500</td>
+<td>852</td>
+<td>Merry Wives of Windsor</td>
+<td>Sir John Falstaff</td>
+<td>436</td>
+<td>FAL.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">15</td>
-<td>1985</td>
-<td>0.300000</td>
+<td>822</td>
+<td>Merchant of Venice</td>
+<td>Portia</td>
+<td>579</td>
+<td>POR.</td>
+<td>female</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">16</td>
-<td>1986</td>
-<td>0.355000</td>
+<td>811</td>
+<td>Measure for Measure</td>
+<td>Vincentio, the Duke</td>
+<td>862</td>
+<td>DUKE.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">17</td>
-<td>1987</td>
-<td>0.330000</td>
+<td>767</td>
+<td>Macbeth</td>
+<td>Macbeth</td>
+<td>740</td>
+<td>MACB.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">18</td>
-<td>1988</td>
-<td>0.337500</td>
+<td>729</td>
+<td>Loves Labour's lost</td>
+<td>Berowne</td>
+<td>619</td>
+<td>BER.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">19</td>
-<td>1989</td>
-<td>0.332500</td>
+<td>711</td>
+<td>King Richard II</td>
+<td>King Richard the Second</td>
+<td>753</td>
+<td>K. RICH.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">20</td>
-<td>1990</td>
-<td>0.327500</td>
+<td>687</td>
+<td>King Lear</td>
+<td>Lear, King of Britain</td>
+<td>729</td>
+<td>LEAR.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">21</td>
-<td>1991</td>
-<td>0.330000</td>
+<td>664</td>
+<td>King John</td>
+<td>Philip, the Bastard</td>
+<td>512</td>
+<td>BAST.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">22</td>
-<td>1992</td>
-<td>0.327500</td>
+<td>621</td>
+<td>Julius Caesar</td>
+<td>Marcus Brutus</td>
+<td>772</td>
+<td>BRU.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">23</td>
-<td>1993</td>
-<td>0.300000</td>
+<td>574</td>
+<td>Henry VIII</td>
+<td>King Henry the Eighth</td>
+<td>461</td>
+<td>KING.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">24</td>
-<td>1994</td>
-<td>0.320000</td>
+<td>525</td>
+<td>Henry VI, Pt. 3</td>
+<td>King Henry the Sixth</td>
+<td>547</td>
+<td>K. HEN.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">25</td>
-<td>1995</td>
-<td>0.307500</td>
+<td>482</td>
+<td>Henry VI, Pt. 2</td>
+<td>Richard Plantagenet, Duke of York</td>
+<td>389</td>
+<td>YORK.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">26</td>
-<td>1996</td>
-<td>0.332500</td>
+<td>412</td>
+<td>Henry VI, Pt. 1</td>
+<td>Lord Talbot</td>
+<td>406</td>
+<td>TAL.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">27</td>
-<td>1997</td>
-<td>0.362500</td>
+<td>368</td>
+<td>Henry V</td>
+<td>King Henry the Fifth</td>
+<td>1170</td>
+<td>K. HEN.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">28</td>
-<td>1998</td>
-<td>0.347500</td>
+<td>328</td>
+<td>Henry IV, Pt. 2</td>
+<td>Sir John Falstaff</td>
+<td>615</td>
+<td>FAL.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">29</td>
-<td>1999</td>
-<td>0.315000</td>
+<td>279</td>
+<td>Henry IV, Pt. 1</td>
+<td>Sir John Falstaff</td>
+<td>599</td>
+<td>FAL.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">30</td>
-<td>2000</td>
-<td>0.327500</td>
+<td>236</td>
+<td>Hamlet</td>
+<td>Hamlet</td>
+<td>1367</td>
+<td>HAM.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">31</td>
-<td>2001</td>
-<td>0.297500</td>
+<td>204</td>
+<td>Cymbeline</td>
+<td>Imogen</td>
+<td>528</td>
+<td>IMO.</td>
+<td>female</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">32</td>
-<td>2002</td>
-<td>0.325000</td>
+<td>130</td>
+<td>Coriolanus</td>
+<td>Caius Martius</td>
+<td>868</td>
+<td>MAR.</td>
+<td>male</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">33</td>
-<td>2003</td>
-<td>0.332500</td>
+<td>114</td>
+<td>Comedie of Errors</td>
+<td>Antipholus of Syracuse</td>
+<td>400</td>
+<td>S. ANT.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">34</td>
-<td>2004</td>
-<td>0.370000</td>
+<td>102</td>
+<td>As You Like It</td>
+<td>Rosalind</td>
+<td>666</td>
+<td>ROS.</td>
+<td>female</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">35</td>
-<td>2005</td>
-<td>0.357500</td>
+<td>62</td>
+<td>Antony and Cleopatra</td>
+<td>Mark Antony</td>
+<td>836</td>
+<td>ANT.</td>
+<td>male</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">36</td>
-<td>2006</td>
-<td>0.332500</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">37</td>
-<td>2007</td>
-<td>0.332500</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">38</td>
-<td>2008</td>
-<td>0.370000</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">39</td>
-<td>2009</td>
-<td>0.340000</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">40</td>
-<td>2010</td>
-<td>0.335000</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">41</td>
-<td>2011</td>
-<td>0.372500</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">42</td>
-<td>2012</td>
-<td>0.335000</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">43</td>
-<td>2013</td>
-<td>0.350000</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">44</td>
-<td>2014</td>
-<td>0.330000</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">45</td>
-<td>2015</td>
-<td>0.322500</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">46</td>
-<td>2016</td>
-<td>0.345000</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">47</td>
-<td>2017</td>
-<td>0.392500</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">48</td>
-<td>2018</td>
-<td>0.395990</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">49</td>
-<td>2019</td>
-<td>0.382500</td>
+<td>11</td>
+<td>All's Well That Ends Well</td>
+<td>Helena</td>
+<td>480</td>
+<td>HEL.</td>
+<td>female</td>
 </tr>
 </tbody>
 </table>
@@ -1512,18 +1590,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="b80b6e18" class="cell" data-execution_count="10">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>director_gender <span class="op">=</span> (</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    people</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">"role == 'director'"</span>)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">eval</span>(<span class="st">"female_director = (gender == 'female')"</span>)</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    .groupby([<span class="st">"year"</span>, <span class="st">"title"</span>])</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>        female_director <span class="op">=</span> (<span class="st">"female_director"</span>, <span class="st">"max"</span>)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>director_gender</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="analysis-ii" class="level2">
+<h2 class="anchored" data-anchor-id="analysis-ii">Analysis II</h2>
+<p>If you have time, try this final question. Compute the percentage of lines spoken within each play of the dominant protagonist.</p>
+<p>Hint: You can use this code to compute the percentage to avoid the Google Colab issue with division in .eval: <code>.eval("percentage = count_x * (count_y * 1.0)**(-1) * 100")</code>.</p>
+<div id="87563942" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    protagonist</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    .merge(lines_per_play, on<span class="op">=</span><span class="st">"play"</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">eval</span>(<span class="st">"percentage = count_x * (count_y * 1.0)**(-1) * 100"</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    .sort_values(<span class="st">"percentage"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="10">
 <div>
 
@@ -1532,1462 +1610,575 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th">title</th>
-<th data-quarto-table-cell-role="th">female_director</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
-<td>1970</td>
-<td>...tick... tick... tick... - Et la violence ex...</td>
-<td>False</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
-<td>1970</td>
-<td>A Voyage to Arcturus</td>
-<td>False</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
-<td>1970</td>
-<td>Airport</td>
-<td>False</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
-<td>1970</td>
-<td>Alex in Wonderland</td>
-<td>False</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
-<td>1970</td>
-<td>Angel Unchained</td>
-<td>False</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">4923</td>
-<td>2019</td>
-<td>What Men Want</td>
-<td>False</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">4924</td>
-<td>2019</td>
-<td>Where'd You Go, Bernadette</td>
-<td>False</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">4925</td>
-<td>2019</td>
-<td>Wonder Park</td>
-<td>False</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">4926</td>
-<td>2019</td>
-<td>X-Men: Dark Phoenix</td>
-<td>False</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">4927</td>
-<td>2019</td>
-<td>Zombieland: Double Tap</td>
-<td>False</td>
-</tr>
-</tbody>
-</table>
-
-<p>4928 rows × 3 columns</p>
-</div>
-</div>
-</div>
-<div id="e92e39b5" class="cell" data-execution_count="11">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>(</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    genre</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    .merge(director_gender, on<span class="op">=</span>[<span class="st">"year"</span>, <span class="st">"title"</span>])</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"genre"</span>)</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        female_director_percent <span class="op">=</span> (<span class="st">"female_director"</span>, <span class="st">"mean"</span>)</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    .sort_values(<span class="st">"female_director_percent"</span>)</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="11">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">index</th>
+<th data-quarto-table-cell-role="th">play</th>
+<th data-quarto-table-cell-role="th">full_name</th>
+<th data-quarto-table-cell-role="th">count_x</th>
+<th data-quarto-table-cell-role="th">short_name</th>
+<th data-quarto-table-cell-role="th">gender</th>
+<th data-quarto-table-cell-role="th">count_y</th>
 <th data-quarto-table-cell-role="th">genre</th>
-<th data-quarto-table-cell-role="th">female_director_percent</th>
+<th data-quarto-table-cell-role="th">year_post_quem</th>
+<th data-quarto-table-cell-role="th">year_ante_quem</th>
+<th data-quarto-table-cell-role="th">problem_play</th>
+<th data-quarto-table-cell-role="th">percentage</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">16</td>
-<td>Short</td>
-<td>0.000000</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">20</td>
-<td>Western</td>
-<td>0.014706</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">15</td>
-<td>Sci-Fi</td>
-<td>0.018325</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">0</td>
-<td>Action</td>
-<td>0.029960</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">5</td>
-<td>Crime</td>
-<td>0.032028</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">10</td>
-<td>Horror</td>
-<td>0.033543</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">19</td>
-<td>War</td>
-<td>0.035088</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">18</td>
-<td>Thriller</td>
-<td>0.035663</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">13</td>
-<td>Mystery</td>
-<td>0.049869</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
-<td>Adventure</td>
-<td>0.058175</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">17</td>
-<td>Sport</td>
-<td>0.062016</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">8</td>
-<td>Fantasy</td>
-<td>0.064039</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">12</td>
-<td>Musical</td>
-<td>0.065574</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">7</td>
-<td>Family</td>
-<td>0.069825</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">6</td>
-<td>Drama</td>
-<td>0.070632</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">4</td>
-<td>Comedy</td>
-<td>0.073705</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">9</td>
-<td>History</td>
-<td>0.080808</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
-<td>Biography</td>
-<td>0.104265</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">14</td>
-<td>Romance</td>
-<td>0.112752</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">11</td>
-<td>Music</td>
-<td>0.119718</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
-<td>Animation</td>
-<td>0.122677</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-</section>
-<section id="analysis-part-ii" class="level2">
-<h2 class="anchored" data-anchor-id="analysis-part-ii">Analysis: Part II</h2>
-<div id="c90c3caa" class="cell" data-execution_count="12">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>(</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    color</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">"color_type=='hue'"</span>)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    .sort_values([<span class="st">"title"</span>, <span class="st">"year"</span>, <span class="st">"percentage"</span>], ascending<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    .groupby([<span class="st">"year"</span>, <span class="st">"title"</span>])</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    .head(<span class="dv">1</span>)</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"color"</span>)</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>        count <span class="op">=</span> (<span class="st">"color"</span>, <span class="st">"count"</span>)</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    .sort_values(<span class="st">"count"</span>)</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="12">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">color</th>
-<th data-quarto-table-cell-role="th">count</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
-<td>violet</td>
-<td>29</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
-<td>green</td>
-<td>84</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">5</td>
-<td>yellow</td>
-<td>221</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">2</td>
-<td>orange</td>
-<td>539</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
-<td>blue</td>
-<td>1244</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
-<td>red</td>
-<td>2581</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-<div id="5b971648" class="cell" data-execution_count="13">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>(</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    ggplot(color_pivot, aes(<span class="st">"white"</span>, <span class="st">"red"</span>))</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_point()</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="notebook04d_files/figure-html/cell-14-output-1.png" width="672" height="480" class="figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="analysis-part-iii" class="level2">
-<h2 class="anchored" data-anchor-id="analysis-part-iii">Analysis: Part III</h2>
-<div id="196613ea" class="cell" data-execution_count="14">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>(</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    color_pivot</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"year"</span>)</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>        red_avg <span class="op">=</span> (<span class="st">"red"</span>, <span class="st">"mean"</span>),</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>        orange_avg <span class="op">=</span> (<span class="st">"orange"</span>, <span class="st">"mean"</span>)        </span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="14">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th">red_avg</th>
-<th data-quarto-table-cell-role="th">orange_avg</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
-<td>1970</td>
-<td>11.045289</td>
-<td>5.993574</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
-<td>1971</td>
-<td>13.396162</td>
-<td>5.029298</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
-<td>1972</td>
-<td>10.055377</td>
-<td>4.978940</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
-<td>1973</td>
-<td>13.535488</td>
-<td>3.679486</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
-<td>1974</td>
-<td>11.576379</td>
-<td>4.576852</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">5</td>
-<td>1975</td>
-<td>11.094110</td>
-<td>4.737667</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">6</td>
-<td>1976</td>
-<td>11.100610</td>
-<td>6.209331</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">7</td>
-<td>1977</td>
-<td>13.305367</td>
-<td>5.545593</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">8</td>
-<td>1978</td>
-<td>8.096259</td>
-<td>3.769990</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">9</td>
-<td>1979</td>
-<td>13.424825</td>
-<td>4.701734</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">10</td>
-<td>1980</td>
-<td>9.333268</td>
-<td>5.905000</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">11</td>
-<td>1981</td>
-<td>10.255538</td>
-<td>5.173211</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">12</td>
-<td>1982</td>
-<td>13.373940</td>
-<td>5.243641</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">13</td>
-<td>1983</td>
-<td>11.927303</td>
-<td>5.050453</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">14</td>
-<td>1984</td>
-<td>12.056290</td>
-<td>4.683888</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">15</td>
-<td>1985</td>
-<td>12.838960</td>
-<td>6.015778</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">16</td>
-<td>1986</td>
-<td>11.779290</td>
-<td>2.831114</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">17</td>
-<td>1987</td>
-<td>14.018755</td>
-<td>3.897852</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">18</td>
-<td>1988</td>
-<td>14.110468</td>
-<td>2.729805</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">19</td>
-<td>1989</td>
-<td>16.063647</td>
-<td>3.774963</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">20</td>
-<td>1990</td>
-<td>14.072725</td>
-<td>2.859073</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">21</td>
-<td>1991</td>
-<td>17.829961</td>
-<td>3.915434</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">22</td>
-<td>1992</td>
-<td>15.347973</td>
-<td>2.854877</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">23</td>
-<td>1993</td>
-<td>15.139940</td>
-<td>4.020037</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">24</td>
-<td>1994</td>
-<td>17.687121</td>
-<td>4.003497</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">25</td>
-<td>1995</td>
-<td>15.300665</td>
-<td>4.170493</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">26</td>
-<td>1996</td>
-<td>15.381414</td>
-<td>5.587788</td>
+<td data-quarto-table-cell-role="th">30</td>
+<td>236</td>
+<td>Hamlet</td>
+<td>Hamlet</td>
+<td>1367</td>
+<td>HAM.</td>
+<td>male</td>
+<td>3623</td>
+<td>tragedy</td>
+<td>1600</td>
+<td>1601</td>
+<td>0</td>
+<td>37.731162</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">27</td>
-<td>1997</td>
-<td>15.705488</td>
-<td>4.909923</td>
+<td>368</td>
+<td>Henry V</td>
+<td>King Henry the Fifth</td>
+<td>1170</td>
+<td>K. HEN.</td>
+<td>male</td>
+<td>3123</td>
+<td>history</td>
+<td>1598</td>
+<td>1599</td>
+<td>0</td>
+<td>37.463977</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">28</td>
-<td>1998</td>
-<td>18.540771</td>
-<td>4.884420</td>
+<td data-quarto-table-cell-role="th">11</td>
+<td>913</td>
+<td>Othello</td>
+<td>Iago</td>
+<td>1109</td>
+<td>IAGO.</td>
+<td>male</td>
+<td>3550</td>
+<td>tragedy</td>
+<td>1604</td>
+<td>1605</td>
+<td>0</td>
+<td>31.239437</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">29</td>
-<td>1999</td>
-<td>17.998199</td>
-<td>6.382996</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">30</td>
-<td>2000</td>
-<td>17.521230</td>
-<td>6.067682</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">31</td>
-<td>2001</td>
-<td>15.783742</td>
-<td>6.585366</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">32</td>
-<td>2002</td>
-<td>15.154106</td>
-<td>7.332933</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">33</td>
-<td>2003</td>
-<td>12.750676</td>
-<td>6.936210</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">34</td>
-<td>2004</td>
-<td>11.330476</td>
-<td>5.665057</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">35</td>
-<td>2005</td>
-<td>11.380869</td>
-<td>6.399738</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">36</td>
-<td>2006</td>
-<td>11.703143</td>
-<td>4.583566</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">37</td>
-<td>2007</td>
-<td>13.016064</td>
-<td>6.186858</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">38</td>
-<td>2008</td>
-<td>13.394433</td>
-<td>7.984615</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">39</td>
-<td>2009</td>
-<td>8.609074</td>
-<td>4.344641</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">40</td>
-<td>2010</td>
-<td>11.039916</td>
-<td>6.413567</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">41</td>
-<td>2011</td>
-<td>11.921409</td>
-<td>7.157185</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">42</td>
-<td>2012</td>
-<td>8.459804</td>
-<td>4.250860</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">43</td>
-<td>2013</td>
-<td>14.414067</td>
-<td>4.505833</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">44</td>
-<td>2014</td>
-<td>11.429830</td>
-<td>5.645776</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">45</td>
-<td>2015</td>
-<td>9.850904</td>
-<td>3.991056</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">46</td>
-<td>2016</td>
-<td>9.763182</td>
-<td>5.062585</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">47</td>
-<td>2017</td>
-<td>12.921076</td>
-<td>5.340252</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">48</td>
-<td>2018</td>
-<td>14.924582</td>
-<td>3.629082</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">49</td>
-<td>2019</td>
-<td>17.600114</td>
-<td>5.533697</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-<div id="a68126df" class="cell" data-execution_count="15">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>(</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    color</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    .groupby([<span class="st">"year"</span>, <span class="st">"color"</span>])</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>        avg <span class="op">=</span> (<span class="st">"percentage"</span>, <span class="st">"mean"</span>),</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="15">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th">color</th>
-<th data-quarto-table-cell-role="th">avg</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
-<td>1970</td>
-<td>black</td>
-<td>15.766707</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
-<td>1970</td>
-<td>blue</td>
-<td>4.888152</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
-<td>1970</td>
-<td>green</td>
-<td>0.657566</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
-<td>1970</td>
-<td>grey</td>
-<td>11.286781</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
-<td>1970</td>
-<td>orange</td>
-<td>5.993574</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">495</td>
-<td>2019</td>
-<td>other</td>
-<td>0.000000</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">496</td>
-<td>2019</td>
-<td>red</td>
-<td>17.600114</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">497</td>
-<td>2019</td>
-<td>violet</td>
-<td>1.428724</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">498</td>
-<td>2019</td>
-<td>white</td>
-<td>17.224277</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">499</td>
-<td>2019</td>
-<td>yellow</td>
-<td>3.738259</td>
-</tr>
-</tbody>
-</table>
-
-<p>500 rows × 3 columns</p>
-</div>
-</div>
-</div>
-<div id="1fe6b873" class="cell" data-execution_count="16">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>(</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    color</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    .groupby([<span class="st">"year"</span>, <span class="st">"color"</span>])</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>        avg <span class="op">=</span> (<span class="st">"percentage"</span>, <span class="st">"mean"</span>),</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    .pivot(</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        columns<span class="op">=</span><span class="st">"color"</span>, values<span class="op">=</span><span class="st">"avg"</span>, index<span class="op">=</span><span class="st">"year"</span></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="16">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th">color</th>
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th">black</th>
-<th data-quarto-table-cell-role="th">blue</th>
-<th data-quarto-table-cell-role="th">green</th>
-<th data-quarto-table-cell-role="th">grey</th>
-<th data-quarto-table-cell-role="th">orange</th>
-<th data-quarto-table-cell-role="th">other</th>
-<th data-quarto-table-cell-role="th">red</th>
-<th data-quarto-table-cell-role="th">violet</th>
-<th data-quarto-table-cell-role="th">white</th>
-<th data-quarto-table-cell-role="th">yellow</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
-<td>1970</td>
-<td>15.766707</td>
-<td>4.888152</td>
-<td>0.657566</td>
-<td>11.286781</td>
-<td>5.993574</td>
-<td>0.0</td>
-<td>11.045289</td>
-<td>0.785594</td>
-<td>45.634389</td>
-<td>3.941946</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
-<td>1971</td>
-<td>18.562617</td>
-<td>3.217232</td>
-<td>1.357067</td>
-<td>12.223112</td>
-<td>5.029298</td>
-<td>0.0</td>
-<td>13.396162</td>
-<td>1.021775</td>
-<td>39.211006</td>
-<td>5.981731</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
-<td>1972</td>
-<td>23.176918</td>
-<td>4.391156</td>
-<td>0.860705</td>
-<td>16.116646</td>
-<td>4.978940</td>
-<td>0.0</td>
-<td>10.055377</td>
-<td>0.221623</td>
-<td>33.643988</td>
-<td>6.554648</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
-<td>1973</td>
-<td>21.775398</td>
-<td>5.505118</td>
-<td>1.797043</td>
-<td>12.927393</td>
-<td>3.679486</td>
-<td>0.0</td>
-<td>13.535488</td>
-<td>0.490750</td>
-<td>36.511882</td>
-<td>3.777444</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
-<td>1974</td>
-<td>19.653434</td>
-<td>3.947828</td>
-<td>0.614072</td>
-<td>17.524776</td>
-<td>4.576852</td>
-<td>0.0</td>
-<td>11.576379</td>
-<td>0.455286</td>
-<td>38.172515</td>
-<td>3.478859</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">5</td>
-<td>1975</td>
-<td>21.097941</td>
-<td>5.883487</td>
-<td>0.648767</td>
-<td>16.306723</td>
-<td>4.737667</td>
-<td>0.0</td>
-<td>11.094110</td>
-<td>0.317310</td>
-<td>37.498636</td>
-<td>2.415359</td>
+<td data-quarto-table-cell-role="th">16</td>
+<td>811</td>
+<td>Measure for Measure</td>
+<td>Vincentio, the Duke</td>
+<td>862</td>
+<td>DUKE.</td>
+<td>male</td>
+<td>2857</td>
+<td>comedy</td>
+<td>1604</td>
+<td>1605</td>
+<td>1</td>
+<td>30.171509</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">6</td>
-<td>1976</td>
-<td>24.825476</td>
-<td>3.852002</td>
-<td>1.743250</td>
-<td>14.686199</td>
-<td>6.209331</td>
-<td>0.0</td>
-<td>11.100610</td>
-<td>0.075771</td>
-<td>34.659537</td>
-<td>2.847824</td>
+<td>1115</td>
+<td>The Tempest</td>
+<td>Prospero</td>
+<td>642</td>
+<td>PROS.</td>
+<td>male</td>
+<td>2237</td>
+<td>comedy</td>
+<td>1611</td>
+<td>1612</td>
+<td>0</td>
+<td>28.699151</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">7</td>
-<td>1977</td>
-<td>23.125270</td>
-<td>5.360298</td>
-<td>0.860662</td>
-<td>12.767596</td>
-<td>5.545593</td>
-<td>0.0</td>
-<td>13.305367</td>
-<td>0.192452</td>
-<td>34.766206</td>
-<td>4.076556</td>
+<td data-quarto-table-cell-role="th">22</td>
+<td>621</td>
+<td>Julius Caesar</td>
+<td>Marcus Brutus</td>
+<td>772</td>
+<td>BRU.</td>
+<td>male</td>
+<td>2801</td>
+<td>tragedy</td>
+<td>1599</td>
+<td>1600</td>
+<td>0</td>
+<td>27.561585</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">8</td>
-<td>1978</td>
-<td>26.865082</td>
-<td>6.197219</td>
-<td>1.105675</td>
-<td>18.608748</td>
-<td>3.769990</td>
-<td>0.0</td>
-<td>8.096259</td>
-<td>0.219606</td>
-<td>32.494559</td>
-<td>2.642862</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">9</td>
-<td>1979</td>
-<td>26.389790</td>
-<td>4.600840</td>
-<td>0.566076</td>
-<td>16.355719</td>
-<td>4.701734</td>
-<td>0.0</td>
-<td>13.424825</td>
-<td>0.085626</td>
-<td>29.666359</td>
-<td>4.209029</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">10</td>
-<td>1980</td>
-<td>26.746143</td>
-<td>8.188769</td>
-<td>1.327526</td>
-<td>14.919188</td>
-<td>5.905000</td>
-<td>0.0</td>
-<td>9.333268</td>
-<td>0.190830</td>
-<td>30.368079</td>
-<td>3.021196</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">11</td>
-<td>1981</td>
-<td>31.975564</td>
-<td>4.897599</td>
-<td>0.247782</td>
-<td>16.480421</td>
-<td>5.173211</td>
-<td>0.0</td>
-<td>10.255538</td>
-<td>0.134544</td>
-<td>29.028208</td>
-<td>1.807134</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">12</td>
-<td>1982</td>
-<td>32.051720</td>
-<td>6.102376</td>
-<td>0.356398</td>
-<td>12.972937</td>
-<td>5.243641</td>
-<td>0.0</td>
-<td>13.373940</td>
-<td>0.330572</td>
-<td>27.859035</td>
-<td>1.709381</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">13</td>
-<td>1983</td>
-<td>32.023034</td>
-<td>7.789734</td>
-<td>0.100878</td>
-<td>15.734990</td>
-<td>5.050453</td>
-<td>0.0</td>
-<td>11.927303</td>
-<td>0.321975</td>
-<td>25.569190</td>
-<td>1.482444</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">14</td>
-<td>1984</td>
-<td>28.999782</td>
-<td>8.319027</td>
-<td>0.254947</td>
-<td>16.639768</td>
-<td>4.683888</td>
-<td>0.0</td>
-<td>12.056290</td>
-<td>0.582023</td>
-<td>26.715678</td>
-<td>1.748597</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">15</td>
-<td>1985</td>
-<td>31.952229</td>
-<td>7.908134</td>
-<td>0.139361</td>
-<td>14.465111</td>
-<td>6.015778</td>
-<td>0.0</td>
-<td>12.838960</td>
-<td>0.663902</td>
-<td>24.495118</td>
-<td>1.521408</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">16</td>
-<td>1986</td>
-<td>33.676792</td>
-<td>10.460691</td>
-<td>0.312839</td>
-<td>13.392423</td>
-<td>2.831114</td>
-<td>0.0</td>
-<td>11.779290</td>
-<td>1.152262</td>
-<td>25.150022</td>
-<td>1.244568</td>
-</tr>
-<tr class="even">
 <td data-quarto-table-cell-role="th">17</td>
-<td>1987</td>
-<td>31.930329</td>
-<td>9.068346</td>
-<td>0.294631</td>
-<td>14.600095</td>
-<td>3.897852</td>
-<td>0.0</td>
-<td>14.018755</td>
-<td>0.721718</td>
-<td>24.243999</td>
-<td>1.224275</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">18</td>
-<td>1988</td>
-<td>32.916073</td>
-<td>7.249674</td>
-<td>0.357247</td>
-<td>16.179370</td>
-<td>2.729805</td>
-<td>0.0</td>
-<td>14.110468</td>
-<td>0.472899</td>
-<td>24.949384</td>
-<td>1.035079</td>
+<td>767</td>
+<td>Macbeth</td>
+<td>Macbeth</td>
+<td>740</td>
+<td>MACB.</td>
+<td>male</td>
+<td>2729</td>
+<td>tragedy</td>
+<td>1605</td>
+<td>1606</td>
+<td>0</td>
+<td>27.116160</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">19</td>
-<td>1989</td>
-<td>27.742705</td>
-<td>13.538455</td>
-<td>0.273718</td>
-<td>15.822183</td>
-<td>3.774963</td>
-<td>0.0</td>
-<td>16.063647</td>
-<td>0.535319</td>
-<td>21.100412</td>
-<td>1.148597</td>
+<td>711</td>
+<td>King Richard II</td>
+<td>King Richard the Second</td>
+<td>753</td>
+<td>K. RICH.</td>
+<td>male</td>
+<td>2817</td>
+<td>history</td>
+<td>1595</td>
+<td>1596</td>
+<td>0</td>
+<td>26.730564</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">20</td>
-<td>1990</td>
-<td>39.180268</td>
-<td>8.163847</td>
-<td>0.223399</td>
-<td>12.762273</td>
-<td>2.859073</td>
-<td>0.0</td>
-<td>14.072725</td>
-<td>0.631436</td>
-<td>19.454313</td>
-<td>2.652666</td>
+<td data-quarto-table-cell-role="th">4</td>
+<td>1190</td>
+<td>Titus Andronicus</td>
+<td>Titus Andronicus</td>
+<td>729</td>
+<td>TIT.</td>
+<td>male</td>
+<td>2755</td>
+<td>tragedy</td>
+<td>1593</td>
+<td>1594</td>
+<td>0</td>
+<td>26.460980</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">21</td>
-<td>1991</td>
-<td>32.162104</td>
-<td>7.984275</td>
-<td>0.298207</td>
-<td>13.018110</td>
-<td>3.915434</td>
-<td>0.0</td>
-<td>17.829961</td>
-<td>0.798824</td>
-<td>22.595884</td>
-<td>1.397200</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">22</td>
-<td>1992</td>
-<td>41.842846</td>
-<td>7.286769</td>
-<td>0.347014</td>
-<td>12.933312</td>
-<td>2.854877</td>
-<td>0.0</td>
-<td>15.347973</td>
-<td>0.759535</td>
-<td>17.931162</td>
-<td>0.696513</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">23</td>
-<td>1993</td>
-<td>32.815609</td>
-<td>9.515588</td>
-<td>0.394540</td>
-<td>13.774582</td>
-<td>4.020037</td>
-<td>0.0</td>
-<td>15.139940</td>
-<td>0.365727</td>
-<td>22.998576</td>
-<td>0.975399</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">24</td>
-<td>1994</td>
-<td>34.305103</td>
-<td>6.567271</td>
-<td>0.437729</td>
-<td>14.252738</td>
-<td>4.003497</td>
-<td>0.0</td>
-<td>17.687121</td>
-<td>0.255553</td>
-<td>20.440420</td>
-<td>2.050567</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">25</td>
-<td>1995</td>
-<td>44.179393</td>
-<td>6.120275</td>
-<td>0.354316</td>
-<td>11.187279</td>
-<td>4.170493</td>
-<td>0.0</td>
-<td>15.300665</td>
-<td>0.390929</td>
-<td>17.003590</td>
-<td>1.293060</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">26</td>
-<td>1996</td>
-<td>35.168716</td>
-<td>8.251006</td>
-<td>0.515801</td>
-<td>12.948270</td>
-<td>5.587788</td>
-<td>0.0</td>
-<td>15.381414</td>
-<td>0.944177</td>
-<td>20.062138</td>
-<td>1.140690</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">27</td>
-<td>1997</td>
-<td>40.133858</td>
-<td>6.623087</td>
-<td>1.138293</td>
-<td>11.581061</td>
-<td>4.909923</td>
-<td>0.0</td>
-<td>15.705488</td>
-<td>0.158591</td>
-<td>17.284780</td>
-<td>2.464920</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">28</td>
-<td>1998</td>
-<td>40.429185</td>
-<td>6.221080</td>
-<td>1.333626</td>
-<td>9.433928</td>
-<td>4.884420</td>
-<td>0.0</td>
-<td>18.540771</td>
-<td>0.681792</td>
-<td>14.530413</td>
-<td>3.944785</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">29</td>
-<td>1999</td>
-<td>36.367001</td>
-<td>6.587968</td>
-<td>0.435120</td>
-<td>12.699506</td>
-<td>6.382996</td>
-<td>0.0</td>
-<td>17.998199</td>
-<td>0.857785</td>
-<td>17.047979</td>
-<td>1.623446</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">30</td>
-<td>2000</td>
-<td>34.901108</td>
-<td>5.676509</td>
-<td>0.639080</td>
-<td>9.656239</td>
-<td>6.067682</td>
-<td>0.0</td>
-<td>17.521230</td>
-<td>0.279717</td>
-<td>22.247669</td>
-<td>3.010768</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">31</td>
-<td>2001</td>
-<td>31.750644</td>
-<td>8.003839</td>
-<td>1.098648</td>
-<td>11.496066</td>
-<td>6.585366</td>
-<td>0.0</td>
-<td>15.783742</td>
-<td>0.168476</td>
-<td>22.135273</td>
-<td>2.977946</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">32</td>
-<td>2002</td>
-<td>35.866306</td>
-<td>8.680384</td>
-<td>2.534923</td>
-<td>9.776341</td>
-<td>7.332933</td>
-<td>0.0</td>
-<td>15.154106</td>
-<td>0.139400</td>
-<td>17.904929</td>
-<td>2.610678</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">33</td>
-<td>2003</td>
-<td>34.035416</td>
-<td>9.074274</td>
-<td>1.992456</td>
-<td>10.810255</td>
-<td>6.936210</td>
-<td>0.0</td>
-<td>12.750676</td>
-<td>0.103201</td>
-<td>21.707689</td>
-<td>2.589823</td>
+<td data-quarto-table-cell-role="th">8</td>
+<td>1045</td>
+<td>Romeo and Juliet</td>
+<td>Juliet</td>
+<td>558</td>
+<td>JUL.</td>
+<td>female</td>
+<td>2185</td>
+<td>tragedy</td>
+<td>1594</td>
+<td>1595</td>
+<td>0</td>
+<td>25.537757</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">34</td>
-<td>2004</td>
-<td>34.136735</td>
-<td>8.454717</td>
-<td>1.833194</td>
-<td>11.145089</td>
-<td>5.665057</td>
-<td>0.0</td>
-<td>11.330476</td>
-<td>0.108367</td>
-<td>22.816056</td>
-<td>4.510309</td>
+<td>102</td>
+<td>As You Like It</td>
+<td>Rosalind</td>
+<td>666</td>
+<td>ROS.</td>
+<td>female</td>
+<td>2627</td>
+<td>comedy</td>
+<td>1599</td>
+<td>1600</td>
+<td>0</td>
+<td>25.352113</td>
 </tr>
 <tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>1011</td>
+<td>Richard III</td>
+<td>Richard, Duke of Gloucester</td>
+<td>1067</td>
+<td>GLOU.</td>
+<td>male</td>
+<td>4217</td>
+<td>history</td>
+<td>1592</td>
+<td>1593</td>
+<td>0</td>
+<td>25.302348</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10</td>
+<td>956</td>
+<td>Pericles</td>
+<td>Pericles</td>
+<td>576</td>
+<td>PER.</td>
+<td>male</td>
+<td>2295</td>
+<td>comedy</td>
+<td>1608</td>
+<td>1609</td>
+<td>0</td>
+<td>25.098039</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">20</td>
+<td>687</td>
+<td>King Lear</td>
+<td>Lear, King of Britain</td>
+<td>729</td>
+<td>LEAR.</td>
+<td>male</td>
+<td>3170</td>
+<td>tragedy</td>
+<td>1605</td>
+<td>1606</td>
+<td>0</td>
+<td>22.996845</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">7</td>
+<td>1090</td>
+<td>Taming of the Shrew</td>
+<td>Petruchio</td>
+<td>594</td>
+<td>PET.</td>
+<td>male</td>
+<td>2709</td>
+<td>comedy</td>
+<td>1593</td>
+<td>1594</td>
+<td>0</td>
+<td>21.926910</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">15</td>
+<td>822</td>
+<td>Merchant of Venice</td>
+<td>Portia</td>
+<td>579</td>
+<td>POR.</td>
+<td>female</td>
+<td>2647</td>
+<td>comedy</td>
+<td>1596</td>
+<td>1597</td>
+<td>1</td>
+<td>21.873819</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">33</td>
+<td>114</td>
+<td>Comedie of Errors</td>
+<td>Antipholus of Syracuse</td>
+<td>400</td>
+<td>S. ANT.</td>
+<td>male</td>
+<td>1836</td>
+<td>comedy</td>
+<td>1592</td>
+<td>1593</td>
+<td>0</td>
+<td>21.786492</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">32</td>
+<td>130</td>
+<td>Coriolanus</td>
+<td>Caius Martius</td>
+<td>868</td>
+<td>MAR.</td>
+<td>male</td>
+<td>4140</td>
+<td>tragedy</td>
+<td>1607</td>
+<td>1608</td>
+<td>0</td>
+<td>20.966184</td>
+</tr>
+<tr class="odd">
 <td data-quarto-table-cell-role="th">35</td>
-<td>2005</td>
-<td>34.436080</td>
-<td>7.891318</td>
-<td>0.924819</td>
-<td>12.338781</td>
-<td>6.399738</td>
-<td>0.0</td>
-<td>11.380869</td>
-<td>0.495276</td>
-<td>24.015406</td>
-<td>2.117712</td>
+<td>62</td>
+<td>Antony and Cleopatra</td>
+<td>Mark Antony</td>
+<td>836</td>
+<td>ANT.</td>
+<td>male</td>
+<td>3993</td>
+<td>tragedy</td>
+<td>1606</td>
+<td>1607</td>
+<td>0</td>
+<td>20.936639</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">0</td>
+<td>1272</td>
+<td>Winter's Tale</td>
+<td>Leontes, King of Sicilia</td>
+<td>683</td>
+<td>LEON.</td>
+<td>male</td>
+<td>3386</td>
+<td>comedy</td>
+<td>1610</td>
+<td>1611</td>
+<td>1</td>
+<td>20.171294</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1</td>
+<td>1249</td>
+<td>Two Gentlemen of Verona</td>
+<td>Proteus</td>
+<td>446</td>
+<td>PRO.</td>
+<td>male</td>
+<td>2234</td>
+<td>comedy</td>
+<td>1594</td>
+<td>1595</td>
+<td>0</td>
+<td>19.964190</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">29</td>
+<td>279</td>
+<td>Henry IV, Pt. 1</td>
+<td>Sir John Falstaff</td>
+<td>599</td>
+<td>FAL.</td>
+<td>male</td>
+<td>3038</td>
+<td>history</td>
+<td>1597</td>
+<td>1598</td>
+<td>0</td>
+<td>19.716919</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">21</td>
+<td>664</td>
+<td>King John</td>
+<td>Philip, the Bastard</td>
+<td>512</td>
+<td>BAST.</td>
+<td>male</td>
+<td>2645</td>
+<td>history</td>
+<td>1596</td>
+<td>1597</td>
+<td>0</td>
+<td>19.357278</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">18</td>
+<td>729</td>
+<td>Loves Labour's lost</td>
+<td>Berowne</td>
+<td>619</td>
+<td>BER.</td>
+<td>male</td>
+<td>3234</td>
+<td>comedy</td>
+<td>1594</td>
+<td>1595</td>
+<td>0</td>
+<td>19.140383</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">28</td>
+<td>328</td>
+<td>Henry IV, Pt. 2</td>
+<td>Sir John Falstaff</td>
+<td>615</td>
+<td>FAL.</td>
+<td>male</td>
+<td>3223</td>
+<td>history</td>
+<td>1597</td>
+<td>1598</td>
+<td>0</td>
+<td>19.081601</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>1162</td>
+<td>Timon of Athens</td>
+<td>Timon of Athens</td>
+<td>872</td>
+<td>TIM.</td>
+<td>male</td>
+<td>4668</td>
+<td>tragedy</td>
+<td>1607</td>
+<td>1608</td>
+<td>1</td>
+<td>18.680377</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">24</td>
+<td>525</td>
+<td>Henry VI, Pt. 3</td>
+<td>King Henry the Sixth</td>
+<td>547</td>
+<td>K. HEN.</td>
+<td>male</td>
+<td>3152</td>
+<td>history</td>
+<td>1590</td>
+<td>1591</td>
+<td>0</td>
+<td>17.354061</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">12</td>
+<td>881</td>
+<td>Much Ado About Nothing</td>
+<td>Benedick</td>
+<td>433</td>
+<td>BENE.</td>
+<td>male</td>
+<td>2656</td>
+<td>comedy</td>
+<td>1598</td>
+<td>1599</td>
+<td>0</td>
+<td>16.302711</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">36</td>
-<td>2006</td>
-<td>30.819623</td>
-<td>10.004561</td>
-<td>1.288845</td>
-<td>12.401005</td>
-<td>4.583566</td>
-<td>0.0</td>
-<td>11.703143</td>
-<td>0.043432</td>
-<td>25.860321</td>
-<td>3.295504</td>
+<td>11</td>
+<td>All's Well That Ends Well</td>
+<td>Helena</td>
+<td>480</td>
+<td>HEL.</td>
+<td>female</td>
+<td>2970</td>
+<td>comedy</td>
+<td>1602</td>
+<td>1603</td>
+<td>1</td>
+<td>16.161616</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">37</td>
-<td>2007</td>
-<td>35.003086</td>
-<td>7.276766</td>
-<td>0.500928</td>
-<td>13.739787</td>
-<td>6.186858</td>
-<td>0.0</td>
-<td>13.016064</td>
-<td>0.125757</td>
-<td>21.086159</td>
-<td>3.064595</td>
+<td data-quarto-table-cell-role="th">14</td>
+<td>852</td>
+<td>Merry Wives of Windsor</td>
+<td>Sir John Falstaff</td>
+<td>436</td>
+<td>FAL.</td>
+<td>male</td>
+<td>2731</td>
+<td>comedy</td>
+<td>1600</td>
+<td>1601</td>
+<td>0</td>
+<td>15.964848</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">38</td>
-<td>2008</td>
-<td>31.076110</td>
-<td>7.064655</td>
-<td>1.264397</td>
-<td>13.970037</td>
-<td>7.984615</td>
-<td>0.0</td>
-<td>13.394433</td>
-<td>0.060945</td>
-<td>23.153144</td>
-<td>2.031665</td>
+<td data-quarto-table-cell-role="th">3</td>
+<td>1219</td>
+<td>Troilus and Cressida</td>
+<td>Troilus</td>
+<td>546</td>
+<td>TRO.</td>
+<td>male</td>
+<td>3567</td>
+<td>tragedy</td>
+<td>1601</td>
+<td>1602</td>
+<td>1</td>
+<td>15.306981</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">39</td>
-<td>2009</td>
-<td>32.812810</td>
-<td>11.397353</td>
-<td>0.961561</td>
-<td>13.647158</td>
-<td>4.344641</td>
-<td>0.0</td>
-<td>8.609074</td>
-<td>0.248132</td>
-<td>25.729765</td>
-<td>2.249506</td>
+<td data-quarto-table-cell-role="th">23</td>
+<td>574</td>
+<td>Henry VIII</td>
+<td>King Henry the Eighth</td>
+<td>461</td>
+<td>KING.</td>
+<td>male</td>
+<td>3193</td>
+<td>history</td>
+<td>1591</td>
+<td>1592</td>
+<td>0</td>
+<td>14.437833</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">40</td>
-<td>2010</td>
-<td>33.197329</td>
-<td>8.136440</td>
-<td>1.998508</td>
-<td>15.234295</td>
-<td>6.413567</td>
-<td>0.0</td>
-<td>11.039916</td>
-<td>0.292028</td>
-<td>21.377917</td>
-<td>2.309999</td>
+<td data-quarto-table-cell-role="th">2</td>
+<td>1239</td>
+<td>Twelfth Night</td>
+<td>Viola</td>
+<td>337</td>
+<td>VIO.</td>
+<td>female</td>
+<td>2427</td>
+<td>comedy</td>
+<td>1599</td>
+<td>1600</td>
+<td>0</td>
+<td>13.885455</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">41</td>
-<td>2011</td>
-<td>33.764521</td>
-<td>10.335336</td>
-<td>1.264611</td>
-<td>16.611313</td>
-<td>7.157185</td>
-<td>0.0</td>
-<td>11.921409</td>
-<td>0.186152</td>
-<td>15.127377</td>
-<td>3.632095</td>
+<td data-quarto-table-cell-role="th">26</td>
+<td>412</td>
+<td>Henry VI, Pt. 1</td>
+<td>Lord Talbot</td>
+<td>406</td>
+<td>TAL.</td>
+<td>male</td>
+<td>2982</td>
+<td>history</td>
+<td>1612</td>
+<td>1613</td>
+<td>0</td>
+<td>13.615023</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">42</td>
-<td>2012</td>
-<td>35.225021</td>
-<td>9.217842</td>
-<td>1.325186</td>
-<td>19.138980</td>
-<td>4.250860</td>
-<td>0.0</td>
-<td>8.459804</td>
-<td>0.446738</td>
-<td>20.211404</td>
-<td>1.724165</td>
+<td data-quarto-table-cell-role="th">31</td>
+<td>204</td>
+<td>Cymbeline</td>
+<td>Imogen</td>
+<td>528</td>
+<td>IMO.</td>
+<td>female</td>
+<td>3942</td>
+<td>tragedy</td>
+<td>1609</td>
+<td>1610</td>
+<td>1</td>
+<td>13.394216</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">43</td>
-<td>2013</td>
-<td>36.248440</td>
-<td>7.443229</td>
-<td>0.601139</td>
-<td>17.513429</td>
-<td>4.505833</td>
-<td>0.0</td>
-<td>14.414067</td>
-<td>0.119944</td>
-<td>17.131434</td>
-<td>2.022485</td>
+<td data-quarto-table-cell-role="th">25</td>
+<td>482</td>
+<td>Henry VI, Pt. 2</td>
+<td>Richard Plantagenet, Duke of York</td>
+<td>389</td>
+<td>YORK.</td>
+<td>male</td>
+<td>3443</td>
+<td>history</td>
+<td>1590</td>
+<td>1591</td>
+<td>0</td>
+<td>11.298286</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">44</td>
-<td>2014</td>
-<td>35.281081</td>
-<td>9.027594</td>
-<td>0.640957</td>
-<td>18.907665</td>
-<td>5.645776</td>
-<td>0.0</td>
-<td>11.429830</td>
-<td>0.164357</td>
-<td>17.222458</td>
-<td>1.680281</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">45</td>
-<td>2015</td>
-<td>34.538989</td>
-<td>11.465098</td>
-<td>0.762944</td>
-<td>15.648938</td>
-<td>3.991056</td>
-<td>0.0</td>
-<td>9.850904</td>
-<td>0.377168</td>
-<td>21.067618</td>
-<td>2.297285</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">46</td>
-<td>2016</td>
-<td>33.562137</td>
-<td>10.360956</td>
-<td>1.073545</td>
-<td>17.383877</td>
-<td>5.062585</td>
-<td>0.0</td>
-<td>9.763182</td>
-<td>1.061053</td>
-<td>19.129773</td>
-<td>2.602891</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">47</td>
-<td>2017</td>
-<td>34.196626</td>
-<td>9.991521</td>
-<td>0.580173</td>
-<td>16.042648</td>
-<td>5.340252</td>
-<td>0.0</td>
-<td>12.921076</td>
-<td>0.508046</td>
-<td>17.461674</td>
-<td>2.957985</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">48</td>
-<td>2018</td>
-<td>30.574263</td>
-<td>9.940476</td>
-<td>0.692031</td>
-<td>15.480889</td>
-<td>3.629082</td>
-<td>0.0</td>
-<td>14.924582</td>
-<td>0.875634</td>
-<td>22.276138</td>
-<td>1.606905</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">49</td>
-<td>2019</td>
-<td>31.041942</td>
-<td>9.484476</td>
-<td>1.060669</td>
-<td>12.887843</td>
-<td>5.533697</td>
-<td>0.0</td>
-<td>17.600114</td>
-<td>1.428724</td>
-<td>17.224277</td>
-<td>3.738259</td>
+<td data-quarto-table-cell-role="th">13</td>
+<td>855</td>
+<td>Midsommer Nights Dreame</td>
+<td>Bottom</td>
+<td>248</td>
+<td>BOT.</td>
+<td>male</td>
+<td>2295</td>
+<td>comedy</td>
+<td>1595</td>
+<td>1596</td>
+<td>0</td>
+<td>10.806100</td>
 </tr>
 </tbody>
 </table>

@@ -32,6 +32,8 @@ website:
         text: notebook04b.qmd
       - file: notebook04c.qmd
         text: notebook04c.qmd
+      - file: notebook04d.qmd
+        text: notebook04d.qmd
 
 format:
   html:
