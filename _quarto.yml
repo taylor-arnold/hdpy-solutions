@@ -12,8 +12,6 @@ website:
     contents:
       - file: notebook01a.qmd
         text: notebook01a.qmd
-      - file: notebook01b.qmd
-        text: notebook01b.qmd
       - file: notebook02a.qmd
         text: notebook02a.qmd
       - file: notebook02b.qmd

@@ -1,0 +1,2916 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>notebook13a – Humanities Data in Python: Notebooks</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-b2c493fdd487b110f6b1348dfd6a5174.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">
+      Humanities Data in Python: Notebooks
+      </li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Humanities Data in Python: Notebooks</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook01a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook01a.qmd</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook02a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook02a.qmd</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook02b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook02b.qmd</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook03a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook03a.qmd</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook03b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook03b.qmd</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook03c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook03c.qmd</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook03d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook03d.qmd</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook04a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook04a.qmd</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook04b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook04b.qmd</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook04c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook04c.qmd</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook04d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook04d.qmd</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<p>For today’s notebook, we will want to use the pingouin module that was covered in the notes. This module is not available by default in Google Colab, but we can install it manually but calling the following line of code (you’ll need to reinstall the module each time that you restart Colab).</p>
+<div id="a77e59b7" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span> pip install pingouin</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Then, we can install pingouin as well as all of the other modules that we need for today.</p>
+<div id="0f74637c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pingouin <span class="im">as</span> pg</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>theme_set(theme_minimal())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Next, let’s load all of the data that we need for the notebook. We will load these from our Google Sheets files.</p>
+<div id="6f0cac38" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>file_id <span class="op">=</span> <span class="st">"1CVHofm5ukU3CRh2-jvJdu_t4jPXRPFryOTZIo-lWN6E"</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>burl <span class="op">=</span> <span class="st">"https://docs.google.com/spreadsheets/d/"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>people <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>burl<span class="sc">}{</span>file_id<span class="sc">}</span><span class="ss">/export?format=csv&amp;gid=</span><span class="sc">{</span><span class="dv">922517864</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>questions <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>burl<span class="sc">}{</span>file_id<span class="sc">}</span><span class="ss">/export?format=csv&amp;gid=</span><span class="sc">{</span><span class="dv">557785832</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>burl<span class="sc">}{</span>file_id<span class="sc">}</span><span class="ss">/export?format=csv&amp;gid=</span><span class="sc">{</span><span class="dv">1275588727</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>words <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>burl<span class="sc">}{</span>file_id<span class="sc">}</span><span class="ss">/export?format=csv&amp;gid=</span><span class="sc">{</span><span class="dv">35710064</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>mem <span class="op">=</span> pd.read_csv(<span class="ss">f"</span><span class="sc">{</span>burl<span class="sc">}{</span>file_id<span class="sc">}</span><span class="ss">/export?format=csv&amp;gid=</span><span class="sc">{</span><span class="dv">1424664819</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>words[<span class="st">'word'</span>] <span class="op">=</span> words[<span class="st">'word'</span>].<span class="bu">str</span>.strip()</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>mem[<span class="st">'guess'</span>] <span class="op">=</span> mem[<span class="st">'guess'</span>].<span class="bu">str</span>.strip()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Now, we will go through each of these datasets and do some analysis.</p>
+<section id="activity-1-confidence-intervals" class="level2">
+<h2 class="anchored" data-anchor-id="activity-1-confidence-intervals">Activity 1: Confidence Intervals</h2>
+<p>To start, look at the <code>res</code> dataset:</p>
+<div id="b8422ba8" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>res</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">question</th>
+<th data-quarto-table-cell-role="th">low</th>
+<th data-quarto-table-cell-role="th">high</th>
+<th data-quarto-table-cell-role="th">notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>coy_fan</td>
+<td>1</td>
+<td>1000000</td>
+<td>5000000</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>coy_fan</td>
+<td>2</td>
+<td>20000000</td>
+<td>75000000</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>coy_fan</td>
+<td>3</td>
+<td>70</td>
+<td>101</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>coy_fan</td>
+<td>4</td>
+<td>7</td>
+<td>17</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>coy_fan</td>
+<td>5</td>
+<td>1100</td>
+<td>1300</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">363</td>
+<td>dolphin06</td>
+<td>10</td>
+<td>3000</td>
+<td>7000</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">364</td>
+<td>dolphin06</td>
+<td>11</td>
+<td>70</td>
+<td>71</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">365</td>
+<td>dolphin06</td>
+<td>12</td>
+<td>65</td>
+<td>66</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">366</td>
+<td>dolphin06</td>
+<td>13</td>
+<td>300</td>
+<td>700</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">367</td>
+<td>dolphin06</td>
+<td>14</td>
+<td>13000</td>
+<td>16000</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+<p>368 rows × 5 columns</p>
+</div>
+</div>
+</div>
+<p>And the <code>questions</code> dataset</p>
+<div id="712af676" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>questions</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">number</th>
+<th data-quarto-table-cell-role="th">text</th>
+<th data-quarto-table-cell-role="th">units</th>
+<th data-quarto-table-cell-role="th">value</th>
+<th data-quarto-table-cell-role="th">short</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>1</td>
+<td>How many people live in the city of Richmond?</td>
+<td>people</td>
+<td>226610.0</td>
+<td>Richmond</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>2</td>
+<td>How many people live in Virginia?</td>
+<td>people</td>
+<td>8811195.0</td>
+<td>Virginia</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>4</td>
+<td>What is the diameter of a basketball hoop?</td>
+<td>inches</td>
+<td>18.0</td>
+<td>Basketball</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>5</td>
+<td>What year was Charlamagne crowned Emperor by t...</td>
+<td>year</td>
+<td>800.0</td>
+<td>Charlamagne</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>6</td>
+<td>Among adults who drink coffee, how many cups o...</td>
+<td>cups</td>
+<td>3.0</td>
+<td>Coffee</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>7</td>
+<td>What is the average lifespan of a domestic cat?</td>
+<td>years</td>
+<td>15.0</td>
+<td>Cat</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>8</td>
+<td>How many episodes of Friends were produced?</td>
+<td>episodes</td>
+<td>236.0</td>
+<td>Episodes</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>9</td>
+<td>What is the median length of an episode of Fri...</td>
+<td>minutes</td>
+<td>23.0</td>
+<td>Duration</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>10</td>
+<td>What is the average number of steps an adult t...</td>
+<td>steps</td>
+<td>4500.0</td>
+<td>Steps</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10</td>
+<td>11</td>
+<td>What is the average height of an adult male in...</td>
+<td>inches</td>
+<td>69.0</td>
+<td>Male Height</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">11</td>
+<td>12</td>
+<td>What is the average height of an adult female ...</td>
+<td>inches</td>
+<td>63.5</td>
+<td>Female Height</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">12</td>
+<td>13</td>
+<td>What is the average number of words on the fro...</td>
+<td>words</td>
+<td>1700.0</td>
+<td>NYTimes</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">13</td>
+<td>14</td>
+<td>What is the average number of words spoken in ...</td>
+<td>words</td>
+<td>16000.0</td>
+<td>Words</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>In the code below, we are going to create a new dataset called <code>res_merge</code> that has the results dataset merged into the questions. Then, in the same chain, merge into the <code>people</code> dataset. After you merge the two, add a column called <code>correct</code> to the dataset that checks whether the predictions were correct. Normally we would make these boolean values (True/False).</p>
+<div id="2439dc28" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>res_merge <span class="op">=</span> (</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    res</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    .merge(questions, left_on<span class="op">=</span><span class="st">"question"</span>, right_on<span class="op">=</span><span class="st">"number"</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    .merge(people, on<span class="op">=</span><span class="st">'name'</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">eval</span>(<span class="st">"correct=(value &gt;= low) &amp; (value &lt;= high)"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Perfect! Let’s see how well the class knew each question. In the code below, group by the short code of the question (it’s better than the number because we will know what it actually refers to) and compute the average number of correct responses. Order the output by the proportion correct and take a few moments to see what are the easiest and hardest questions.</p>
+<div id="c8768f4a" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    res_merge</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"short"</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        prop <span class="op">=</span> (<span class="st">'correct'</span>, <span class="st">'mean'</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    .sort_values(<span class="st">"prop"</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">short</th>
+<th data-quarto-table-cell-role="th">prop</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Charlamagne</td>
+<td>0.230769</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">12</td>
+<td>Virginia</td>
+<td>0.230769</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">5</td>
+<td>Episodes</td>
+<td>0.269231</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">8</td>
+<td>NYTimes</td>
+<td>0.296296</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">13</td>
+<td>Words</td>
+<td>0.333333</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>Richmond</td>
+<td>0.346154</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">11</td>
+<td>United Nations</td>
+<td>0.346154</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Basketball</td>
+<td>0.538462</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10</td>
+<td>Steps</td>
+<td>0.576923</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Cat</td>
+<td>0.615385</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>Female Height</td>
+<td>0.703704</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>Male Height</td>
+<td>0.703704</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Duration</td>
+<td>0.769231</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Coffee</td>
+<td>0.961538</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Next, let’s create a plot from the data. We will break this down into two steps. First, create a dataset called <code>res_q</code> that has just the results from question number 3.</p>
+<div id="f5e5eecb" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>res_q <span class="op">=</span> (</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    res_merge</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">'question == 3'</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>res_q</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">question</th>
+<th data-quarto-table-cell-role="th">low</th>
+<th data-quarto-table-cell-role="th">high</th>
+<th data-quarto-table-cell-role="th">notes</th>
+<th data-quarto-table-cell-role="th">number</th>
+<th data-quarto-table-cell-role="th">text</th>
+<th data-quarto-table-cell-role="th">units</th>
+<th data-quarto-table-cell-role="th">value</th>
+<th data-quarto-table-cell-role="th">short</th>
+<th data-quarto-table-cell-role="th">section</th>
+<th data-quarto-table-cell-role="th">lived_in_virginia</th>
+<th data-quarto-table-cell-role="th">played_basketball</th>
+<th data-quarto-table-cell-role="th">fan_friends</th>
+<th data-quarto-table-cell-role="th">technique</th>
+<th data-quarto-table-cell-role="th">correct</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>coy_fan</td>
+<td>3</td>
+<td>70</td>
+<td>101</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>1</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>Repeat the word to self</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">16</td>
+<td>Rhino</td>
+<td>3</td>
+<td>20</td>
+<td>50</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>1</td>
+<td>N</td>
+<td>N</td>
+<td>Y</td>
+<td>repeat words in order adding each word on</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">30</td>
+<td>raccon_hands</td>
+<td>3</td>
+<td>50</td>
+<td>200</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>1</td>
+<td>Y</td>
+<td>N</td>
+<td>N</td>
+<td>association and things in room</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">44</td>
+<td>brownie3</td>
+<td>3</td>
+<td>50</td>
+<td>193</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>1</td>
+<td>N</td>
+<td>Y</td>
+<td>Y</td>
+<td>association</td>
+<td>True</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">58</td>
+<td>gray_bandit</td>
+<td>3</td>
+<td>125</td>
+<td>150</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>1</td>
+<td>N</td>
+<td>Y</td>
+<td>N</td>
+<td>created a story</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">72</td>
+<td>koala04</td>
+<td>3</td>
+<td>20</td>
+<td>35</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>1</td>
+<td>N</td>
+<td>N</td>
+<td>Y</td>
+<td>clustering and repetition</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">86</td>
+<td>starfish14</td>
+<td>3</td>
+<td>90</td>
+<td>250</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>1</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>stories and visuals</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">100</td>
+<td>manatee</td>
+<td>3</td>
+<td>125</td>
+<td>225</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>1</td>
+<td>N</td>
+<td>N</td>
+<td>Y</td>
+<td>repeat words</td>
+<td>True</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">114</td>
+<td>cat_13</td>
+<td>3</td>
+<td>82</td>
+<td>162</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>1</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>envisioning</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">128</td>
+<td>emu7</td>
+<td>3</td>
+<td>256</td>
+<td>327</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>1</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>Story &amp; Associations (heavy-metal, etc.)</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">142</td>
+<td>purple_2</td>
+<td>3</td>
+<td>20</td>
+<td>35</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>1</td>
+<td>N</td>
+<td>N</td>
+<td>Y</td>
+<td>made up story</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">156</td>
+<td>pigeon</td>
+<td>3</td>
+<td>20</td>
+<td>30</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>1</td>
+<td>Y</td>
+<td>N</td>
+<td>N</td>
+<td>repeat words</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">174</td>
+<td>Kangaroo3</td>
+<td>3</td>
+<td>80</td>
+<td>120</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>1</td>
+<td>Y</td>
+<td>N</td>
+<td>N</td>
+<td>Matched every two words together</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">188</td>
+<td>madmac</td>
+<td>3</td>
+<td>18</td>
+<td>40</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>2</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td>NaN</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">202</td>
+<td>purplecat</td>
+<td>3</td>
+<td>50</td>
+<td>150</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>2</td>
+<td>Y</td>
+<td>N</td>
+<td>N</td>
+<td>NaN</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">216</td>
+<td>golden_bear</td>
+<td>3</td>
+<td>47</td>
+<td>75</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>2</td>
+<td>N</td>
+<td>Y</td>
+<td>N</td>
+<td>NaN</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">230</td>
+<td>Purplegirafee</td>
+<td>3</td>
+<td>22</td>
+<td>28</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>2</td>
+<td>Y</td>
+<td>N</td>
+<td>N</td>
+<td>NaN</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">244</td>
+<td>am8ht</td>
+<td>3</td>
+<td>95</td>
+<td>100</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>2</td>
+<td>Y</td>
+<td>N</td>
+<td>N</td>
+<td>clustering and visualization</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">258</td>
+<td>bentley</td>
+<td>3</td>
+<td>185</td>
+<td>200</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>2</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>created a story</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">272</td>
+<td>lw27sl</td>
+<td>3</td>
+<td>75</td>
+<td>100</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>2</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>NaN</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">286</td>
+<td>bluedog</td>
+<td>3</td>
+<td>190</td>
+<td>194</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>2</td>
+<td>N</td>
+<td>Y</td>
+<td>N</td>
+<td>(tried to) repeat words in order adding each w...</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">300</td>
+<td>ghh</td>
+<td>3</td>
+<td>100</td>
+<td>150</td>
+<td>countries</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>2</td>
+<td>N</td>
+<td>N</td>
+<td>Y</td>
+<td>NaN</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">314</td>
+<td>Bananabear</td>
+<td>3</td>
+<td>150</td>
+<td>200</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>2</td>
+<td>N</td>
+<td>Y</td>
+<td>Y</td>
+<td>NaN</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">328</td>
+<td>giraffe</td>
+<td>3</td>
+<td>75</td>
+<td>200</td>
+<td>countries</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>2</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td>associate visually with things in room</td>
+<td>True</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">342</td>
+<td>the_toaster</td>
+<td>3</td>
+<td>80</td>
+<td>120</td>
+<td>countries</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>2</td>
+<td>Y</td>
+<td>Y</td>
+<td>Y</td>
+<td>ASL spelling</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">356</td>
+<td>dolphin06</td>
+<td>3</td>
+<td>180</td>
+<td>195</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>2</td>
+<td>Y</td>
+<td>Y</td>
+<td>N</td>
+<td>repeated words in order as they appeared</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Now, create a plot that shows the range of guesses as follows: create a horizontal line segment with <code>geom_segment</code> that shows the low and high guesses of each student, with the student ids on the y-axis.</p>
+<div id="6e141193" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    ggplot(res_q, aes(<span class="st">'low'</span>, <span class="st">'name'</span>))</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_segment(aes(xend<span class="op">=</span><span class="st">'high'</span>, yend<span class="op">=</span><span class="st">'name'</span>))</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook13a_files/figure-html/cell-10-output-1.png" width="672" height="480" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This is nice, but we can do better. Modify the <code>y</code> aesthetic to be <code>reorder(name, low)</code>. This will order to categories by the lower guess. Then, add a <code>geom_vline</code> layer that has the parameter <code>xintercept</code> equal to 193 (the answer the question 3) and color the lines based on whether the guess was correct.</p>
+<div id="f9118313" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    ggplot(res_q, aes(<span class="st">'low'</span>, <span class="st">'reorder(name, low)'</span>))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_segment(aes(xend<span class="op">=</span><span class="st">'high'</span>, yend<span class="op">=</span><span class="st">'name'</span>, color<span class="op">=</span><span class="st">'correct'</span>))</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_vline(xintercept<span class="op">=</span><span class="dv">193</span>, color<span class="op">=</span><span class="st">"red"</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook13a_files/figure-html/cell-11-output-1.png" width="672" height="480" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>For the analysis that follows, we will want to convert the True/False values into integers (0/1). The code below should do this once you have created the dataset above.</p>
+<div id="696fc6fc" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>res_merge[<span class="st">"correct"</span>] <span class="op">=</span> res_merge[<span class="st">"correct"</span>].astype(<span class="bu">int</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Now, here is an example of how to run a two-sample T-test with our data, checking to see if there is a difference between the average correct response (for a 0/1 variable, the average is the proportion) between questions 1 and 2 (the two population ones). Do you see a statistically significant difference between these two questions? What is the confidence interval?</p>
+<div id="a4cf9add" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    res_merge.loc[res_merge[<span class="st">"question"</span>] <span class="op">==</span> <span class="dv">1</span>, <span class="st">"correct"</span>],</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    res_merge.loc[res_merge[<span class="st">"question"</span>] <span class="op">==</span> <span class="dv">2</span>, <span class="st">"correct"</span>]</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">T</th>
+<th data-quarto-table-cell-role="th">dof</th>
+<th data-quarto-table-cell-role="th">alternative</th>
+<th data-quarto-table-cell-role="th">p-val</th>
+<th data-quarto-table-cell-role="th">CI95%</th>
+<th data-quarto-table-cell-role="th">cohen-d</th>
+<th data-quarto-table-cell-role="th">BF10</th>
+<th data-quarto-table-cell-role="th">power</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">T-test</td>
+<td>0.907841</td>
+<td>50</td>
+<td>two-sided</td>
+<td>0.368317</td>
+<td>[-0.14, 0.37]</td>
+<td>0.25179</td>
+<td>0.391</td>
+<td>0.144611</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Question 7 concerns the number of episodes in Friends. Produce a two-sample T-test to see if fans of Friends appear to be more likely to guess the number of episodes correctly.</p>
+<div id="69de6126" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    res_merge.loc[(res_merge[<span class="st">"question"</span>] <span class="op">==</span> <span class="dv">7</span>) <span class="op">&amp;</span> (res_merge[<span class="st">"fan_friends"</span>] <span class="op">==</span> <span class="st">"Y"</span>), <span class="st">"correct"</span>],</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    res_merge.loc[(res_merge[<span class="st">"question"</span>] <span class="op">==</span> <span class="dv">7</span>) <span class="op">&amp;</span> (res_merge[<span class="st">"fan_friends"</span>] <span class="op">==</span> <span class="st">"N"</span>), <span class="st">"correct"</span>],</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">T</th>
+<th data-quarto-table-cell-role="th">dof</th>
+<th data-quarto-table-cell-role="th">alternative</th>
+<th data-quarto-table-cell-role="th">p-val</th>
+<th data-quarto-table-cell-role="th">CI95%</th>
+<th data-quarto-table-cell-role="th">cohen-d</th>
+<th data-quarto-table-cell-role="th">BF10</th>
+<th data-quarto-table-cell-role="th">power</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">T-test</td>
+<td>-0.121566</td>
+<td>18.770231</td>
+<td>two-sided</td>
+<td>0.904535</td>
+<td>[-0.46, 0.41]</td>
+<td>0.049386</td>
+<td>0.372</td>
+<td>0.051588</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>For a final T-test with this data, let’s create a tag in the data that indicates whether a quantity to measure is “small” (less than 1000) or “big” (greater than 1000). That can be done with the following code:</p>
+<div id="e95e6931" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>res_merge[<span class="st">"scale_category"</span>] <span class="op">=</span> pd.cut(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    res_merge[<span class="st">"value"</span>],</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    bins<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">1000</span>, np.inf],</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    labels<span class="op">=</span>[<span class="st">"small"</span>, <span class="st">"large"</span>]</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>res_merge</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="13">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">question</th>
+<th data-quarto-table-cell-role="th">low</th>
+<th data-quarto-table-cell-role="th">high</th>
+<th data-quarto-table-cell-role="th">notes</th>
+<th data-quarto-table-cell-role="th">number</th>
+<th data-quarto-table-cell-role="th">text</th>
+<th data-quarto-table-cell-role="th">units</th>
+<th data-quarto-table-cell-role="th">value</th>
+<th data-quarto-table-cell-role="th">short</th>
+<th data-quarto-table-cell-role="th">section</th>
+<th data-quarto-table-cell-role="th">lived_in_virginia</th>
+<th data-quarto-table-cell-role="th">played_basketball</th>
+<th data-quarto-table-cell-role="th">fan_friends</th>
+<th data-quarto-table-cell-role="th">technique</th>
+<th data-quarto-table-cell-role="th">correct</th>
+<th data-quarto-table-cell-role="th">scale_category</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>coy_fan</td>
+<td>1</td>
+<td>1000000</td>
+<td>5000000</td>
+<td>NaN</td>
+<td>1</td>
+<td>How many people live in the city of Richmond?</td>
+<td>people</td>
+<td>226610.0</td>
+<td>Richmond</td>
+<td>1</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>Repeat the word to self</td>
+<td>0</td>
+<td>large</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>coy_fan</td>
+<td>2</td>
+<td>20000000</td>
+<td>75000000</td>
+<td>NaN</td>
+<td>2</td>
+<td>How many people live in Virginia?</td>
+<td>people</td>
+<td>8811195.0</td>
+<td>Virginia</td>
+<td>1</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>Repeat the word to self</td>
+<td>0</td>
+<td>large</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>coy_fan</td>
+<td>3</td>
+<td>70</td>
+<td>101</td>
+<td>NaN</td>
+<td>3</td>
+<td>How many countries are member states of the Un...</td>
+<td>countries</td>
+<td>193.0</td>
+<td>United Nations</td>
+<td>1</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>Repeat the word to self</td>
+<td>0</td>
+<td>small</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>coy_fan</td>
+<td>4</td>
+<td>7</td>
+<td>17</td>
+<td>NaN</td>
+<td>4</td>
+<td>What is the diameter of a basketball hoop?</td>
+<td>inches</td>
+<td>18.0</td>
+<td>Basketball</td>
+<td>1</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>Repeat the word to self</td>
+<td>0</td>
+<td>small</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>coy_fan</td>
+<td>5</td>
+<td>1100</td>
+<td>1300</td>
+<td>NaN</td>
+<td>5</td>
+<td>What year was Charlamagne crowned Emperor by t...</td>
+<td>year</td>
+<td>800.0</td>
+<td>Charlamagne</td>
+<td>1</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>Repeat the word to self</td>
+<td>0</td>
+<td>small</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">363</td>
+<td>dolphin06</td>
+<td>10</td>
+<td>3000</td>
+<td>7000</td>
+<td>NaN</td>
+<td>10</td>
+<td>What is the average number of steps an adult t...</td>
+<td>steps</td>
+<td>4500.0</td>
+<td>Steps</td>
+<td>2</td>
+<td>Y</td>
+<td>Y</td>
+<td>N</td>
+<td>repeated words in order as they appeared</td>
+<td>1</td>
+<td>large</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">364</td>
+<td>dolphin06</td>
+<td>11</td>
+<td>70</td>
+<td>71</td>
+<td>NaN</td>
+<td>11</td>
+<td>What is the average height of an adult male in...</td>
+<td>inches</td>
+<td>69.0</td>
+<td>Male Height</td>
+<td>2</td>
+<td>Y</td>
+<td>Y</td>
+<td>N</td>
+<td>repeated words in order as they appeared</td>
+<td>0</td>
+<td>small</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">365</td>
+<td>dolphin06</td>
+<td>12</td>
+<td>65</td>
+<td>66</td>
+<td>NaN</td>
+<td>12</td>
+<td>What is the average height of an adult female ...</td>
+<td>inches</td>
+<td>63.5</td>
+<td>Female Height</td>
+<td>2</td>
+<td>Y</td>
+<td>Y</td>
+<td>N</td>
+<td>repeated words in order as they appeared</td>
+<td>0</td>
+<td>small</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">366</td>
+<td>dolphin06</td>
+<td>13</td>
+<td>300</td>
+<td>700</td>
+<td>NaN</td>
+<td>13</td>
+<td>What is the average number of words on the fro...</td>
+<td>words</td>
+<td>1700.0</td>
+<td>NYTimes</td>
+<td>2</td>
+<td>Y</td>
+<td>Y</td>
+<td>N</td>
+<td>repeated words in order as they appeared</td>
+<td>0</td>
+<td>large</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">367</td>
+<td>dolphin06</td>
+<td>14</td>
+<td>13000</td>
+<td>16000</td>
+<td>NaN</td>
+<td>14</td>
+<td>What is the average number of words spoken in ...</td>
+<td>words</td>
+<td>16000.0</td>
+<td>Words</td>
+<td>2</td>
+<td>Y</td>
+<td>Y</td>
+<td>N</td>
+<td>repeated words in order as they appeared</td>
+<td>1</td>
+<td>large</td>
+</tr>
+</tbody>
+</table>
+
+<p>368 rows × 17 columns</p>
+</div>
+</div>
+</div>
+<p>Test whether the percent correct of the questions differs based on whether the question is one that has a large number greater than 1000 or a small number less than 1000.</p>
+<div id="121630fe" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    res_merge.loc[res_merge[<span class="st">"scale_category"</span>] <span class="op">==</span> <span class="st">"small"</span>, <span class="st">"correct"</span>],</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    res_merge.loc[res_merge[<span class="st">"scale_category"</span>] <span class="op">==</span> <span class="st">"large"</span>, <span class="st">"correct"</span>]</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">T</th>
+<th data-quarto-table-cell-role="th">dof</th>
+<th data-quarto-table-cell-role="th">alternative</th>
+<th data-quarto-table-cell-role="th">p-val</th>
+<th data-quarto-table-cell-role="th">CI95%</th>
+<th data-quarto-table-cell-role="th">cohen-d</th>
+<th data-quarto-table-cell-role="th">BF10</th>
+<th data-quarto-table-cell-role="th">power</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">T-test</td>
+<td>4.087363</td>
+<td>278.37705</td>
+<td>two-sided</td>
+<td>0.000057</td>
+<td>[0.11, 0.32]</td>
+<td>0.440351</td>
+<td>317.481</td>
+<td>0.981279</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Finally, group by the question number and create a variable called <code>too_low</code> to indicate if a guess was too low and <code>too_high</code> if the guess was too high. Compute the proportions of: too low guesses, too high guesses, and correct responses. Sort by one of these. Do you see any interesting patterns or want to make any guesses as to why some questions were systematically over or under guessed? Note: I don’t have any agenda here. This is really an open question!</p>
+<div id="9cd8b67a" class="cell" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    res_merge</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">eval</span>(<span class="st">'too_low=value &gt; high'</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">eval</span>(<span class="st">'too_high=value &lt; low'</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">'short'</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>        prop_low <span class="op">=</span> (<span class="st">'too_low'</span>, <span class="st">'mean'</span>),</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>        prop_correct <span class="op">=</span> (<span class="st">'correct'</span>, <span class="st">'mean'</span>),</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        prop_high <span class="op">=</span> (<span class="st">'too_high'</span>, <span class="st">'mean'</span>)</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    .sort_values(<span class="st">"prop_correct"</span>)</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="15">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">short</th>
+<th data-quarto-table-cell-role="th">prop_low</th>
+<th data-quarto-table-cell-role="th">prop_correct</th>
+<th data-quarto-table-cell-role="th">prop_high</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Charlamagne</td>
+<td>0.076923</td>
+<td>0.230769</td>
+<td>0.692308</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">12</td>
+<td>Virginia</td>
+<td>0.538462</td>
+<td>0.230769</td>
+<td>0.230769</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">5</td>
+<td>Episodes</td>
+<td>0.538462</td>
+<td>0.269231</td>
+<td>0.192308</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">8</td>
+<td>NYTimes</td>
+<td>0.444444</td>
+<td>0.296296</td>
+<td>0.259259</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">13</td>
+<td>Words</td>
+<td>0.518519</td>
+<td>0.333333</td>
+<td>0.148148</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>Richmond</td>
+<td>0.115385</td>
+<td>0.346154</td>
+<td>0.538462</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">11</td>
+<td>United Nations</td>
+<td>0.615385</td>
+<td>0.346154</td>
+<td>0.038462</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Basketball</td>
+<td>0.307692</td>
+<td>0.538462</td>
+<td>0.153846</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10</td>
+<td>Steps</td>
+<td>0.076923</td>
+<td>0.576923</td>
+<td>0.346154</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Cat</td>
+<td>0.269231</td>
+<td>0.615385</td>
+<td>0.115385</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>Female Height</td>
+<td>0.000000</td>
+<td>0.703704</td>
+<td>0.296296</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>Male Height</td>
+<td>0.148148</td>
+<td>0.703704</td>
+<td>0.148148</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Duration</td>
+<td>0.076923</td>
+<td>0.769231</td>
+<td>0.153846</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Coffee</td>
+<td>0.038462</td>
+<td>0.961538</td>
+<td>0.000000</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="activity-2-memory-game" class="level2">
+<h2 class="anchored" data-anchor-id="activity-2-memory-game">Activity 2: Memory Game</h2>
+<p>Here is the memory cross table:</p>
+<div id="46647912" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>mem</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="16">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">guess</th>
+<th data-quarto-table-cell-role="th">order</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>coy_fan</td>
+<td>chair</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>coy_fan</td>
+<td>bright</td>
+<td>2.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>coy_fan</td>
+<td>stone</td>
+<td>3.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>coy_fan</td>
+<td>apple</td>
+<td>4.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>coy_fan</td>
+<td>window</td>
+<td>5.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">353</td>
+<td>dolphin06</td>
+<td>fuck</td>
+<td>15.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">354</td>
+<td>dolphin06</td>
+<td>circle</td>
+<td>16.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">355</td>
+<td>dolphin06</td>
+<td>metal</td>
+<td>17.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">356</td>
+<td>dolphin06</td>
+<td>wooden</td>
+<td>18.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">357</td>
+<td>dolphin06</td>
+<td>cloud</td>
+<td>19.0</td>
+</tr>
+</tbody>
+</table>
+
+<p>358 rows × 3 columns</p>
+</div>
+</div>
+</div>
+<p>And here is the metadata about the words:</p>
+<div id="100f085a" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="18">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>words</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="17">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">word</th>
+<th data-quarto-table-cell-role="th">position</th>
+<th data-quarto-table-cell-role="th">pos</th>
+<th data-quarto-table-cell-role="th">in_room</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>chair</td>
+<td>1</td>
+<td>noun</td>
+<td>Y</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>bright</td>
+<td>2</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>window</td>
+<td>3</td>
+<td>noun</td>
+<td>Y</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>heavy</td>
+<td>4</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>apple</td>
+<td>5</td>
+<td>noun</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>smooth</td>
+<td>6</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>bottle</td>
+<td>7</td>
+<td>noun</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>quiet</td>
+<td>8</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>stone</td>
+<td>9</td>
+<td>noun</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>yellow</td>
+<td>10</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10</td>
+<td>cloud</td>
+<td>11</td>
+<td>noun</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">11</td>
+<td>sharp</td>
+<td>12</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">12</td>
+<td>carpet</td>
+<td>13</td>
+<td>noun</td>
+<td>Y</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">13</td>
+<td>fuck</td>
+<td>14</td>
+<td>intj</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">14</td>
+<td>cold</td>
+<td>15</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">15</td>
+<td>river</td>
+<td>16</td>
+<td>noun</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">16</td>
+<td>metal</td>
+<td>17</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">17</td>
+<td>bread</td>
+<td>18</td>
+<td>noun</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">18</td>
+<td>circle</td>
+<td>19</td>
+<td>noun</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">19</td>
+<td>wooden</td>
+<td>20</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>In the code below, group the memory data by the guess, count the number of guesses for each word, and then join with the words data to get the metadata about the words. Sort the output by the count and save as a dataset called <code>word_cnt</code>. Take a little time to look at the output. It’s interesting!</p>
+<div id="7b1cbf0d" class="cell" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>word_cnt <span class="op">=</span> (</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    mem</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">'guess'</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>        cnt <span class="op">=</span> (<span class="st">'guess'</span>, <span class="st">'count'</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    .reset_index()</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    .merge(words, left_on<span class="op">=</span><span class="st">"guess"</span>, right_on<span class="op">=</span><span class="st">"word"</span>)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    .sort_values(<span class="st">'cnt'</span>)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>word_cnt</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="18">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">guess</th>
+<th data-quarto-table-cell-role="th">cnt</th>
+<th data-quarto-table-cell-role="th">word</th>
+<th data-quarto-table-cell-role="th">position</th>
+<th data-quarto-table-cell-role="th">pos</th>
+<th data-quarto-table-cell-role="th">in_room</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">12</td>
+<td>quiet</td>
+<td>5</td>
+<td>quiet</td>
+<td>8</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">2</td>
+<td>bread</td>
+<td>7</td>
+<td>bread</td>
+<td>18</td>
+<td>noun</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>cold</td>
+<td>9</td>
+<td>cold</td>
+<td>15</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>cloud</td>
+<td>11</td>
+<td>cloud</td>
+<td>11</td>
+<td>noun</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1</td>
+<td>bottle</td>
+<td>12</td>
+<td>bottle</td>
+<td>7</td>
+<td>noun</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">16</td>
+<td>stone</td>
+<td>13</td>
+<td>stone</td>
+<td>9</td>
+<td>noun</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">14</td>
+<td>sharp</td>
+<td>13</td>
+<td>sharp</td>
+<td>12</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">13</td>
+<td>river</td>
+<td>14</td>
+<td>river</td>
+<td>16</td>
+<td>noun</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>carpet</td>
+<td>15</td>
+<td>carpet</td>
+<td>13</td>
+<td>noun</td>
+<td>Y</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">11</td>
+<td>metal</td>
+<td>15</td>
+<td>metal</td>
+<td>17</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>circle</td>
+<td>16</td>
+<td>circle</td>
+<td>19</td>
+<td>noun</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">10</td>
+<td>heavy</td>
+<td>18</td>
+<td>heavy</td>
+<td>4</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>apple</td>
+<td>19</td>
+<td>apple</td>
+<td>5</td>
+<td>noun</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">18</td>
+<td>wooden</td>
+<td>19</td>
+<td>wooden</td>
+<td>20</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">19</td>
+<td>yellow</td>
+<td>22</td>
+<td>yellow</td>
+<td>10</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>bright</td>
+<td>23</td>
+<td>bright</td>
+<td>2</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">9</td>
+<td>fuck</td>
+<td>24</td>
+<td>fuck</td>
+<td>14</td>
+<td>intj</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">15</td>
+<td>smooth</td>
+<td>25</td>
+<td>smooth</td>
+<td>6</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">17</td>
+<td>window</td>
+<td>25</td>
+<td>window</td>
+<td>3</td>
+<td>noun</td>
+<td>Y</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>chair</td>
+<td>25</td>
+<td>chair</td>
+<td>1</td>
+<td>noun</td>
+<td>Y</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Run a two-sample T-test that sees if the number of correct guesses on the first three questions has the same mean as the questions after the first three.</p>
+<div id="7227a243" class="cell" data-execution_count="20">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    word_cnt.loc[word_cnt[<span class="st">"position"</span>] <span class="op">&lt;=</span> <span class="dv">3</span>, <span class="st">"cnt"</span>],</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    word_cnt.loc[word_cnt[<span class="st">"position"</span>] <span class="op">&gt;</span> <span class="dv">3</span>, <span class="st">"cnt"</span>]</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="19">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">T</th>
+<th data-quarto-table-cell-role="th">dof</th>
+<th data-quarto-table-cell-role="th">alternative</th>
+<th data-quarto-table-cell-role="th">p-val</th>
+<th data-quarto-table-cell-role="th">CI95%</th>
+<th data-quarto-table-cell-role="th">cohen-d</th>
+<th data-quarto-table-cell-role="th">BF10</th>
+<th data-quarto-table-cell-role="th">power</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">T-test</td>
+<td>6.071533</td>
+<td>16.857879</td>
+<td>two-sided</td>
+<td>0.000013</td>
+<td>[6.01, 12.42]</td>
+<td>1.733995</td>
+<td>1086.757</td>
+<td>0.745033</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Next, the code below uses a few new tricks (along with many things you have seen before) to create a table of all combinations of words and guesses. It shows for every combintation of word and student, which word was guesses by which student.</p>
+<div id="4ac9a6d4" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="21">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> itertools</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>pairs <span class="op">=</span> <span class="bu">list</span>(itertools.product(words[<span class="st">'word'</span>], mem[<span class="st">'name'</span>].unique()))</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> (</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    pd.DataFrame(pairs, columns<span class="op">=</span>[<span class="st">'word'</span>, <span class="st">'name'</span>])</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    .merge(mem, left_on<span class="op">=</span>[<span class="st">"word"</span>, <span class="st">"name"</span>], right_on<span class="op">=</span>[<span class="st">"guess"</span>, <span class="st">"name"</span>], how<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">eval</span>(<span class="st">'correct=order.notna()'</span>)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    .merge(words, on<span class="op">=</span><span class="st">"word"</span>)</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="20">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">word</th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">guess</th>
+<th data-quarto-table-cell-role="th">order</th>
+<th data-quarto-table-cell-role="th">correct</th>
+<th data-quarto-table-cell-role="th">position</th>
+<th data-quarto-table-cell-role="th">pos</th>
+<th data-quarto-table-cell-role="th">in_room</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>chair</td>
+<td>coy_fan</td>
+<td>chair</td>
+<td>1.0</td>
+<td>True</td>
+<td>1</td>
+<td>noun</td>
+<td>Y</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>chair</td>
+<td>Rhino</td>
+<td>chair</td>
+<td>1.0</td>
+<td>True</td>
+<td>1</td>
+<td>noun</td>
+<td>Y</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>chair</td>
+<td>raccon_hands</td>
+<td>chair</td>
+<td>1.0</td>
+<td>True</td>
+<td>1</td>
+<td>noun</td>
+<td>Y</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>chair</td>
+<td>brownie3</td>
+<td>chair</td>
+<td>1.0</td>
+<td>True</td>
+<td>1</td>
+<td>noun</td>
+<td>Y</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>chair</td>
+<td>gray_bandit</td>
+<td>chair</td>
+<td>1.0</td>
+<td>True</td>
+<td>1</td>
+<td>noun</td>
+<td>Y</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">518</td>
+<td>wooden</td>
+<td>ghh</td>
+<td>wooden</td>
+<td>6.0</td>
+<td>True</td>
+<td>20</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">519</td>
+<td>wooden</td>
+<td>Bananabear</td>
+<td>wooden</td>
+<td>7.0</td>
+<td>True</td>
+<td>20</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">520</td>
+<td>wooden</td>
+<td>giraffe</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>False</td>
+<td>20</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">521</td>
+<td>wooden</td>
+<td>the_toaster</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>False</td>
+<td>20</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">522</td>
+<td>wooden</td>
+<td>dolphin06</td>
+<td>wooden</td>
+<td>18.0</td>
+<td>True</td>
+<td>20</td>
+<td>adj</td>
+<td>N</td>
+</tr>
+</tbody>
+</table>
+
+<p>523 rows × 8 columns</p>
+</div>
+</div>
+</div>
+<p>Do a two-sample T-test to see if there is a difference in the percentage of students who were able to remember the work “fuck” compared to the other words in the dataset.</p>
+<div id="d10b954e" class="cell" data-execution_count="22">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    df.loc[df[<span class="st">"word"</span>] <span class="op">==</span> <span class="st">"fuck"</span>, <span class="st">"correct"</span>],</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    df.loc[df[<span class="st">"word"</span>] <span class="op">!=</span> <span class="st">"fuck"</span>, <span class="st">"correct"</span>]</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="21">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">T</th>
+<th data-quarto-table-cell-role="th">dof</th>
+<th data-quarto-table-cell-role="th">alternative</th>
+<th data-quarto-table-cell-role="th">p-val</th>
+<th data-quarto-table-cell-role="th">CI95%</th>
+<th data-quarto-table-cell-role="th">cohen-d</th>
+<th data-quarto-table-cell-role="th">BF10</th>
+<th data-quarto-table-cell-role="th">power</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">T-test</td>
+<td>5.33689</td>
+<td>34.05484</td>
+<td>two-sided</td>
+<td>0.000006</td>
+<td>[0.19, 0.42]</td>
+<td>0.641973</td>
+<td>7.746e+04</td>
+<td>0.889746</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>And do a two-sample T-test to check if the percentage of students who guessed correct is related to whether the word is a noun or an adjective.</p>
+<div id="78b61d25" class="cell" data-execution_count="23">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    df.loc[df[<span class="st">"pos"</span>] <span class="op">==</span> <span class="st">"noun"</span>, <span class="st">"correct"</span>],</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    df.loc[df[<span class="st">"pos"</span>] <span class="op">!=</span> <span class="st">"adj"</span>, <span class="st">"correct"</span>]</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="22">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">T</th>
+<th data-quarto-table-cell-role="th">dof</th>
+<th data-quarto-table-cell-role="th">alternative</th>
+<th data-quarto-table-cell-role="th">p-val</th>
+<th data-quarto-table-cell-role="th">CI95%</th>
+<th data-quarto-table-cell-role="th">cohen-d</th>
+<th data-quarto-table-cell-role="th">BF10</th>
+<th data-quarto-table-cell-role="th">power</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">T-test</td>
+<td>-0.695952</td>
+<td>537.46838</td>
+<td>two-sided</td>
+<td>0.48676</td>
+<td>[-0.11, 0.05]</td>
+<td>0.059678</td>
+<td>0.121</td>
+<td>0.106944</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Finally, does there seem to be a difference between words associated with items in the room and words not in the room?</p>
+<div id="80b98c6b" class="cell" data-execution_count="24">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    df.loc[df[<span class="st">"in_room"</span>] <span class="op">==</span> <span class="st">"Y"</span>, <span class="st">"correct"</span>],</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    df.loc[df[<span class="st">"in_room"</span>] <span class="op">!=</span> <span class="st">"N"</span>, <span class="st">"correct"</span>]</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="23">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">T</th>
+<th data-quarto-table-cell-role="th">dof</th>
+<th data-quarto-table-cell-role="th">alternative</th>
+<th data-quarto-table-cell-role="th">p-val</th>
+<th data-quarto-table-cell-role="th">CI95%</th>
+<th data-quarto-table-cell-role="th">cohen-d</th>
+<th data-quarto-table-cell-role="th">BF10</th>
+<th data-quarto-table-cell-role="th">power</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">T-test</td>
+<td>0.0</td>
+<td>154</td>
+<td>two-sided</td>
+<td>1.0</td>
+<td>[-0.12, 0.12]</td>
+<td>0.0</td>
+<td>0.173</td>
+<td>0.05</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Personally, I was a little surprised by a few of these results, but that’s what makes data analysis interesting!</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

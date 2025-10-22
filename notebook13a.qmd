@@ -1,0 +1,300 @@
+For today's notebook, we will want to use the pingouin module that was covered in the
+notes. This module is not available by default in Google Colab, but we can install it
+manually but calling the following line of code (you'll need to reinstall the module
+each time that you restart Colab).
+
+```{python}
+#| tags: [noclear]
+#| eval: false
+! pip install pingouin
+```
+
+Then, we can install pingouin as well as all of the other modules that we need for
+today.
+
+```{python}
+#| tags: [noclear]
+import pandas as pd
+import numpy as np
+import pingouin as pg
+from plotnine import *
+
+theme_set(theme_minimal())
+```
+
+Next, let's load all of the data that we need for the notebook. We will load these
+from our Google Sheets files.
+
+```{python}
+#| tags: [noclear]
+file_id = "1CVHofm5ukU3CRh2-jvJdu_t4jPXRPFryOTZIo-lWN6E"
+burl = "https://docs.google.com/spreadsheets/d/"
+
+people = pd.read_csv(f"{burl}{file_id}/export?format=csv&gid={922517864}")
+questions = pd.read_csv(f"{burl}{file_id}/export?format=csv&gid={557785832}")
+res = pd.read_csv(f"{burl}{file_id}/export?format=csv&gid={1275588727}")
+words = pd.read_csv(f"{burl}{file_id}/export?format=csv&gid={35710064}")
+mem = pd.read_csv(f"{burl}{file_id}/export?format=csv&gid={1424664819}")
+
+words['word'] = words['word'].str.strip()
+mem['guess'] = mem['guess'].str.strip()
+```
+
+Now, we will go through each of these datasets and do some analysis.
+
+## Activity 1: Confidence Intervals
+
+To start, look at the `res` dataset:
+
+```{python}
+#| tags: [noclear]
+res
+```
+
+And the `questions` dataset
+
+```{python}
+#| tags: [noclear]
+questions
+```
+
+In the code below, we are going to create a new dataset called `res_merge` that has the results
+dataset merged into the questions. Then, in the same chain, merge into the `people` dataset.
+After you merge the two, add a column called `correct` to the dataset that checks whether the
+predictions were correct. Normally we would make these boolean values (True/False).
+
+```{python}
+res_merge = (
+    res
+    .merge(questions, left_on="question", right_on="number")
+    .merge(people, on='name')
+    .eval("correct=(value >= low) & (value <= high)")
+)
+```
+
+Perfect! Let's see how well the class knew each question. In the code below, group
+by the short code of the question (it's better than the number because we will know
+what it actually refers to) and compute the average number of correct responses. 
+Order the output by the proportion correct and take a few moments to see what are 
+the easiest and hardest questions.
+
+```{python}
+(
+    res_merge
+    .groupby("short")
+    .agg(
+        prop = ('correct', 'mean')
+    )
+    .reset_index()
+    .sort_values("prop")
+)
+```
+
+Next, let's create a plot from the data. We will break this down into two steps.
+First, create a dataset called `res_q` that has just the results from question number 3.
+
+```{python}
+res_q = (
+    res_merge
+    .query('question == 3')
+)
+res_q
+```
+
+Now, create a plot that shows the range of guesses as follows: create a horizontal line 
+segment with `geom_segment` that shows the low and high guesses of each student, with the
+student ids on the y-axis.
+
+```{python}
+(
+    ggplot(res_q, aes('low', 'name'))
+    + geom_segment(aes(xend='high', yend='name'))
+)
+```
+
+This is nice, but we can do better. Modify the `y` aesthetic to be `reorder(name, low)`.
+This will order to categories by the lower guess. Then, add a `geom_vline` layer that has
+the parameter `xintercept` equal to 193 (the answer the question 3) and color the lines
+based on whether the guess was correct.
+
+```{python}
+(
+    ggplot(res_q, aes('low', 'reorder(name, low)'))
+    + geom_segment(aes(xend='high', yend='name', color='correct'))
+    + geom_vline(xintercept=193, color="red")
+)
+```
+
+For the analysis that follows, we will want to convert the True/False values into integers (0/1).
+The code below should do this once you have created the dataset above.
+
+```{python}
+#| tags: [noclear]
+res_merge["correct"] = res_merge["correct"].astype(int)
+```
+
+Now, here is an example of how to run a two-sample T-test with our data, checking to see if there is
+a difference between the average correct response (for a 0/1 variable, the average is the proportion)
+between questions 1 and 2 (the two population ones). Do you see a statistically significant difference
+between these two questions? What is the confidence interval?
+
+```{python}
+#| tags: [noclear]
+pg.ttest(
+    res_merge.loc[res_merge["question"] == 1, "correct"],
+    res_merge.loc[res_merge["question"] == 2, "correct"]
+)
+```
+
+Question 7 concerns the number of episodes in Friends. Produce a two-sample T-test to see if fans
+of Friends appear to be more likely to guess the number of episodes correctly. 
+
+```{python}
+pg.ttest(
+    res_merge.loc[(res_merge["question"] == 7) & (res_merge["fan_friends"] == "Y"), "correct"],
+    res_merge.loc[(res_merge["question"] == 7) & (res_merge["fan_friends"] == "N"), "correct"],
+)
+```
+
+For a final T-test with this data, let's create a tag in the data that indicates whether a 
+quantity to measure is "small" (less than 1000) or "big" (greater than 1000). That can be
+done with the following code:
+
+```{python}
+#| tags: [noclear]
+res_merge["scale_category"] = pd.cut(
+    res_merge["value"],
+    bins=[0, 1000, np.inf],
+    labels=["small", "large"]
+)
+res_merge
+```
+
+Test whether the percent correct of the questions differs based on whether the question is one
+that has a large number greater than 1000 or a small number less than 1000.
+
+```{python}
+#| tags: [noclear]
+pg.ttest(
+    res_merge.loc[res_merge["scale_category"] == "small", "correct"],
+    res_merge.loc[res_merge["scale_category"] == "large", "correct"]
+)
+```
+
+Finally, group by the question number and create a variable called `too_low` to indicate
+if a guess was too low and `too_high` if the guess was too high. Compute the proportions of:
+too low guesses, too high guesses, and correct responses. Sort by one of these. Do you see
+any interesting patterns or want to make any guesses as to why some questions were systematically
+over or under guessed? Note: I don't have any agenda here. This is really an open question!
+
+```{python}
+(
+    res_merge
+    .eval('too_low=value > high')
+    .eval('too_high=value < low')
+    .groupby('short')
+    .agg(
+        prop_low = ('too_low', 'mean'),
+        prop_correct = ('correct', 'mean'),
+        prop_high = ('too_high', 'mean')
+    )
+    .reset_index()
+    .sort_values("prop_correct")
+)
+```
+
+## Activity 2: Memory Game
+
+Here is the memory cross table:
+
+```{python}
+#| tags: [noclear]
+mem
+```
+
+And here is the metadata about the words:
+
+```{python}
+#| tags: [noclear]
+words
+```
+
+In the code below, group the memory data by the guess, count the number of guesses for
+each word, and then join with the words data to get the metadata about the words. Sort
+the output by the count and save as a dataset called `word_cnt`. Take a little time to
+look at the output. It's interesting!
+
+```{python}
+word_cnt = (
+    mem
+    .groupby('guess')
+    .agg(
+        cnt = ('guess', 'count')
+    )
+    .reset_index()
+    .merge(words, left_on="guess", right_on="word")
+    .sort_values('cnt')
+)
+word_cnt
+```
+
+Run a two-sample T-test that sees if the number of correct guesses on the first three
+questions has the same mean as the questions after the first three.
+
+```{python}
+pg.ttest(
+    word_cnt.loc[word_cnt["position"] <= 3, "cnt"],
+    word_cnt.loc[word_cnt["position"] > 3, "cnt"]
+)
+```
+
+Next, the code below uses a few new tricks (along with many things you have seen before) to
+create a table of all combinations of words and guesses. It shows for every combintation of
+word and student, which word was guesses by which student.
+
+```{python}
+#| tags: [noclear]
+import itertools
+
+pairs = list(itertools.product(words['word'], mem['name'].unique()))
+df = (
+    pd.DataFrame(pairs, columns=['word', 'name'])
+    .merge(mem, left_on=["word", "name"], right_on=["guess", "name"], how="left")
+    .eval('correct=order.notna()')
+    .merge(words, on="word")
+)
+df
+```
+
+Do a two-sample T-test to see if there is a difference in the percentage of students who
+were able to remember the work "fuck" compared to the other words in the dataset.
+
+```{python}
+pg.ttest(
+    df.loc[df["word"] == "fuck", "correct"],
+    df.loc[df["word"] != "fuck", "correct"]
+)
+```
+
+And do a two-sample T-test to check if the percentage of students who guessed correct 
+is related to whether the word is a noun or an adjective.
+
+```{python}
+pg.ttest(
+    df.loc[df["pos"] == "noun", "correct"],
+    df.loc[df["pos"] != "adj", "correct"]
+)
+```
+
+Finally, does there seem to be a difference between words associated with items in the room and
+words not in the room?
+
+```{python}
+pg.ttest(
+    df.loc[df["in_room"] == "Y", "correct"],
+    df.loc[df["in_room"] != "N", "correct"]
+)
+```
+
+Personally, I was a little surprised by a few of these results, but that's what makes data 
+analysis interesting!

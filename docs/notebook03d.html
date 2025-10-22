@@ -151,12 +151,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./notebook01b.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">notebook01b.qmd</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./notebook02a.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">notebook02a.qmd</span></a>
   </div>
@@ -228,7 +222,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>As always, we start by loading our modules and doing a bit of set up:</p>
-<div id="fa439fe7" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="61aa1bcb" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> <span class="op">*</span></span>
@@ -237,7 +231,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>ubase <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>We are going to work directly with the CBSA dataset today to see how we can start to address some research questions using the aggregation method. Here is the CBSA data that we will work with:</p>
-<div id="24ed7e6e" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div id="16cab5cf" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>cbsa <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/acs_cbsa.csv"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>cbsa</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -448,7 +442,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Last time we saw that we can build a map by plotting longitude and latitude. Using the new plotting structure, plot the CBSA dataset as a map. Color the points “green” and give them an alpha of <code>0.2</code>. Does it look roughly like the USA?</p>
-<div id="1b1a667e" class="cell" data-execution_count="3">
+<div id="0a8c4774" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    ggplot(cbsa, aes(<span class="st">"lon"</span>, <span class="st">"lat"</span>))</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_point(color<span class="op">=</span><span class="st">"green"</span>, alpha<span class="op">=</span><span class="fl">0.2</span>)</span>
@@ -462,7 +456,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, let’s use our new functions to determine what names of the CBSA regions are duplicated in different areas. Below, group by <code>name</code> and count the number of rows in the dataset. Then, sort the results from highest to lowest.</p>
-<div id="e65cf614" class="cell" data-execution_count="4">
+<div id="4972ed72" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>cbsa.groupby(<span class="st">"name"</span>).agg(</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> (<span class="st">"name"</span>, <span class="st">"count"</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>).sort_values(<span class="st">"count"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -535,7 +529,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Take note the duplicates. These will be important next class.</p>
 <p>Now, let’s analyze some of the macroeconomic data. Let’s try to understand the relationship between population and income. One way to do this would be to compute a regression line. We’ll do this in the next unit when we get to modelling. An alternative approach is to split the CBSA regions into groups based on their population and see how the median income changes within each group. We did something like this once by splitting the food items into “low”, “medium”, and “high” sugar. Manually creating groups is a bit tedious; a better way to do this is to use a built-in function in Pandas that cuts a continuous variable into groups. Here is an example where we use <code>pd.qcut</code> to create 10 equal-size butckets of population and saves them as a variable in the output:</p>
-<div id="0484ab76" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
+<div id="474ebf91" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>cbsa[<span class="st">'pop_group'</span>] <span class="op">=</span> pd.qcut(cbsa[<span class="st">'pop'</span>], q<span class="op">=</span><span class="dv">10</span>, labels<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>cbsa</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
@@ -758,7 +752,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Using the newly create variable, group the dataset by the population group and compute the minimum population, the maximum population, the mean household median income, and a count of the number of CBSA regions. What pattern(s), of any, are you able to see here? Take note that the number of CBSA regions in each group is roughly the same size.</p>
-<div id="b0024a47" class="cell" data-execution_count="6">
+<div id="28695bfb" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cbsa.groupby(<span class="st">"pop_group"</span>).agg(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    pop_min <span class="op">=</span> (<span class="st">"pop"</span>, <span class="st">"min"</span>),</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    pop_max <span class="op">=</span> (<span class="st">"pop"</span>, <span class="st">"max"</span>),</span>
@@ -868,11 +862,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>An alternative to the <code>pd.qcut</code> (the q stands for quantile) is the <code>pd.cut</code> function. It breaks the dataset into bins of equal widths, rather than equal number of observations. Run the code below the remake the bins using this function.</p>
-<div id="47e4100e" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="7">
+<div id="17ae57fc" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>cbsa[<span class="st">'pop_group'</span>] <span class="op">=</span> pd.cut(cbsa[<span class="st">'pop'</span>], bins<span class="op">=</span><span class="dv">10</span>, labels<span class="op">=</span><span class="va">False</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Copying your previous code, group the data by the new population groups and compute the same summary statistics. Notice how different these splits are compared to the ones we had before.</p>
-<div id="8e2c627f" class="cell" data-execution_count="8">
+<div id="33da5d29" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>cbsa.groupby(<span class="st">"pop_group"</span>).agg(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    pop_min <span class="op">=</span> (<span class="st">"pop"</span>, <span class="st">"min"</span>),</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    pop_max <span class="op">=</span> (<span class="st">"pop"</span>, <span class="st">"max"</span>),</span>
@@ -958,7 +952,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, group the dataset by division (it’s a geographic way of splitting the CBSAs across the county). Compute the mean household median income, the sum of the population, and the number of CBSA regions in each dvision. Sort the results by the household income. Do the results follow your intuition about the parts of the country that are thought of as being the most/least affluent?</p>
-<div id="6745c173" class="cell" data-execution_count="9">
+<div id="40efaac9" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cbsa.groupby(<span class="st">"division"</span>).agg(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    hh_income <span class="op">=</span> (<span class="st">"hh_income_median"</span>, <span class="st">"mean"</span>),</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    pop <span class="op">=</span> (<span class="st">"pop"</span>, <span class="st">"sum"</span>),</span>
@@ -1049,7 +1043,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, do a similar analysis of the mean of the median age in each division. Sort the results. How do these align (if at all) with your notions of where younger people want to live. What might this measurement actually be measuring?</p>
-<div id="4504a1a0" class="cell" data-execution_count="10">
+<div id="98c48032" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>cbsa.groupby(<span class="st">"division"</span>).agg(</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    age_median <span class="op">=</span> (<span class="st">"age_median"</span>, <span class="st">"mean"</span>),</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    pop <span class="op">=</span> (<span class="st">"pop"</span>, <span class="st">"sum"</span>),</span>
@@ -1140,7 +1134,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Finally, create a new variable in the dataset by grouping the household median incomes into 12 buckets. Use the quartile version. Using these, compute the min, max, and mean of the income median values as well as the mean value for the variables <code>percent_own</code> and <code>rent_1br_median</code>. Save the results as a new DataFrame</p>
-<div id="7b26318f" class="cell" data-execution_count="11">
+<div id="6d63d5c3" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>cbsa.loc[:, <span class="st">'income_group'</span>] <span class="op">=</span> pd.qcut(cbsa[<span class="st">'hh_income_median'</span>], q<span class="op">=</span><span class="dv">12</span>, labels<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> cbsa.groupby(<span class="st">"income_group"</span>).agg(</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    income_min <span class="op">=</span> (<span class="st">"hh_income_median"</span>, <span class="st">"min"</span>),</span>
@@ -1296,7 +1290,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Finish by drawing a line plot (using <code>geom_line</code>) with the mean income on the x-axis and the rent of a 1 bedroom appartment on the y-axis. Make sure to use our new format.</p>
-<div id="69f1602c" class="cell" data-execution_count="12">
+<div id="fa176ca2" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    ggplot(res, aes(<span class="st">"income_mean"</span>, <span class="st">"rent_1br"</span>))</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_line()</span>
