@@ -209,6 +209,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook04d.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook13a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook13a.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -222,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>As always, we start by loading our modules and doing a bit of set up:</p>
-<div id="4578d848" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="3e3bede8" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> <span class="op">*</span></span>
@@ -233,7 +239,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="shakespeare-datasets" class="level2">
 <h2 class="anchored" data-anchor-id="shakespeare-datasets">Shakespeare Datasets</h2>
 <p>We are going to briefly look at four datasets related the Shakespeare’s plays. Here is a dataset of the plays themselves:</p>
-<div id="66eb7e9b" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div id="2191fbe9" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>plays <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/shakespeare_plays.csv"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>plays.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -339,14 +345,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Here is one for each line spoken in every play (we’ll add a new option to make sure that the scene and act numbers are treated as strings and not numbers). Note that global number is an id for the line within a play and number is an id for a line within an act.</p>
-<div id="11b2d6ee" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div id="5a1e53d6" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> pd.read_csv(</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    ubase <span class="op">+</span> <span class="st">"data/shakespeare_lines.csv.bz2"</span>,</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>{<span class="st">"act"</span>: <span class="st">"object"</span>, <span class="st">"scene"</span>: <span class="st">"object"</span>}</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>lines.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>/var/folders/5w/rxshd8hd6vv8mxsbj211mr_m0000gn/T/ipykernel_49851/98673072.py:1: DtypeWarning: Columns (3) have mixed types. Specify dtype option on import or set low_memory=False.</code></pre>
+<pre><code>/var/folders/5w/rxshd8hd6vv8mxsbj211mr_m0000gn/T/ipykernel_50621/98673072.py:1: DtypeWarning: Columns (3) have mixed types. Specify dtype option on import or set low_memory=False.</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
@@ -495,7 +501,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Here is another about each of the characters in each play:</p>
-<div id="4154478e" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
+<div id="2ffb179f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>people <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/shakespeare_people.csv.bz2"</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>people.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
@@ -590,7 +596,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And finally here is one that gives the stage directions for each play:</p>
-<div id="d86395c1" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
+<div id="d8b29478" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>stage <span class="op">=</span> pd.read_csv(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    ubase <span class="op">+</span> <span class="st">"data/shakespeare_sd.csv.bz2"</span>,</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>{<span class="st">"act"</span>: <span class="st">"object"</span>, <span class="st">"scene"</span>: <span class="st">"object"</span>}</span>
@@ -713,7 +719,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="analysis-i" class="level2">
 <h2 class="anchored" data-anchor-id="analysis-i">Analysis I</h2>
 <p>To start, create a dataset called <code>lines_per_play</code> that has the number of lines in each play, joined to the <code>plays</code> dataset to get the metadata about each play. Note: do the as the last step.</p>
-<div id="09f60573" class="cell" data-execution_count="6">
+<div id="16d2f592" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>lines_per_play <span class="op">=</span> (</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    lines</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"play"</span>)</span>
@@ -1081,7 +1087,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Plot the <code>lines_per_play</code> with <code>year_post_quem</code> on the x-axis and <code>count</code> on the y-axis. Make the color correspond with the genre of the play. If you have time, try to change the scale to use our color-blind friendly version.</p>
-<div id="6c39b389" class="cell" data-execution_count="7">
+<div id="83e67348" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    ggplot(lines_per_play, aes(<span class="st">"year_post_quem"</span>, <span class="st">"count"</span>))</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_point(aes(color<span class="op">=</span><span class="st">"genre"</span>))</span>
@@ -1096,7 +1102,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Create a dataset called <code>lines_per_character</code> that counts the number of lines for each character and joins in the metadata from the <code>people</code> dataset. Note that you need to use two variables for the grouping and merging.</p>
-<div id="983e8c36" class="cell" data-execution_count="8">
+<div id="41bf0893" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>lines_per_character <span class="op">=</span> (</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    lines</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    .groupby([<span class="st">"play"</span>, <span class="st">"full_name"</span>])</span>
@@ -1219,7 +1225,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Starting with the <code>lines_per_character</code> dataset you created above, create a table showing the character from each play that has the highest number of lines. Save the result as a dataset <code>protagonist</code></p>
-<div id="f9b12200" class="cell" data-execution_count="9">
+<div id="fc44caf1" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>protagonist <span class="op">=</span> (</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    lines_per_character</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    .sort_values([<span class="st">"play"</span>, <span class="st">"count"</span>], ascending<span class="op">=</span><span class="va">False</span>)</span>
@@ -1589,7 +1595,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="analysis-ii">Analysis II</h2>
 <p>If you have time, try this final question. Compute the percentage of lines spoken within each play of the dominant protagonist.</p>
 <p>Hint: You can use this code to compute the percentage to avoid the Google Colab issue with division in .eval: <code>.eval("percentage = count_x * (count_y * 1.0)**(-1) * 100")</code>.</p>
-<div id="2f266290" class="cell" data-execution_count="10">
+<div id="6e856628" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    protagonist</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    .merge(lines_per_play, on<span class="op">=</span><span class="st">"play"</span>)</span>

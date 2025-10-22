@@ -209,6 +209,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook04d.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook13a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook13a.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -222,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>As always, we start by loading our modules and doing a bit of set up:</p>
-<div id="24e2f55c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="4d89927d" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> <span class="op">*</span></span>
@@ -231,7 +237,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>ubase <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>We are going to load three different datasets today regarding the CBSA regions. The first is the main one we have seen many times:</p>
-<div id="28e410ca" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div id="cb26e8ee" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>cbsa <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/acs_cbsa.csv"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>cbsa</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -442,7 +448,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>The second is the one you should have seen in the notes:</p>
-<div id="39eb5583" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div id="5431b216" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>lookup <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/acs_cbsa_to_state.csv"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>lookup</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -533,7 +539,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And the final one is metadata about each of the states.</p>
-<div id="9ba05305" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
+<div id="03749814" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>state <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/acs_state.csv"</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>state</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
@@ -858,7 +864,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Before continuing, make sure you understand what the primary key(s) are for each of these three datasets.</p>
 <p>We are going to have a small set of difficult questions today. In the code below, make a dataset called <code>state_pop</code> that has one row for each state giving the total population that is within a CBSA region from that state. Try to use our new chain methods (hint: you’ll need eval) and do this all in one big block. This is not easy! Take your time. Sort the final result by the population from largest to smallest and make sure to reset the index.</p>
-<div id="2176e0f1" class="cell" data-execution_count="5">
+<div id="43bb088d" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>state_pop <span class="op">=</span> (</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    lookup.merge(cbsa, on<span class="op">=</span><span class="st">"geoid"</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">eval</span>(<span class="st">"pop_prop = prop * pop"</span>)</span>
@@ -1145,7 +1151,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, join the data you made above with the state dataset. These have different key names and you’ll need to use <code>left_on</code> and <code>right_on</code> to make it work. Note what happens to the duplicated column name <code>state</code>. You don’t need to save the output. We’ll just recreate it in the next question.</p>
-<div id="8d9497f1" class="cell" data-execution_count="6">
+<div id="1f4ee72b" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>state.merge(state_pop, left_on<span class="op">=</span><span class="st">"abb"</span>, right_on<span class="op">=</span><span class="st">"state"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <div>
@@ -1570,7 +1576,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, copy our answer from above and use a chain of methods to compute the percentage of people in each state that are in a CBSA region. Save the results as <code>state_percent</code>. Make sure to sort the dataset from lowest to highest percentage. Note: Youd should notice something strange with a couple of states due to an issue with the data (the populations can from a slightly different year than the CBSA data).</p>
-<div id="c553b444" class="cell" data-execution_count="7">
+<div id="0d626ce3" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Colab's .eval doesn't like division (it's no known issue apparently); we can</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># get around this by multiplying by the population raised to the -1 power</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>state_percent <span class="op">=</span> (</span>
@@ -2054,7 +2060,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Next, use the new dataset you just created to plot a scatter plot with the total population on the x-axis and the CBSA population on the y-axis. Add a line using the layer <code>geom_abline(slope=1, intercept=0)</code> and make sure to use our new format!</p>
-<div id="ecaa822a" class="cell" data-execution_count="8">
+<div id="aac7fe49" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    ggplot(state_percent, aes(<span class="st">"pop"</span>, <span class="st">"pop_sum"</span>))</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_point()</span>
@@ -2070,7 +2076,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>We have now verified that the vast majority of people in a state live within a CBSA region (well, hopefully you’ve done that).</p>
 <p>Using all of the tools that we have learned, compute the number of people in each state that own a home (in millions) and the percentage of people that own a home. Sort by the percentage. Try to do this all in one chain!</p>
-<div id="96581c77" class="cell" data-execution_count="9">
+<div id="0f7e222b" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>percentage_own <span class="op">=</span> (</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    lookup.merge(cbsa, on<span class="op">=</span><span class="st">"geoid"</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">eval</span>(<span class="st">"num_own = prop * pop * percent_own * 0.01"</span>)</span>

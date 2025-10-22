@@ -206,6 +206,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook04d.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook13a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook13a.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -220,7 +226,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>This is the first notebook that we will be using this semester. The idea is just to have something to show (hopefully!) how easy it is to get up and running in Python using Colab. Anyone can open this file and see the code. In order to run it, you’ll need to be signed into a Google account.</p>
 <p>In the cell below, run the expression below to get some simple math done in Python:</p>
-<div id="b17022d1" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="94f1564f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="op">+</span> <span class="dv">1</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>2</code></pre>
@@ -228,53 +234,53 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Change the result above to see how you can use Python as a fancy calculator. Note that you are only changing your local copy of the script, not the global one that we have for the class.</p>
 <p>We can also save values in variables to use them later:</p>
-<div id="00db7a68" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div id="1d21e683" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mynum <span class="op">=</span> <span class="dv">3</span> <span class="op">+</span> <span class="dv">5</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>If we use the variable again, Python will replace the value we had previously:</p>
-<div id="9afee4eb" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div id="3548c048" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>mynum <span class="op">+</span> <span class="dv">1</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>9</code></pre>
 </div>
 </div>
 <p>Python also has a number of built-in functions that take zero or more arguments and return new values. Learning how they work is important for our future work. Let’s see a simple example using <code>round</code>, which takes a number and rounds it to the nearest integer:</p>
-<div id="e748f08b" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
+<div id="094dacef" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">round</span>(<span class="fl">3.14159</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>3</code></pre>
 </div>
 </div>
 <p>Functions often have additional arguments. For example, <code>round</code> takes an optional second parameter giving the number of digits to round to. Notice what this does:</p>
-<div id="c2ba79f0" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
+<div id="2859f8c3" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">round</span>(<span class="fl">3.14159</span>, <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>3.14</code></pre>
 </div>
 </div>
 <p>In addition to defining the <em>arguments</em> by their position in the function, we can also indicate their names. For example, notice that this does the same thing as above:</p>
-<div id="05c81b45" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="6">
+<div id="d42294ff" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">round</span>(number<span class="op">=</span><span class="fl">3.14159</span>, ndigits<span class="op">=</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <pre><code>3.14</code></pre>
 </div>
 </div>
 <p>A benefit of named arguments is that we can provide them in any order:</p>
-<div id="7a00556a" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="7">
+<div id="f7a258f0" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">round</span>(ndigits<span class="op">=</span><span class="dv">2</span>, number<span class="op">=</span><span class="fl">3.14159</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>3.14</code></pre>
 </div>
 </div>
 <p>While some functions exist at the start of our Python sessions, others need to be loaded through additional <em>modules</em>. Here is the code to load the popular <em>numpy</em> module.</p>
-<div id="0e6c5a28" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="8">
+<div id="9ed1a78e" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Once we have a module loaded, we can call functions from within it using the module name followed by a dot and the function name. For example, here is how we generate a random sample of 5 numbers (try running it multiple times).</p>
-<div id="3f8bb934" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="9">
+<div id="c703c3c7" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>np.random.random(<span class="dv">5</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
-<pre><code>array([0.83458252, 0.23324358, 0.47930202, 0.8903364 , 0.39492983])</code></pre>
+<pre><code>array([0.35370505, 0.90927457, 0.38750126, 0.85480176, 0.1400909 ])</code></pre>
 </div>
 </div>
 <p>Don’t worry about the specifics. We just want to start seeing what it looks like to run Python code. You’ll get more details in the readings in the next few classes and it will quickly all become second nature!</p>

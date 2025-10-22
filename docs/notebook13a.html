@@ -118,9 +118,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">
-      Humanities Data in Python: Notebooks
-      </li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./notebook13a.html">notebook13a.qmd</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -211,6 +209,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook04d.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook13a.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">notebook13a.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -224,11 +228,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>For today’s notebook, we will want to use the pingouin module that was covered in the notes. This module is not available by default in Google Colab, but we can install it manually but calling the following line of code (you’ll need to reinstall the module each time that you restart Colab).</p>
-<div id="a77e59b7" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="6a87ecdc" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span> pip install pingouin</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Then, we can install pingouin as well as all of the other modules that we need for today.</p>
-<div id="0f74637c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div id="5304be9e" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pingouin <span class="im">as</span> pg</span>
@@ -237,7 +241,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>theme_set(theme_minimal())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Next, let’s load all of the data that we need for the notebook. We will load these from our Google Sheets files.</p>
-<div id="6f0cac38" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div id="7d5aaa7e" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>file_id <span class="op">=</span> <span class="st">"1CVHofm5ukU3CRh2-jvJdu_t4jPXRPFryOTZIo-lWN6E"</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>burl <span class="op">=</span> <span class="st">"https://docs.google.com/spreadsheets/d/"</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -254,7 +258,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="activity-1-confidence-intervals" class="level2">
 <h2 class="anchored" data-anchor-id="activity-1-confidence-intervals">Activity 1: Confidence Intervals</h2>
 <p>To start, look at the <code>res</code> dataset:</p>
-<div id="b8422ba8" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
+<div id="69d343a1" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>res</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
@@ -368,7 +372,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And the <code>questions</code> dataset</p>
-<div id="712af676" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
+<div id="ba601dd8" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>questions</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
@@ -505,7 +509,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>In the code below, we are going to create a new dataset called <code>res_merge</code> that has the results dataset merged into the questions. Then, in the same chain, merge into the <code>people</code> dataset. After you merge the two, add a column called <code>correct</code> to the dataset that checks whether the predictions were correct. Normally we would make these boolean values (True/False).</p>
-<div id="2439dc28" class="cell" data-execution_count="6">
+<div id="9f1e2fba" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>res_merge <span class="op">=</span> (</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    res</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    .merge(questions, left_on<span class="op">=</span><span class="st">"question"</span>, right_on<span class="op">=</span><span class="st">"number"</span>)</span>
@@ -514,7 +518,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Perfect! Let’s see how well the class knew each question. In the code below, group by the short code of the question (it’s better than the number because we will know what it actually refers to) and compute the average number of correct responses. Order the output by the proportion correct and take a few moments to see what are the easiest and hardest questions.</p>
-<div id="c8768f4a" class="cell" data-execution_count="7">
+<div id="d2991ba3" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    res_merge</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"short"</span>)</span>
@@ -614,7 +618,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Next, let’s create a plot from the data. We will break this down into two steps. First, create a dataset called <code>res_q</code> that has just the results from question number 3.</p>
-<div id="f5e5eecb" class="cell" data-execution_count="8">
+<div id="efcc3afc" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>res_q <span class="op">=</span> (</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    res_merge</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">'question == 3'</span>)</span>
@@ -1148,7 +1152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, create a plot that shows the range of guesses as follows: create a horizontal line segment with <code>geom_segment</code> that shows the low and high guesses of each student, with the student ids on the y-axis.</p>
-<div id="6e141193" class="cell" data-execution_count="9">
+<div id="74c98672" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    ggplot(res_q, aes(<span class="st">'low'</span>, <span class="st">'name'</span>))</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_segment(aes(xend<span class="op">=</span><span class="st">'high'</span>, yend<span class="op">=</span><span class="st">'name'</span>))</span>
@@ -1162,7 +1166,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>This is nice, but we can do better. Modify the <code>y</code> aesthetic to be <code>reorder(name, low)</code>. This will order to categories by the lower guess. Then, add a <code>geom_vline</code> layer that has the parameter <code>xintercept</code> equal to 193 (the answer the question 3) and color the lines based on whether the guess was correct.</p>
-<div id="f9118313" class="cell" data-execution_count="10">
+<div id="e9e5d40d" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    ggplot(res_q, aes(<span class="st">'low'</span>, <span class="st">'reorder(name, low)'</span>))</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_segment(aes(xend<span class="op">=</span><span class="st">'high'</span>, yend<span class="op">=</span><span class="st">'name'</span>, color<span class="op">=</span><span class="st">'correct'</span>))</span>
@@ -1177,11 +1181,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>For the analysis that follows, we will want to convert the True/False values into integers (0/1). The code below should do this once you have created the dataset above.</p>
-<div id="696fc6fc" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="11">
+<div id="69ff2c3d" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>res_merge[<span class="st">"correct"</span>] <span class="op">=</span> res_merge[<span class="st">"correct"</span>].astype(<span class="bu">int</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Now, here is an example of how to run a two-sample T-test with our data, checking to see if there is a difference between the average correct response (for a 0/1 variable, the average is the proportion) between questions 1 and 2 (the two population ones). Do you see a statistically significant difference between these two questions? What is the confidence interval?</p>
-<div id="a4cf9add" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="12">
+<div id="ac94c3f6" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    res_merge.loc[res_merge[<span class="st">"question"</span>] <span class="op">==</span> <span class="dv">1</span>, <span class="st">"correct"</span>],</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    res_merge.loc[res_merge[<span class="st">"question"</span>] <span class="op">==</span> <span class="dv">2</span>, <span class="st">"correct"</span>]</span>
@@ -1223,7 +1227,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Question 7 concerns the number of episodes in Friends. Produce a two-sample T-test to see if fans of Friends appear to be more likely to guess the number of episodes correctly.</p>
-<div id="69de6126" class="cell" data-execution_count="13">
+<div id="8ea012c1" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    res_merge.loc[(res_merge[<span class="st">"question"</span>] <span class="op">==</span> <span class="dv">7</span>) <span class="op">&amp;</span> (res_merge[<span class="st">"fan_friends"</span>] <span class="op">==</span> <span class="st">"Y"</span>), <span class="st">"correct"</span>],</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    res_merge.loc[(res_merge[<span class="st">"question"</span>] <span class="op">==</span> <span class="dv">7</span>) <span class="op">&amp;</span> (res_merge[<span class="st">"fan_friends"</span>] <span class="op">==</span> <span class="st">"N"</span>), <span class="st">"correct"</span>],</span>
@@ -1265,7 +1269,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>For a final T-test with this data, let’s create a tag in the data that indicates whether a quantity to measure is “small” (less than 1000) or “big” (greater than 1000). That can be done with the following code:</p>
-<div id="e95e6931" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="14">
+<div id="c6a371ec" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>res_merge[<span class="st">"scale_category"</span>] <span class="op">=</span> pd.cut(</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    res_merge[<span class="st">"value"</span>],</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    bins<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">1000</span>, np.inf],</span>
@@ -1528,7 +1532,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Test whether the percent correct of the questions differs based on whether the question is one that has a large number greater than 1000 or a small number less than 1000.</p>
-<div id="121630fe" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="15">
+<div id="ca1f28f7" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    res_merge.loc[res_merge[<span class="st">"scale_category"</span>] <span class="op">==</span> <span class="st">"small"</span>, <span class="st">"correct"</span>],</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    res_merge.loc[res_merge[<span class="st">"scale_category"</span>] <span class="op">==</span> <span class="st">"large"</span>, <span class="st">"correct"</span>]</span>
@@ -1570,7 +1574,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Finally, group by the question number and create a variable called <code>too_low</code> to indicate if a guess was too low and <code>too_high</code> if the guess was too high. Compute the proportions of: too low guesses, too high guesses, and correct responses. Sort by one of these. Do you see any interesting patterns or want to make any guesses as to why some questions were systematically over or under guessed? Note: I don’t have any agenda here. This is really an open question!</p>
-<div id="9cd8b67a" class="cell" data-execution_count="16">
+<div id="2c0cb338" class="cell" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    res_merge</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">eval</span>(<span class="st">'too_low=value &gt; high'</span>)</span>
@@ -1707,7 +1711,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="activity-2-memory-game" class="level2">
 <h2 class="anchored" data-anchor-id="activity-2-memory-game">Activity 2: Memory Game</h2>
 <p>Here is the memory cross table:</p>
-<div id="46647912" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="17">
+<div id="da85ffae" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="17">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>mem</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="16">
 <div>
@@ -1797,7 +1801,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And here is the metadata about the words:</p>
-<div id="100f085a" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="18">
+<div id="6b106eca" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="18">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>words</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="17">
 <div>
@@ -1961,7 +1965,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>In the code below, group the memory data by the guess, count the number of guesses for each word, and then join with the words data to get the metadata about the words. Sort the output by the count and save as a dataset called <code>word_cnt</code>. Take a little time to look at the output. It’s interesting!</p>
-<div id="7b1cbf0d" class="cell" data-execution_count="19">
+<div id="38e4e459" class="cell" data-execution_count="19">
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>word_cnt <span class="op">=</span> (</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    mem</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">'guess'</span>)</span>
@@ -2177,7 +2181,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Run a two-sample T-test that sees if the number of correct guesses on the first three questions has the same mean as the questions after the first three.</p>
-<div id="7227a243" class="cell" data-execution_count="20">
+<div id="f3b7b2a0" class="cell" data-execution_count="20">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    word_cnt.loc[word_cnt[<span class="st">"position"</span>] <span class="op">&lt;=</span> <span class="dv">3</span>, <span class="st">"cnt"</span>],</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    word_cnt.loc[word_cnt[<span class="st">"position"</span>] <span class="op">&gt;</span> <span class="dv">3</span>, <span class="st">"cnt"</span>]</span>
@@ -2219,7 +2223,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Next, the code below uses a few new tricks (along with many things you have seen before) to create a table of all combinations of words and guesses. It shows for every combintation of word and student, which word was guesses by which student.</p>
-<div id="4ac9a6d4" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="21">
+<div id="50f40d89" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="21">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> itertools</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>pairs <span class="op">=</span> <span class="bu">list</span>(itertools.product(words[<span class="st">'word'</span>], mem[<span class="st">'name'</span>].unique()))</span>
@@ -2378,7 +2382,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Do a two-sample T-test to see if there is a difference in the percentage of students who were able to remember the work “fuck” compared to the other words in the dataset.</p>
-<div id="d10b954e" class="cell" data-execution_count="22">
+<div id="d9f2d960" class="cell" data-execution_count="22">
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    df.loc[df[<span class="st">"word"</span>] <span class="op">==</span> <span class="st">"fuck"</span>, <span class="st">"correct"</span>],</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    df.loc[df[<span class="st">"word"</span>] <span class="op">!=</span> <span class="st">"fuck"</span>, <span class="st">"correct"</span>]</span>
@@ -2420,7 +2424,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And do a two-sample T-test to check if the percentage of students who guessed correct is related to whether the word is a noun or an adjective.</p>
-<div id="78b61d25" class="cell" data-execution_count="23">
+<div id="dd202204" class="cell" data-execution_count="23">
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    df.loc[df[<span class="st">"pos"</span>] <span class="op">==</span> <span class="st">"noun"</span>, <span class="st">"correct"</span>],</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    df.loc[df[<span class="st">"pos"</span>] <span class="op">!=</span> <span class="st">"adj"</span>, <span class="st">"correct"</span>]</span>
@@ -2462,7 +2466,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Finally, does there seem to be a difference between words associated with items in the room and words not in the room?</p>
-<div id="80b98c6b" class="cell" data-execution_count="24">
+<div id="52c6730e" class="cell" data-execution_count="24">
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    df.loc[df[<span class="st">"in_room"</span>] <span class="op">==</span> <span class="st">"Y"</span>, <span class="st">"correct"</span>],</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    df.loc[df[<span class="st">"in_room"</span>] <span class="op">!=</span> <span class="st">"N"</span>, <span class="st">"correct"</span>]</span>
