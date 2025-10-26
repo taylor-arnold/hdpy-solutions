@@ -177,6 +177,7 @@ we did with the book ones above. Do that below:
 
 ```{python}
 #| tags: [noclear]
+#| eval: false
 df = pd.read_csv(url)
 df
 ```
@@ -185,6 +186,7 @@ Try out a few of the functions that we have above in the code block below. If
 you want, you can add new code blocks in order to have multiple outputs of each.
 
 ```{python}
+#| eval: false
 df.describe()
 ```
 

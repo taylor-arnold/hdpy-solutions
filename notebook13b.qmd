@@ -1,0 +1,251 @@
+We will use the pingouin module again today. Because Google Colab restarts a fresh session
+each time we use it, we need to re-load the module just as we did last time.
+
+```{python}
+#| tags: [noclear]
+#| eval: false
+! pip install pingouin
+```
+
+Then, we can install pingouin as well as all of the other modules that we need for
+today.
+
+```{python}
+#| tags: [noclear]
+import pandas as pd
+import numpy as np
+import pingouin as pg
+from plotnine import *
+
+ubase = "https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"
+theme_set(theme_minimal())
+```
+
+## Part 1: Letters
+
+We will start by reading in my keylog dataset from the recipe task, where I describe how to
+make Masoor Dal (red lentils). 
+
+```{python}
+#| tags: [noclear]
+klog = pd.read_csv(ubase + "data/keylogs-1761485168920.csv")
+klog
+```
+
+This dataset is complex, partially because it is not in the ideal unit of observation that 
+we need for our analysis. Here is the code to convert it from an event-based format to a 
+format that gives one row for each key that I hit. Take a few moments to understand what the
+data looks like after the conversion. Note: You'll see that here and below I am using yet 
+another (the final) function for creating a new column called `assign`. You are not responsible
+for it this semester, but it's good to be used to seeing it as it is the most flexible.
+
+```{python}
+#| tags: [noclear]
+letters = (
+    klog
+    .query('type == "down" or type == "up"')
+    .sort_values(["time", "key_code"])
+    .assign(
+        time_up = lambda d: d.groupby("key_code")["time"].shift(-1),
+    )
+    .query('type == "down"')
+    .dropna()
+    .drop(columns=["type", "alt_key", "ctrl_key", "is_repeat"])
+    .assign(
+        duration = lambda d: d["time_up"] - d["time"]
+    )
+    .query("key.str.len() == 1", engine="python")
+)
+letters
+```
+
+In the code block below, run a two-sample T-test to see whether the Space key takes 
+a different average duration to type than other keys. What do you expect would be
+longer: a space or another random key?
+
+```{python}
+pg.ttest(
+    letters.loc[letters["key_code"] != "Space", "duration"],
+    letters.loc[letters["key_code"] == "Space", "duration"]
+)
+```
+
+Next, we want to run an ANOVA to test the speed of all the keys. Doing this will the
+whole dataset will not work because some of the keys are too rare (occuring only once
+or twice). To fix these, we will build a table of the number of times each key is hit
+and only include keys that are hit at least ten times:
+
+```{python}
+#| tags: [noclear]
+key_counts = (
+    letters
+    .groupby("key_code")
+    .agg(
+        count = ("key_code", "count")
+    )
+    .reset_index()
+    .query("count >= 10")
+    .sort_values("count", ascending=False)
+)
+key_counts
+```
+
+And then, create a subset of the letters dataset with only those letters that occur in
+our table of at least 10 key strokes:
+
+```{python}
+#| tags: [noclear]
+letters_subset = letters[letters["key_code"].isin(key_counts["key_code"])]
+letters_subset
+```
+
+Now, use the ANOVA function to test whether there is a relationship between key code and 
+duration. Note: We should already know this because we saw a relationship between the
+space and the duration, but it's still a good exercise.
+
+```{python}
+pg.anova(dv='duration', between='key_code', data=letters_subset, detailed=True)
+```
+
+Next, run pairwise T-tests corresponding to the ANOVA. Do you see other examples of
+keys that are particularly fast or slow?
+
+```{python}
+pg.pairwise_tests(
+  data=letters_subset,
+  dv='duration',
+  between='key_code',
+  padjust='holm',
+  return_desc=True
+).sort_values("p-corr")
+```
+
+Now, let's visualize this effect. Create a dataset called `key_code_avg` that groups
+the `letters_subset` data by key code and computes the average duration of the 
+duration of typing the key.
+
+```{python}
+key_code_avg = (
+    letters_subset
+    .groupby("key_code")
+    .agg(
+        duration_mean = ("duration", "mean")
+    )
+    .reset_index()
+)
+key_code_avg
+```
+
+And below, use `key_code_avg` to plot a scatter plot with average duration on the x-axis
+and the key code name on the y-axis. Use the `reorder()` function to order the key codes
+by the average duration.
+
+```{python}
+(
+    ggplot(key_code_avg, aes("duration_mean", "reorder(key_code, duration_mean)"))
+    + geom_point()
+)
+```
+
+## Part 2: Words
+
+Next, we will create another form of the dataset. This time, the unit of analysis is a
+word. While you may not understand all the details of the code (text processing gets a bit
+messy), you should be able to understand what it is doing.
+
+```{python}
+words = (
+    letters
+    .assign(
+        is_space = lambda d: d["key"] == " ",
+        word_id = lambda d: d["is_space"].cumsum()
+    )
+    .groupby("word_id")
+    .agg(
+        duration_before = ("duration", "first"),
+        word = ("key", lambda x: "".join(x))
+    )
+    .reset_index()
+    .assign(
+        duration_after = lambda d: d["duration_before"].shift(-1),
+        char_count=lambda d: d["word"].str.len(),
+        ends_with_punct=lambda d: (d["word"].str.endswith((".", ",", "?", "!"))).astype(int)
+    )
+    .dropna()
+)
+words
+```
+
+Run a two-sample T-test to test whether duration before is different based on whether the 
+word ends with punctuation.
+
+```{python}
+pg.ttest(
+    words.loc[words["ends_with_punct"] == 1, "duration_before"],
+    words.loc[words["ends_with_punct"] == 0, "duration_before"]
+)
+```
+
+And then, run the same test but with duration after.
+
+```{python}
+pg.ttest(
+    words.loc[words["ends_with_punct"] == 1, "duration_after"],
+    words.loc[words["ends_with_punct"] == 0, "duration_after"]
+)
+```
+
+Think about the results above and try to make sense of them.
+
+## Part 3: Combining the data
+
+Next, let's load my dataset from the copy task.
+
+```{python}
+#| tags: [noclear]
+klog_copy = pd.read_csv(ubase + "data/keylogs-1761485460526.csv")
+klog_copy
+```
+
+Using the same code as before, we will create a letters dataset:
+
+```{python}
+#| tags: [noclear]
+letters_copy = (
+    klog_copy
+    .query('type == "down" or type == "up"')
+    .sort_values(["time", "key_code"])
+    .assign(
+        time_up = lambda d: d.groupby("key_code")["time"].shift(-1),
+    )
+    .query('type == "down"')
+    .dropna()
+    .drop(columns=["type", "alt_key", "ctrl_key", "is_repeat"])
+    .assign(
+        duration = lambda d: d["time_up"] - d["time"]
+    )
+    .query("key.str.len() == 1", engine="python")
+)
+letters_copy
+```
+
+Use a two-sample T-test to test whether there is a difference in the key duration between the two datasets.
+
+```{python}
+pg.ttest(
+    letters["duration"],
+    letters_copy["duration"]
+)
+```
+
+You likely will not see a significant difference. Why do you think that is? What measurements do you think
+might differ between the two datasets?
+
+## Part 4: Your Data
+
+If you have time, upload your write-task dataset to Colab and then read it in below. Overwrite the dataset
+`klog` and then re-run the code in Parts 1 + 2 above to see how it compares to my data.
+
+```{python}
+
+```

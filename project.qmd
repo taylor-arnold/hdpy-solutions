@@ -1,0 +1,31 @@
+Start by loading the modules that we typically use. You are welcome to find and
+load others that you think may be helpful.
+
+```{python}
+#| tags: [noclear]
+import pandas as pd
+import numpy as np
+import pingouin as pg
+from plotnine import *
+
+theme_set(theme_minimal())
+ubase = "https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"
+```
+
+Here are all of the datasets. Check the project instructions for their formats.
+Take your time to understand what each means and what you might be able to do 
+with them.
+
+```{python}
+#| tags: [noclear]
+competition = pd.read_csv(ubase + "data/curling-competition.csv")
+competitors = pd.read_csv(ubase + "data/curling-competitors.csv")
+ends = pd.read_csv(ubase + "data/curling-ends.csv")
+games = pd.read_csv(ubase + "data/curling-games.csv")
+stones = pd.read_csv(ubase + "data/curling-stones.csv")
+teams = pd.read_csv(ubase + "data/curling-teams.csv")
+```
+
+The rest of the notebook is for you to decide what to do with it. Make sure you
+save a copy of the notebook in your own Colab directory as you will want to come
+back to the code as you work through the project.
