@@ -1,0 +1,317 @@
+We will use the pingouin module again today. Because Google Colab restarts a
+fresh session each time we use it, we need to re-load the module just as we did
+last time.
+
+```{python}
+#| tags: [noclear]
+#| eval: false
+! pip install pingouin
+```
+
+Then, we can install pingouin as well as all of the other modules that we need for
+today.
+
+```{python}
+#| tags: [noclear]
+import pandas as pd
+import numpy as np
+import pingouin as pg
+from plotnine import *
+
+ubase = "https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"
+theme_set(theme_minimal())
+```
+
+## 1. Read Data and Pre-process
+
+As before, we will start by reading the keylog dataset. This is similar to last time,
+except that it has two extra columns: one for the writing id (I decided to use generic
+numbers rather than your usual ones). 
+
+```{python}
+#| tags: [noclear]
+klog = pd.read_csv(ubase + "data/keylog_class.csv.bz2")
+klog
+```
+
+Then, we will create a dataset with each "letter" (in a general sense; could also be a
+digit, punctionation mark, or even a backspace) as the unit of observation:
+
+```{python}
+#| tags: [noclear]
+letters = (
+    klog
+    .query('type == "down" or type == "up"')
+    .sort_values(["id", "time", "key_code"])
+    .assign(
+        time_up = lambda d: d.groupby("key_code")["time"].shift(-1),
+    )
+    .query('type == "down"')
+    .dropna()
+    .drop(columns=["type", "alt_key", "ctrl_key", "is_repeat"])
+    .assign(
+        duration = lambda d: d["time_up"] - d["time"]
+    )
+    .assign(
+        gap = lambda d: d.groupby("id")["time"].shift(-1) - d["time"]
+    )
+    .query("key.str.len() == 1", engine="python")
+    .query("0 < duration < 1000")
+    .dropna()
+)
+letters
+```
+
+And finally, also a dataset of the words:
+
+```{python}
+#| tags: [noclear]
+words = (
+    letters
+    .assign(
+        is_space = lambda d: d["key"] == " ",
+        word_id = lambda d: d["is_space"].cumsum()
+    )
+    .groupby(["id", "task", "word_id"])
+    .agg(
+        gap_before = ("gap", "first"),
+        word = ("key", lambda x: "".join(x))
+    )
+    .reset_index()
+    .assign(
+        gap_after = lambda d: d["gap_before"].shift(-1),
+        char_count=lambda d: d["word"].str.len(),
+        end_sent=lambda d: (d["word"].str.endswith((".", "?", "!"))).astype(int)
+    )
+    .dropna()
+)
+words
+```
+
+Take a few minutes to look at the dataset and make sure you understand what each of the
+columns represents.
+
+## 2. Comparing the Copy and Write Tasks
+
+To start, run a two-sample T-test testing whether the duration that the keys are held
+is different between the two tasks. If not, which one seems to have a longer duration?
+
+```{python}
+pg.ttest(
+    letters.loc[letters["task"] == "copy", "duration"],
+    letters.loc[letters["task"] == "write", "duration"]
+)
+```
+
+## 3. Key Duration
+
+Make a dataset called `letter_write` that consists of only those rows where
+the task is the writing task. This should be easy, but we will need this dataset
+in several questions.
+
+```{python}
+letters_write = letters.query('task == "write"')
+```
+
+Now, use a one-way ANOVA to test whether the average durations of the keys are 
+different based on the key_code value using only the data from the writing task.
+We will only use this dataset in the rest of this section. 
+
+```{python}
+pg.anova(dv='duration', between='key_code', data=letters_write, detailed=True)
+```
+
+Create a dataset called `key_code_avg` that has the average duration of each key
+code for the writing task, restricted to only those keys that have at least ten
+examples.
+
+```{python}
+key_code_avg = (
+    letters_write
+    .groupby("key_code")
+    .agg(
+        duration_mean = ("duration", "mean"),
+        count = ("key_code", "count")
+    )
+    .reset_index()
+    .query("count >= 10")
+)
+key_code_avg
+```
+
+Plot the `key_code_avg` dataset, with average duration on the x-axis and the key code
+on the y-axis. Reorder the key codes based on the average duration.
+
+```{python}
+(
+    ggplot(key_code_avg, aes("duration_mean", "reorder(key_code, duration_mean)"))
+    + geom_point()
+)
+```
+
+Take a minute (really!) to look at the plot. What pattern(s) arise? What keys do we have
+a tendency to hold down the most? Why do you think this is the case?
+
+## 4. Key Gap
+
+There is another value in the table that I added called `gap` that records the time beteween
+pushing down one key and pushing down the next. This could be bigger or smaller than the
+duration for a specific example. Run a two-sample T-test between the gap and duration times.
+Is there evidence that one is longer than the other on average? Which one?
+
+```{python}
+pg.ttest(
+    letters["gap"],
+    letters["duration"]
+)
+```
+
+Create another version of `key_code_avg`, but this time use the average gap rather
+than the average duraation. As in the first example, only include key codes that have
+at least 10 examples.
+
+```{python}
+key_code_avg = (
+    letters_write
+    .groupby("key_code")
+    .agg(
+        gap_mean = ("gap", "mean"),
+        count = ("key_code", "count")
+    )
+    .reset_index()
+    .query("count >= 10")
+)
+key_code_avg
+```
+
+Plot, similar to what you did before, the gap mean of each key code with 
+the mean on the x-axis, the key code on the y-axis, and the y-axis reordered
+by the average gaps.
+
+```{python}
+(
+    ggplot(key_code_avg, aes("gap_mean", "reorder(key_code, gap_mean)"))
+    + geom_point()
+)
+```
+
+What pattern do you see here? Is it different than the duration one? What do you
+think causes the differences?
+
+## 5. Words
+
+Take the words dataset and create a new dataset called `words_avg` that
+records the average `gap_after` (the delay between starting a word and starting the
+next one) based on id and whether a word ends a sentence or not (this is already
+in the data). Before grouping, filter to only those gaps less than 8000 ms to
+remove a few large outliers.
+
+```{python}
+words_avg = (
+    words
+    .query("task == 'write'")
+    .query('gap_after < 8000')
+    .groupby(["id", "end_sent"])
+    .agg(
+        gap_mean = ("gap_after", "mean")
+    )
+    .reset_index()
+)
+words_avg
+```
+
+Now, plot the gap mean on the x-axis, the id on the y-axis (sorted by the gam mean)
+and color the points based on the flag `end_sent`. Use the helper function `factor()`
+(much like we do with reorder) to get a better legend of the color. 
+
+```{python}
+(
+    ggplot(words_avg, aes("gap_mean", "reorder(id, gap_mean)"))
+    + geom_point(aes(color="factor(end_sent)"))
+)
+```
+
+Notice the interesting pattern here. The scale is normal, but the pattern of pauses 
+relative to sentences is a bit surpriing for a few typers.
+
+## 6. Interesting Visualization
+
+Let's quickly create an interesting visualzation. Here is the code to compute the 
+cumulative average keys per millisecond throughout the task for a specific typer.
+
+```{python}
+#| tags: [noclear]
+letters_rate = (
+    letters
+    .query("id == 12")
+    .assign(
+        time_rel = lambda d: (d["time"] - d.iloc[0]["time"]) / 1000,
+        char_per_ms = lambda d: d["time_rel"] / (d["time"] > 0).agg("cumsum") * 1000
+    )
+)
+letters_rate
+```
+
+And here is the plot:
+
+```{python}
+#| tags: [noclear]
+(
+    ggplot(letters_rate, aes("time_rel", "char_per_ms"))
+    + geom_line()
+)
+```
+
+Can you explain what is going on with typer number 12 at the end? Try a few others and
+see if you can discover any similar patterns.
+
+## 7. Contingency Tables
+
+We will finish by building a contingency table. Here is a dataset that we can use for
+this task that just has one row for each typed key and an indicator for when the Baskspace
+was used:
+
+```{python}
+#| tags: [noclear]
+typed_keys = (
+    klog
+    .query('type == "down"')
+    .assign(is_bspace = lambda d: (d["key_code"] == "Backspace").astype(int))
+)
+typed_keys
+```
+
+Run a chi-squared test on the contigency table showing whether a key is likely to be 
+a backspace or not vs. whether we are doing the write or copy task. Hint: use the
+`py.chi2_independence` function. Save the three output components just as we did in
+the class notes. 
+
+```{python}
+expect, obs, stats = pg.chi2_independence(
+  typed_keys, 'task', 'is_bspace', correction=False
+)
+```
+
+Print out the `expect` table. These are the counts we would *expect* to get if the 
+relationship between the two variables (task and "is backspace") are unrelated.
+
+```{python}
+expect
+```
+
+Now, print out the obs table. What counts are higher/lower than the expected counts?
+How can you translate this into an observed relationship between the two indicator
+variables?
+
+```{python}
+obs
+```
+
+Finally, print out the stats from the test:
+
+```{python}
+stats
+```
+
+Is there strong evidence to reject the null hypothesis that there is no relationship
+between backspaces and the task?

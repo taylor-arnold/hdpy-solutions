@@ -154,6 +154,7 @@ word. While you may not understand all the details of the code (text processing 
 messy), you should be able to understand what it is doing.
 
 ```{python}
+#| tags: [noclear]
 words = (
     letters
     .assign(
@@ -199,7 +200,8 @@ Think about the results above and try to make sense of them.
 
 ## Part 3: Combining the data
 
-Next, let's load my dataset from the copy task.
+Next, let's load my dataset from the copy task (note: I copied a different text
+than you did).
 
 ```{python}
 #| tags: [noclear]

@@ -227,6 +227,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook13b.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook13c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook13c.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -240,7 +246,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>As always, we start by loading our modules and doing a bit of set up:</p>
-<div id="028921e8" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="b2dbf355" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> <span class="op">*</span></span>
@@ -251,7 +257,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="movies-datasets" class="level2">
 <h2 class="anchored" data-anchor-id="movies-datasets">Movies Datasets</h2>
 <p>Here are four related datasets concerning the top 100 grossing films from each year between 1970 and 2019. We’ll talk about these in class and identify the units of observation, primary keys, and foreign keys of each.</p>
-<div id="86d3e92d" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div id="620a9da9" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>movies <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/movies_50_years.csv"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>movies.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -433,7 +439,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="650b4e4c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div id="302d8c6a" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>people <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/movies_50_years_people.csv"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>people.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -560,7 +566,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="2e5c1c63" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
+<div id="11089117" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>genre <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/movies_50_years_genre.csv"</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>genre.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
@@ -643,7 +649,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="fd8e0cdf" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
+<div id="b55f5f09" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>color <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/movies_50_years_color.csv"</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>color.head(<span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
@@ -749,7 +755,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Finally, we are going to use the pivot method to create a modified version of the color dataset.</p>
-<div id="36941a36" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="6">
+<div id="16b570a4" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>color_pivot <span class="op">=</span> (</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    color</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    .pivot(</span>
@@ -957,7 +963,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="analysis-part-i" class="level2">
 <h2 class="anchored" data-anchor-id="analysis-part-i">Analysis: Part I</h2>
 <p>Below, create a dataset named <code>movies_agg</code> that has one row for each year in our dataset with the average poster brightness for movies made in that year as a variable.</p>
-<div id="59f8e7cc" class="cell" data-execution_count="7">
+<div id="9a5e5287" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>movies_agg <span class="op">=</span> (</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    movies</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"year"</span>)</span>
@@ -1237,7 +1243,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Using the dataset that you made above, draw a line plot (<code>geom_line</code>) with year on the x-axis and the average poster brightness on the y-axis. Take note of any patterns.</p>
-<div id="60c653a5" class="cell" data-execution_count="8">
+<div id="b1ffd5db" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    ggplot(movies_agg, aes(<span class="st">"year"</span>, <span class="st">"poster_brightness_avg"</span>))</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_line()</span>
@@ -1251,7 +1257,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, compute the proportion of starring actors (I’ll use this term to include all genders) that are labelled as “female” in our dataset by year. So, each row of the output you create should have a single year and the proportion of female leads.</p>
-<div id="89062056" class="cell" data-execution_count="9">
+<div id="45efe35a" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    people</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">"role == 'starring'"</span>)</span>
@@ -1532,7 +1538,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, create a dataset named <code>director_gender</code> that has one rowfor each film and a True/False flag indicating whether at least one of the directors (a few have multiple) is listed as female. Hint: Use the “max” aggregation function.</p>
-<div id="a8f452a6" class="cell" data-execution_count="10">
+<div id="900eeadf" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>director_gender <span class="op">=</span> (</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    people</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">"role == 'director'"</span>)</span>
@@ -1632,7 +1638,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Finally, merge the <code>genre</code> datasett with the <code>director_gender</code> dataset you created above. Group by the genre categories and compute the percentage of films by genre that have at least one female director. Sort the results. Do this follow or resist stereotypes of Women’s cinema?</p>
-<div id="66c7d75b" class="cell" data-execution_count="11">
+<div id="e6929fc0" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    genre</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    .merge(director_gender, on<span class="op">=</span>[<span class="st">"year"</span>, <span class="st">"title"</span>])</span>
@@ -1771,7 +1777,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="analysis-part-ii" class="level2">
 <h2 class="anchored" data-anchor-id="analysis-part-ii">Analysis: Part II</h2>
 <p>Use the <code>color_pivot</code> dataset to draw a plot showning the relationship between white and red on a movie poster. In other words, just draw a simple scatterplot. This should be easy, but take note of how hard (impossible?) it would be to do this with the <code>color</code> dataset as given before the pivot.</p>
-<div id="ff805768" class="cell" data-execution_count="12">
+<div id="4bd8bc55" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    ggplot(color_pivot, aes(<span class="st">"white"</span>, <span class="st">"red"</span>))</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_point()</span>
@@ -1785,7 +1791,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Finally, we want to <code>color</code> dataset to compute the number of movie posters with a specific dominant color (i.e., the color with the largest proportion on a poster). To do this, query just the rows that have <code>color_type=='hue'</code>. Then, sort by “title”, “year”, and “percentage” in descending order. Then, group by year and title and take the head of the first row. From there, it’s a straightforward group + agg + reset_index and sort as usual. Take your time, looking at the results step-by-step. What color(s) is/are the most dominant? Note how this would be extremely difficult (impossible?) using the pivoted dataset.</p>
-<div id="52ce44c6" class="cell" data-execution_count="13">
+<div id="877993a2" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    color</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">"color_type=='hue'"</span>)</span>
