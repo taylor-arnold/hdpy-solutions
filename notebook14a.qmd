@@ -3,6 +3,7 @@ analysis. These should all be available by default in Colab and therefore
 should not need any extra installation.
 
 ```{python}
+#| tags: [noclear]
 #| include: false
 import pandas as pd
 import numpy as np
@@ -151,9 +152,10 @@ Next, let's work with the class image dataset. To start, we need to donwload the
 and unzip all of the images. We can do that with the following line of code:
 
 ```{python}
+#| tags: [noclear]
 #| eval: false
-! wget humanitiesdata.org/images.zip
-! unzip images.zip -d
+! wget -nc humanitiesdata.org/images.zip
+! unzip images.zip -d .
 ```
 
 Next, read the image metadata.
