@@ -1,0 +1,202 @@
+```{python}
+#| include: false
+import pandas as pd
+import numpy as np
+from plotnine import *
+from PIL import Image
+
+from sklearn.linear_model import ElasticNetCV
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error
+from sklearn.linear_model import LogisticRegressionCV
+from sklearn.metrics import accuracy_score, ConfusionMatrixDisplay
+```
+
+```{python}
+def compute_color_props(img: Image.Image):
+    """
+    Returns a dict with:
+      - avg_pixel_value
+      - proportion_* for red, orange, yellow, green, blue, purple, black, grey, white
+    Uses HSV with simple, reasonable cutoffs.
+    """
+    # Average pixel (over RGB channels)
+    arr = np.array(img.convert("RGB"))
+    avg_val = arr.mean()
+
+    # Convert to HSV (Pillow HSV ranges: H in [0,255] ~ [0,360), S,V in [0,255])
+    hsv = np.array(img.convert("HSV")).astype(np.float32)
+    H = hsv[..., 0] * (360.0 / 255.0)
+    S = hsv[..., 1] / 255.0
+    V = hsv[..., 2] / 255.0
+
+    total = H.size
+    if total == 0:
+        # fallback to zeros if something odd happens
+        zeroes = {
+            'avg_pixel_value': avg_val,
+            'proportion_red': 0.0, 'proportion_orange': 0.0, 'proportion_yellow': 0.0,
+            'proportion_green': 0.0, 'proportion_blue': 0.0, 'proportion_purple': 0.0,
+            'proportion_black': 0.0, 'proportion_grey': 0.0, 'proportion_white': 0.0,
+        }
+        return zeroes
+
+    # --- Cutoffs (tweak if needed) ---
+    # Neutral tones:
+    #   black: very low value
+    #   white: very low saturation and very high value
+    #   grey:  low saturation, mid value
+    black_v = 0.20
+    white_s = 0.10
+    white_v = 0.90
+    grey_s  = 0.10
+    grey_v_low, grey_v_high = 0.20, 0.90
+
+    # For "colorful" pixels, require at least this S and V
+    color_s_min = 0.20
+    color_v_min = 0.20
+
+    # Hue bands (degrees) for colors:
+    # red wraps around 0°
+    red_lo2, red_hi2 = 345.0, 360.0
+    red_lo1, red_hi1 = 0.0, 15.0
+    orange_lo, orange_hi = 15.0, 45.0
+    yellow_lo, yellow_hi = 45.0, 70.0
+    green_lo, green_hi = 70.0, 170.0
+    blue_lo,  blue_hi  = 170.0, 255.0
+    purple_lo, purple_hi = 255.0, 345.0
+
+    # --- Masks ---
+    mask_black = V < black_v
+    mask_white = (S < white_s) & (V >= white_v)
+    mask_grey  = (S < grey_s) & (V >= grey_v_low) & (V < grey_v_high)
+
+    mask_color_eligible = (S >= color_s_min) & (V >= color_v_min)
+
+    mask_red = mask_color_eligible & ( ((H >= red_lo2) & (H < red_hi2)) | ((H >= red_lo1) & (H < red_hi1)) )
+    mask_orange = mask_color_eligible & (H >= orange_lo) & (H < orange_hi)
+    mask_yellow = mask_color_eligible & (H >= yellow_lo) & (H < yellow_hi)
+    mask_green  = mask_color_eligible & (H >= green_lo) & (H < green_hi)
+    mask_blue   = mask_color_eligible & (H >= blue_lo) & (H < blue_hi)
+    mask_purple = mask_color_eligible & (H >= purple_lo) & (H < purple_hi)
+
+    # Counts
+    c_black  = np.count_nonzero(mask_black)
+    c_white  = np.count_nonzero(mask_white)
+    c_grey   = np.count_nonzero(mask_grey)
+    c_red    = np.count_nonzero(mask_red)
+    c_orange = np.count_nonzero(mask_orange)
+    c_yellow = np.count_nonzero(mask_yellow)
+    c_green  = np.count_nonzero(mask_green)
+    c_blue   = np.count_nonzero(mask_blue)
+    c_purple = np.count_nonzero(mask_purple)
+
+    # Proportions
+    props = {
+        'avg_pixel_value': avg_val,
+        'proportion_red':    c_red    / total,
+        'proportion_orange': c_orange / total,
+        'proportion_yellow': c_yellow / total,
+        'proportion_green':  c_green  / total,
+        'proportion_blue':   c_blue   / total,
+        'proportion_purple': c_purple / total,
+        'proportion_black':  c_black  / total,
+        'proportion_grey':   c_grey   / total,
+        'proportion_white':  c_white  / total,
+    }
+    return props
+```
+
+```{python}
+df = pd.read_csv("image_catalog.csv")
+df
+```
+
+
+```{python}
+avg_values = []
+med_values = []
+
+for _, row in df.iterrows():
+    img_path = "images/" + row['path']
+    img = Image.open(img_path).convert("RGB")
+    arr = np.array(img)
+    avg_values.append(np.mean(arr))
+    med_values.append(np.median(arr))
+
+df_features = pd.DataFrame({
+    'avg_pixel_value': avg_values,
+    'med_pixel_value': med_values
+})
+```
+
+
+```{python}
+y = df["label"]
+X = df_features
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y)
+```
+
+
+```{python}
+#| warning: false
+model = LogisticRegressionCV(max_iter=10000)
+model.fit(X_train, y_train)
+```
+
+
+
+```{python}
+y_pred_lreg = model.predict(X_test)
+1 - accuracy_score(y_test, y_pred_lreg)
+```
+
+```{python}
+ConfusionMatrixDisplay.from_predictions(
+    y_test,
+    y_pred_lreg,
+    display_labels=model.classes_
+)
+```
+
+
+```{python}
+feature_rows = []
+
+for _, row in df.iterrows():
+    img_path = "images/" + row['path']
+    img = Image.open(img_path).convert("RGB")
+    features = compute_color_props(img)
+    feature_rows.append(features)
+
+
+df_features = pd.DataFrame(feature_rows, index=df.index)
+df_features
+```
+
+```{python}
+y = df["label"]
+X = df_features
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y)
+```
+
+
+```{python}
+#| warning: false
+model = LogisticRegressionCV(max_iter=10000)
+model.fit(X_train, y_train)
+```
+
+
+```{python}
+y_pred_lreg = model.predict(X_test)
+1 - accuracy_score(y_test, y_pred_lreg)
+```
+
+```{python}
+ConfusionMatrixDisplay.from_predictions(
+    y_test,
+    y_pred_lreg,
+    display_labels=model.classes_
+)
+```

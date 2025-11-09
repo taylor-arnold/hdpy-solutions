@@ -1,0 +1,187 @@
+```{python}
+#| include: false
+import pandas as pd
+import numpy as np
+from plotnine import *
+import matplotlib.pyplot as plt
+import torch
+import scipy
+import torch.nn as nn
+from torchvision import transforms
+from PIL import Image
+import torch
+from transformers import AutoProcessor, AutoImageProcessor, ViTModel, SiglipModel
+
+from sklearn.linear_model import LogisticRegressionCV
+from sklearn.metrics import accuracy_score, ConfusionMatrixDisplay
+from sklearn.model_selection import train_test_split
+
+
+import warnings
+warnings.filterwarnings('ignore')
+theme_set(theme_minimal())
+
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+class ViTEmbedder:
+    def __init__(self, model_name="google/vit-base-patch16-224", pooling="mean"):
+        self.pooling = pooling.lower()
+        self.device = torch.device(device) if device else torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        self.processor = AutoImageProcessor.from_pretrained(model_name, use_fast=True)
+        self.model = ViTModel.from_pretrained(model_name, add_pooling_layer=False).eval().to(self.device)
+    
+    @torch.inference_mode()
+    def __call__(self, image_path):
+        inputs = {k: v.to(self.device) for k, v in self.processor(images=Image.open(image_path).convert("RGB"), return_tensors="pt").items()}
+        hidden = self.model(**inputs).last_hidden_state
+        vec = torch.nn.functional.normalize(hidden[:, 0, :] if self.pooling == "cls" else hidden[:, 1:, :].mean(dim=1), p=2, dim=-1)
+        return vec.squeeze(0).cpu().numpy()
+
+class SigLIPEmbedder:
+    def __init__(self, model_name="google/siglip-base-patch16-256", device=None):
+        self.device = torch.device(device) if device else torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        self.processor = AutoProcessor.from_pretrained(model_name, use_fast=True)
+        self.model = SiglipModel.from_pretrained(model_name).eval().to(self.device)
+    
+    @torch.inference_mode()
+    def embed_image(self, image_path):
+        inputs = self.processor(images=Image.open(image_path).convert("RGB"), return_tensors="pt")
+        inputs = {k: v.to(self.device) for k, v in inputs.items()}
+        vec = torch.nn.functional.normalize(self.model.get_image_features(**inputs), p=2, dim=-1)
+        return vec.squeeze(0).cpu().numpy()
+
+    @torch.inference_mode()
+    def embed_text(self, text):
+        inputs = self.processor(text=text, return_tensors="pt", padding="max_length")
+        inputs = {k: v.to(self.device) for k, v in inputs.items()}
+        vec = torch.nn.functional.normalize(self.model.get_text_features(**inputs), p=2, dim=-1)
+        return vec.squeeze(0).cpu().numpy()
+
+    def score(self, v1, v2):
+        similarity = np.dot(v1, v2)
+        temperature = self.model.logit_scale.item()
+        bias = self.model.logit_bias.item()
+        logit = bias + similarity * np.exp(temperature)
+        return scipy.special.expit(logit)
+```
+
+
+```{python}
+df = pd.read_csv("image_catalog.csv")
+df
+```
+
+```{python}
+vit = ViTEmbedder()
+```
+
+```{python}
+X = []
+for p in sorted(df['path']):
+    X.append(vit("images/" + p))
+```
+
+```{python}
+y = df['label2']
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25)
+```
+
+```{python}
+model = LogisticRegressionCV(
+    penalty='l2',
+    max_iter=10000,
+    solver='liblinear',
+    multi_class='ovr'
+)
+_ = model.fit(X_train, y_train)
+```
+
+
+```{python}
+y_pred_lreg = model.predict(X_test)
+1 - accuracy_score(y_test, y_pred_lreg)
+```
+
+
+
+```{python}
+ConfusionMatrixDisplay.from_predictions(
+    y_test,
+    y_pred_lreg,
+    display_labels=model.classes_,
+    xticks_rotation="vertical"
+)
+```
+
+```{python}
+siglip = SigLIPEmbedder()
+```
+
+
+
+```{python}
+Z = []
+for p in df['path'].values:
+    Z.append(siglip.embed_image("images/" + p))
+
+Z = np.vstack(Z)
+```
+
+
+
+```{python}
+sim_score = []
+txt_vec = siglip.embed_text("plant")
+for idx, p in enumerate(df["path"]):
+    sim_score.append(siglip.score(Z[idx, :], txt_vec))
+
+df["sim_score"] = sim_score
+df.sort_values("sim_score")
+```
+
+
+
+```{python}
+(
+  ggplot(df, aes("sim_score", "label"))
+  + geom_point()
+)
+```
+
+```{python}
+labels = list(set(df['label2'].values))
+label_emb = []
+for idx, lab in enumerate(labels):
+    label_emb.append(siglip.embed_text(lab))
+
+label_emb = np.vstack(label_emb)
+```
+
+```{python}
+label_pred = []
+for idx, p in enumerate(df["path"]):
+    sim_score = []
+    for idy, q in enumerate(labels):
+        sim_score.append(
+          siglip.score(Z[idx, :], label_emb[idy, :])
+        )
+    sim_score = np.array(sim_score)
+    idz = np.argmax(sim_score)
+    label_pred += [labels[idz]]
+
+label_pred = np.array(label_pred)
+y = df['label2']
+```
+
+
+```{python}
+1 - accuracy_score(y, label_pred)
+```
+
+```{python}
+ConfusionMatrixDisplay.from_predictions(
+    y,
+    label_pred,
+    xticks_rotation="vertical"
+)
+```

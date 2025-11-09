@@ -246,7 +246,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>As always, we start by loading our modules and doing a bit of set up:</p>
-<div id="9b432728" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="64f2a888" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> <span class="op">*</span></span>
@@ -257,7 +257,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="food-dataset-data-manipulation" class="level2">
 <h2 class="anchored" data-anchor-id="food-dataset-data-manipulation">Food Dataset: Data Manipulation</h2>
 <p>To get started, we’ll read the food dataset once again into Python:</p>
-<div id="9a7f3dae" class="cell" data-execution_count="2">
+<div id="4b228681" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>food <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/food.csv"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>food</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -516,7 +516,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, with the new functions you’ve learned, create counts of the number of food items in each food group. Note: Don’t literally do this for each food group. There is a simplier way!</p>
-<div id="197ff3c2" class="cell" data-execution_count="3">
+<div id="d799ddce" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>food[<span class="st">'food_group'</span>].value_counts()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>food_group
@@ -530,7 +530,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Next, create a dataset called <code>food_group_cnt</code> that has two columns, one with the food group name and another with thee number of items in each food group. Make the dataset show up in the notebook after you have created it so that we can verify that it looks as expected.</p>
-<div id="a1ff5c17" class="cell" data-execution_count="4">
+<div id="9812e009" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>food_group_cnt <span class="op">=</span> food[<span class="st">'food_group'</span>].value_counts().reset_index()</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>food_group_cnt</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
@@ -583,7 +583,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>With your new dataset, use a col (short for column) geometry to show the food groups on the x-axis and the number of items in each food group on the y-axis.</p>
-<div id="fe1f6757" class="cell" data-execution_count="5">
+<div id="6be58468" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>   ggplot(food_group_cnt)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_col(aes(<span class="st">"food_group"</span>, <span class="st">"count"</span>))</span>
@@ -597,7 +597,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Let’s now use some of our new row selection logic. Create a new dataset called <code>food_dairy</code> consisting of only those items that are from the “dairy” food group. Print out the dataset in the notebook by putting the name as an extra line in the code.</p>
-<div id="d5c76f37" class="cell" data-execution_count="6">
+<div id="25a7b82a" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>food_dairy <span class="op">=</span> food.loc[food[<span class="st">'food_group'</span>] <span class="op">==</span> <span class="st">"dairy"</span>, :]</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>food_dairy</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
@@ -715,7 +715,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Next, using the <code>food</code> dataset build a scatter plot with total fat on the x-axis and the calories on the y-axis. Try to do this without looking at your notes!</p>
-<div id="6eb90627" class="cell" data-execution_count="7">
+<div id="55f32c52" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>   ggplot(food)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"total_fat"</span>, y<span class="op">=</span><span class="st">"calories"</span>))</span>
@@ -729,7 +729,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Finally, we will create a more complex plot with multiple layers. The first layer should have all of the food data as points with total fat on the x-axis and the calories on the y-axis. Make the color “#eeeeee” (it’s a very light grey). The second layer will have a scatterplot with just the dairy items in the color “olivedrab”. Finally, the third layer will have text labels for the dairy food items. Nudge the labels a bit so that we can easily see both the labels and the points for the dairy data.</p>
-<div id="680e8d79" class="cell" data-execution_count="8">
+<div id="0597d096" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>   ggplot(food)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"total_fat"</span>, y<span class="op">=</span><span class="st">"calories"</span>), color<span class="op">=</span><span class="st">"#eeeeee"</span>)</span>
@@ -749,7 +749,7 @@ Name: count, dtype: int64</code></pre>
 <section id="lists-a-core-python-collection" class="level2">
 <h2 class="anchored" data-anchor-id="lists-a-core-python-collection">Lists: A Core Python Collection</h2>
 <p>As a final step, let’s learn about a basic type of Python object called a list (we’ll see a few more basic types soon). A list is an ordered collection of items; the items can be of any type. To create a list, we use square brackets with the elements seperated by commas. Here is an example of a list of five numbers:</p>
-<div id="4d1a43af" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="9">
+<div id="4b4d12cc" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>obj <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">12</span>, <span class="dv">2</span>, <span class="dv">17</span>]</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>obj</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
@@ -757,7 +757,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>There are a lot of special methods we can use with lists, but for now our main reason for using lists will be to provide a list of strings giving one or more column names. For example, we can create a list like this:</p>
-<div id="f7437cbb" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="10">
+<div id="91d854b2" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>obj <span class="op">=</span> [<span class="st">"total_fat"</span>, <span class="st">"food_group"</span>, <span class="st">"sugar"</span>]</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>obj</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="10">
@@ -765,7 +765,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>We can use lists of column names to select a subset of columns from a DataFrame:</p>
-<div id="126ad343" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="11">
+<div id="82a19652" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>food.loc[:, [<span class="st">"total_fat"</span>, <span class="st">"food_group"</span>, <span class="st">"sugar"</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="11">
 <div>
@@ -855,7 +855,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>The other way that we can use lists is in combination with the method, which checks if a value is equal to at least one element of a list. This allows us, for example, to easily get all food items from two groups:</p>
-<div id="c3d7bfbf" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="12">
+<div id="66a48a18" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>food.loc[food[<span class="st">'food_group'</span>].isin([<span class="st">"dairy"</span>, <span class="st">"meat"</span>]), :]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="12">
 <div>
