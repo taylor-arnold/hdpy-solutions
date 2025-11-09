@@ -1,18 +1,302 @@
+Today we will start by loading all of the modules that we will need for our
+analysis. These should all be available by default in Colab and therefore 
+should not need any extra installation.
+
 ```{python}
 #| include: false
 import pandas as pd
 import numpy as np
 from plotnine import *
 from PIL import Image
+import matplotlib.pyplot as plt
 
-from sklearn.linear_model import ElasticNetCV
+from sklearn.linear_model import ElasticNetCV, LogisticRegressionCV
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_squared_error
-from sklearn.linear_model import LogisticRegressionCV
-from sklearn.metrics import accuracy_score, ConfusionMatrixDisplay
+from sklearn.metrics import mean_squared_error, accuracy_score, ConfusionMatrixDisplay
+
+ubase = "https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"
+theme_set(theme_minimal())
 ```
 
+## 1. Task 1: Keylogs, Predict Duration
+
+Before we get to images, let's see an example of predictive models for the 
+keylogs dataset. We will investigate two different tasks. To start, load all
+of the keylogging data into Python:
+
 ```{python}
+#| tags: [noclear]
+klog = pd.read_csv(ubase + "data/keylog_class.csv.bz2")
+klog
+```
+
+As we did last time, we need to conver this dataset into a new form that has each letter
+typed as a unit of observation.
+
+```{python}
+#| tags: [noclear]
+letters = (
+    klog
+    .query('type == "down" or type == "up"')
+    .sort_values(["id", "time", "key_code"])
+    .assign(
+        time_up = lambda d: d.groupby("key_code")["time"].shift(-1),
+    )
+    .query('type == "down"')
+    .dropna()
+    .drop(columns=["type", "alt_key", "ctrl_key", "is_repeat"])
+    .assign(
+        duration = lambda d: d["time_up"] - d["time"]
+    )
+    .assign(
+        gap = lambda d: d.groupby("id")["time"].shift(-1) - d["time"]
+    ).assign(
+        gap_last = lambda d: d.groupby("id")["gap"].shift(1)
+    )
+    .query("key.str.len() == 1", engine="python")
+    .query("0 < duration < 1000")
+    .query("0 < gap < 1000")
+    .dropna()
+)
+letters
+```
+
+Now, lets try to predict how long someone will hold down a key based on the
+gap between the following and the next key:
+
+```{python}
+#| tags: [noclear]
+X = letters[["gap", "gap_last"]]
+y = letters["duration"]
+```
+
+Now, fit the model:
+
+```{python}
+#| tags: [noclear]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25)
+
+model = ElasticNetCV()
+model.fit(X_train, y_train)
+```
+
+And then see how well it does in the prediction task:
+
+```{python}
+#| tags: [noclear]
+y_pred_enet = model.predict(X_test)
+mean_squared_error(y_test, y_pred_enet)
+```
+
+Notice that it is hard to grasp whether this is a good or a bad value.
+Maybe a plot would help:
+
+```{python}
+#| tags: [noclear]
+letters["pred"] = model.predict(X)
+(
+    ggplot(letters, aes("duration", "pred"))
+    + geom_point()
+    + geom_abline()
+)
+```
+
+Would you say that we are able to predict the duration well?
+
+We can extend this code to the case where we want to predict which
+task is being performed based on the duration and the two gaps. Here
+is the code:
+
+```{python}
+#| tags: [noclear]
+X = letters[["duration", "gap_last", "gap"]]
+y = letters["task"]
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25)
+model = LogisticRegressionCV()
+model.fit(X_train, y_train)
+
+y_pred_lreg = model.predict(X_test)
+1 - accuracy_score(y_test, y_pred_lreg)
+```
+
+Is this a good rate? Let's confirm with a confusion matrix:
+
+```{python}
+#| tags: [noclear]
+ConfusionMatrixDisplay.from_predictions(
+    y_test,
+    y_pred_lreg,
+    display_labels=model.classes_
+)
+```
+
+You will likely see that we can do a little bit better than random guessing, but
+not by much.
+
+If you are curious, here are the parameters that the model selected for the coefficents
+of the three variables.
+
+```{python}
+#| tags: [noclear]
+model.coef_
+```
+
+Notice that because of the different scales, it is hard to figure out which one is the
+best predictor.
+
+## 2. Class Image Dataset
+
+Next, let's work with the class image dataset. To start, we need to donwload the dataset
+and unzip all of the images. We can do that with the following line of code:
+
+```{python}
+#| eval: false
+! wget humanitiesdata.org/images.zip
+! unzip images.zip -d
+```
+
+Next, read the image metadata.
+
+```{python}
+#| tags: [noclear]
+df = pd.read_csv(ubase + "data/image_catalog.csv")
+df
+```
+
+It will be useful to actually look at some of the images. Run the following code to
+have a function that allows us to visualize a set of up to 12 images.
+
+```{python}
+#| tags: [noclear]
+def show_images(paths, labels):
+    paths = paths.values; labels = labels.values
+    n = min(12, len(paths), len(labels))
+    fig, axes = plt.subplots(3, 4, figsize=(12, 9))
+    axes = axes.flatten()
+    for ax in axes: ax.axis('off')
+    for i in range(n):
+        axes[i].imshow(Image.open("images/" + paths[i]))
+        axes[i].set_title(labels[i])
+        axes[i].axis('off')
+    plt.tight_layout()
+    plt.show()
+```
+
+Here is an example of how to look at twelve random images. Run it a bunch of times
+to get a sence for what the data looks like.
+
+```{python}
+#| tags: [noclear]
+temp = df.sample(n=12)
+show_images(temp["path"], temp["label"])
+```
+
+Next, we want to build a predictive model that use the images themselves to predict
+the *type* of image. That is, which of the six sets what the image uploaded in to.
+But, we can't (easily) but the full iamges into a linear model. We need, instead, to
+create numeric summarisations of the images. An easy way to do this is to compute the
+average and median brightness of the images. Here is the code that cycles through all
+of the images and then creates a new dataset with these columns, which we could then
+use for prediction.
+
+```{python}
+#| tags: [noclear]
+avg_values = []
+med_values = []
+
+for _, row in df.iterrows():
+    img_path = "images/" + row['path']
+    img = Image.open(img_path).convert("RGB")
+    arr = np.array(img)
+    avg_values.append(np.mean(arr))
+    med_values.append(np.median(arr))
+
+df_features = pd.DataFrame({
+    'avg_pixel_value': avg_values,
+    'med_pixel_value': med_values,
+    'path': df['path'],
+    'label': df['label']
+})
+df_features
+```
+
+Before we jump to doing prediction, use the code below to see the darkest
+images in the collection. Modify the code to also see the brightest.
+
+```{python}
+#| tags: [noclear]
+temp = df_features.sort_values("med_pixel_value", ascending=False)
+show_images(temp["path"], temp["label"])
+```
+
+Now, let's fit a model on these new columns that we created:
+
+```{python}
+#| tags: [noclear]
+#| warning: false
+y = df["label"]
+X = df_features[["avg_pixel_value", "med_pixel_value"]]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y)
+
+model = LogisticRegressionCV(max_iter=10000)
+model.fit(X_train, y_train)
+```
+
+Once the model is fit, we can see it's accuracy:
+
+```{python}
+#| tags: [noclear]
+y_pred_lreg = model.predict(X_test)
+1 - accuracy_score(y_test, y_pred_lreg)
+```
+
+It is not perfect by any means, but it is better than random guessing. Here is
+the confusion matrix:
+
+```{python}
+#| tags: [noclear]
+ConfusionMatrixDisplay.from_predictions(
+    y_test,
+    y_pred_lreg,
+    display_labels=model.classes_
+)
+```
+
+What categories is it best and worst at predicting?
+
+We can construct a dataset that has the predicted probabilities of all six
+categories:
+
+```{python}
+#| tags: [noclear]
+pred = pd.DataFrame(model.predict_proba(X))
+pred.columns = model.classes_
+pred['path'] = df_features['path'] 
+pred['label'] = df_features['label'] 
+pred
+```
+
+One thing we can do with this data is to try to understand how the model works
+by looking at the images with the highest probability of being each class. Here
+are the most "classroomy" images:
+
+```{python}
+#| tags: [noclear]
+temp = pred.sort_values("classroom", ascending=False)
+show_images(temp["path"], temp["classroom"])
+```
+
+Look at plant and food as well. Can you get any sense of what the predictor is using
+for the categories?
+
+## 3. Images with Color Histograms
+
+We will finish by generating some more complex numeric features from the images. Here
+is a function that computes the percentage of different colors in the image:
+
+```{python}
+#| tags: [noclear]
 def compute_color_props(img: Image.Image):
     """
     Returns a dict with:
@@ -107,60 +391,10 @@ def compute_color_props(img: Image.Image):
     return props
 ```
 
-```{python}
-df = pd.read_csv("image_catalog.csv")
-df
-```
-
+We will apply it here, similarly to what we did before:
 
 ```{python}
-avg_values = []
-med_values = []
-
-for _, row in df.iterrows():
-    img_path = "images/" + row['path']
-    img = Image.open(img_path).convert("RGB")
-    arr = np.array(img)
-    avg_values.append(np.mean(arr))
-    med_values.append(np.median(arr))
-
-df_features = pd.DataFrame({
-    'avg_pixel_value': avg_values,
-    'med_pixel_value': med_values
-})
-```
-
-
-```{python}
-y = df["label"]
-X = df_features
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y)
-```
-
-
-```{python}
-#| warning: false
-model = LogisticRegressionCV(max_iter=10000)
-model.fit(X_train, y_train)
-```
-
-
-
-```{python}
-y_pred_lreg = model.predict(X_test)
-1 - accuracy_score(y_test, y_pred_lreg)
-```
-
-```{python}
-ConfusionMatrixDisplay.from_predictions(
-    y_test,
-    y_pred_lreg,
-    display_labels=model.classes_
-)
-```
-
-
-```{python}
+#| tags: [noclear]
 feature_rows = []
 
 for _, row in df.iterrows():
@@ -171,32 +405,75 @@ for _, row in df.iterrows():
 
 
 df_features = pd.DataFrame(feature_rows, index=df.index)
+df_features['path'] = df['path']
+df_features['label'] = df['label']
 df_features
 ```
 
+Go through the colors and see what the most red, orange, etc. images are in the
+corpus.
+
 ```{python}
-y = df["label"]
-X = df_features
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y)
+#| tags: [noclear]
+temp = df_features.sort_values("proportion_red", ascending=False)
+show_images(temp["path"], temp["label"])
 ```
 
+Now, let's use these to build a model:
 
 ```{python}
+#| tags: [noclear]
 #| warning: false
+y = df["label"]
+X = df_features.iloc[:,:10]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y)
+
 model = LogisticRegressionCV(max_iter=10000)
 model.fit(X_train, y_train)
-```
 
-
-```{python}
 y_pred_lreg = model.predict(X_test)
 1 - accuracy_score(y_test, y_pred_lreg)
 ```
 
+It still is far from perfect, but it does get a little bit better. The error rate 
+is actually less convincing than looking at the confusion matrix:
+
 ```{python}
+#| tags: [noclear]
 ConfusionMatrixDisplay.from_predictions(
     y_test,
     y_pred_lreg,
     display_labels=model.classes_
 )
 ```
+
+Let's re-build the prediction matrix:
+
+```{python}
+#| tags: [noclear]
+pred = pd.DataFrame(model.predict_proba(X))
+pred.columns = model.classes_
+pred['path'] = df_features['path'] 
+pred['label'] = df_features['label'] 
+pred['pred'] = model.predict(X) 
+pred
+```
+
+Now, lets the task we did last time. What are the most "planty" images?
+What is the way the model is trying to identify Roux?
+
+```{python}
+#| tags: [noclear]
+temp = pred.sort_values("plant", ascending=False)
+show_images(temp["path"], temp["plant"])
+```
+
+Finally, it can be useful to look at the highest scores that are *wrong*.
+Take a look at the wrong plant predictions:
+
+```{python}
+temp = pred.query("label != pred").sort_values("plant", ascending=False)
+show_images(temp["path"], temp["plant"])
+```
+
+What's going on here?
