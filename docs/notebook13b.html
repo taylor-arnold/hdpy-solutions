@@ -233,6 +233,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook13c.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook14a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook14a.qmd</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook16a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook16a.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -246,11 +258,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>We will use the pingouin module again today. Because Google Colab restarts a fresh session each time we use it, we need to re-load the module just as we did last time.</p>
-<div id="ab2d3f5b" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="06ee095b" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span> pip install pingouin</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Then, we can install pingouin as well as all of the other modules that we need for today.</p>
-<div id="50e9dded" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div id="a759b093" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pingouin <span class="im">as</span> pg</span>
@@ -262,7 +274,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="part-1-letters" class="level2">
 <h2 class="anchored" data-anchor-id="part-1-letters">Part 1: Letters</h2>
 <p>We will start by reading in my keylog dataset from the recipe task, where I describe how to make Masoor Dal (red lentils).</p>
-<div id="00a389e8" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div id="ab619eef" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>klog <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/keylogs-1761485168920.csv"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>klog</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -449,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>This dataset is complex, partially because it is not in the ideal unit of observation that we need for our analysis. Here is the code to convert it from an event-based format to a format that gives one row for each key that I hit. Take a few moments to understand what the data looks like after the conversion. Note: You’ll see that here and below I am using yet another (the final) function for creating a new column called <code>assign</code>. You are not responsible for it this semester, but it’s good to be used to seeing it as it is the most flexible.</p>
-<div id="ad86ea5c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
+<div id="3a42441b" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>letters <span class="op">=</span> (</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    klog</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">'type == "down" or type == "up"'</span>)</span>
@@ -626,7 +638,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>In the code block below, run a two-sample T-test to see whether the Space key takes a different average duration to type than other keys. What do you expect would be longer: a space or another random key?</p>
-<div id="d2a84a4d" class="cell" data-execution_count="5">
+<div id="6fbed5f9" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    letters.loc[letters[<span class="st">"key_code"</span>] <span class="op">!=</span> <span class="st">"Space"</span>, <span class="st">"duration"</span>],</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    letters.loc[letters[<span class="st">"key_code"</span>] <span class="op">==</span> <span class="st">"Space"</span>, <span class="st">"duration"</span>]</span>
@@ -668,7 +680,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Next, we want to run an ANOVA to test the speed of all the keys. Doing this will the whole dataset will not work because some of the keys are too rare (occuring only once or twice). To fix these, we will build a table of the number of times each key is hit and only include keys that are hit at least ten times:</p>
-<div id="4ad7e149" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="6">
+<div id="db897227" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>key_counts <span class="op">=</span> (</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    letters</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"key_code"</span>)</span>
@@ -805,7 +817,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And then, create a subset of the letters dataset with only those letters that occur in our table of at least 10 key strokes:</p>
-<div id="838e0c7c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="7">
+<div id="1b21b069" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>letters_subset <span class="op">=</span> letters[letters[<span class="st">"key_code"</span>].isin(key_counts[<span class="st">"key_code"</span>])]</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>letters_subset</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
@@ -968,7 +980,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, use the ANOVA function to test whether there is a relationship between key code and duration. Note: We should already know this because we saw a relationship between the space and the duration, but it’s still a good exercise.</p>
-<div id="c29e6375" class="cell" data-execution_count="8">
+<div id="29f00191" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>pg.anova(dv<span class="op">=</span><span class="st">'duration'</span>, between<span class="op">=</span><span class="st">'key_code'</span>, data<span class="op">=</span>letters_subset, detailed<span class="op">=</span><span class="va">True</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <div>
@@ -1015,7 +1027,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Next, run pairwise T-tests corresponding to the ANOVA. Do you see other examples of keys that are particularly fast or slow?</p>
-<div id="582f36c3" class="cell" data-execution_count="9">
+<div id="a55e7397" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>pg.pairwise_tests(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  data<span class="op">=</span>letters_subset,</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  dv<span class="op">=</span><span class="st">'duration'</span>,</span>
@@ -1279,7 +1291,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, let’s visualize this effect. Create a dataset called <code>key_code_avg</code> that groups the <code>letters_subset</code> data by key code and computes the average duration of the duration of typing the key.</p>
-<div id="8f0a4c89" class="cell" data-execution_count="10">
+<div id="8b28ad56" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>key_code_avg <span class="op">=</span> (</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    letters_subset</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"key_code"</span>)</span>
@@ -1414,7 +1426,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And below, use <code>key_code_avg</code> to plot a scatter plot with average duration on the x-axis and the key code name on the y-axis. Use the <code>reorder()</code> function to order the key codes by the average duration.</p>
-<div id="28723cf0" class="cell" data-execution_count="11">
+<div id="3353676b" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    ggplot(key_code_avg, aes(<span class="st">"duration_mean"</span>, <span class="st">"reorder(key_code, duration_mean)"</span>))</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_point()</span>
@@ -1431,7 +1443,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="part-2-words" class="level2">
 <h2 class="anchored" data-anchor-id="part-2-words">Part 2: Words</h2>
 <p>Next, we will create another form of the dataset. This time, the unit of analysis is a word. While you may not understand all the details of the code (text processing gets a bit messy), you should be able to understand what it is doing.</p>
-<div id="52b3cc8f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="12">
+<div id="8fb718d6" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>words <span class="op">=</span> (</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    letters</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    .assign(</span>
@@ -1576,7 +1588,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Run a two-sample T-test to test whether duration before is different based on whether the word ends with punctuation.</p>
-<div id="a81868e5" class="cell" data-execution_count="13">
+<div id="92a6c84d" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    words.loc[words[<span class="st">"ends_with_punct"</span>] <span class="op">==</span> <span class="dv">1</span>, <span class="st">"duration_before"</span>],</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    words.loc[words[<span class="st">"ends_with_punct"</span>] <span class="op">==</span> <span class="dv">0</span>, <span class="st">"duration_before"</span>]</span>
@@ -1618,7 +1630,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And then, run the same test but with duration after.</p>
-<div id="10a0b961" class="cell" data-execution_count="14">
+<div id="fa293adb" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    words.loc[words[<span class="st">"ends_with_punct"</span>] <span class="op">==</span> <span class="dv">1</span>, <span class="st">"duration_after"</span>],</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    words.loc[words[<span class="st">"ends_with_punct"</span>] <span class="op">==</span> <span class="dv">0</span>, <span class="st">"duration_after"</span>]</span>
@@ -1664,7 +1676,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="part-3-combining-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="part-3-combining-the-data">Part 3: Combining the data</h2>
 <p>Next, let’s load my dataset from the copy task (note: I copied a different text than you did).</p>
-<div id="bad41dec" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="15">
+<div id="58e95f8f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>klog_copy <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/keylogs-1761485460526.csv"</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>klog_copy</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="14">
@@ -1851,7 +1863,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Using the same code as before, we will create a letters dataset:</p>
-<div id="7f8bfb86" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="16">
+<div id="9564a29d" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>letters_copy <span class="op">=</span> (</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    klog_copy</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">'type == "down" or type == "up"'</span>)</span>
@@ -2028,7 +2040,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Use a two-sample T-test to test whether there is a difference in the key duration between the two datasets.</p>
-<div id="74cd0792" class="cell" data-execution_count="17">
+<div id="971bb4a9" class="cell" data-execution_count="17">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    letters[<span class="st">"duration"</span>],</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    letters_copy[<span class="st">"duration"</span>]</span>

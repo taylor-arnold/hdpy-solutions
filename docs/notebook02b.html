@@ -233,6 +233,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook13c.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook14a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook14a.qmd</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook16a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook16a.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -246,7 +258,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>As always, we start by loading our modules and doing a bit of set up:</p>
-<div id="d13c1a59" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="11678f04" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> <span class="op">*</span></span>
@@ -257,7 +269,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="hans-roslin-dataset" class="level2">
 <h2 class="anchored" data-anchor-id="hans-roslin-dataset">Hans Roslin Dataset</h2>
 <p>Next, let’s read in a version of the dataset from Hans Roslin’s presentation:</p>
-<div id="74cb3955" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div id="079f4db4" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>hans <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/hans_roslin.csv"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>hans</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -396,7 +408,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>The dataset contains all of the 200 years from his presentation, but we will only visualize a single year. To do that, we will create a version of the dataset taking only those rows where year is equal to 2007. We are going to learn more about how to do this next week, but for now just look at and run the code here:</p>
-<div id="acef4c16" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div id="64e92479" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>hans_sml <span class="op">=</span> hans.loc[hans[<span class="st">'year'</span>] <span class="op">==</span> <span class="dv">2007</span>, :]</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>hans_sml</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -535,7 +547,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, create a simple scatterplot with just the life-expectance and GDP of each country. Note: Try to do this without copy-pasting the code. It’s good to be able to do this simple plot yourself directly.</p>
-<div id="602c6c25" class="cell" data-execution_count="4">
+<div id="6a28ef72" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>   ggplot(hans_sml)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"life_exp"</span>, y<span class="op">=</span><span class="st">"gdp"</span>))</span>
@@ -549,7 +561,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Next, take the plot from above and change the points so that they are pink and five times as big as the default.</p>
-<div id="1184ba2e" class="cell" data-execution_count="5">
+<div id="19d81435" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>   ggplot(hans_sml)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"gdp"</span>, y<span class="op">=</span><span class="st">"life_exp"</span>), color<span class="op">=</span><span class="st">"pink"</span>, size<span class="op">=</span><span class="dv">5</span>)</span>
@@ -563,7 +575,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>There is another optional aesthetic called <code>alpha</code>. We can set it to any value between 0 and 1. Below, modify your previous plot by adding an alpha value. Try different numbers to see what it does.</p>
-<div id="af44bf2b" class="cell" data-execution_count="6">
+<div id="9073a955" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>   ggplot(hans_sml)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"gdp"</span>, y<span class="op">=</span><span class="st">"life_exp"</span>), color<span class="op">=</span><span class="st">"pink"</span>, size<span class="op">=</span><span class="dv">5</span>, alpha<span class="op">=</span><span class="fl">0.2</span>)</span>
@@ -577,7 +589,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Add a scale to the plot below to make the x-axis look more like Han’s Roslins. If you’re not sure what scale to use (it’s not one in the notes for class!), start by typing <code>scale_</code> and seeing the options. Ask for help if you need it!</p>
-<div id="cc97084c" class="cell" data-execution_count="7">
+<div id="5ea4cd8d" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>   ggplot(hans_sml)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"gdp"</span>, y<span class="op">=</span><span class="st">"life_exp"</span>), color<span class="op">=</span><span class="st">"pink"</span>, size<span class="op">=</span><span class="dv">5</span>, alpha<span class="op">=</span><span class="fl">0.2</span>)</span>
@@ -592,7 +604,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Modify the plot again to set the size and continent to the values from Han’s Roslin’s presentation. The scales won’t be right, but that’s okay for now. Keep a smaller alpha value to make the plot easier to read.</p>
-<div id="f427a24f" class="cell" data-execution_count="8">
+<div id="198f6824" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>   ggplot(hans_sml)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"gdp"</span>, y<span class="op">=</span><span class="st">"life_exp"</span>, size<span class="op">=</span><span class="st">"pop"</span>, color<span class="op">=</span><span class="st">"continent"</span>), alpha<span class="op">=</span><span class="fl">0.2</span>)</span>
@@ -608,7 +620,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Next, add the scale <code>scale_size_area</code> to the plot from above. Take careful note of how it changes the output. It should be subtle but easier to read now.</p>
-<div id="7950a311" class="cell" data-execution_count="9">
+<div id="37929e56" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>   ggplot(hans_sml)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"gdp"</span>, y<span class="op">=</span><span class="st">"life_exp"</span>, size<span class="op">=</span><span class="st">"pop"</span>, color<span class="op">=</span><span class="st">"continent"</span>), alpha<span class="op">=</span><span class="fl">0.2</span>)</span>
@@ -624,7 +636,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Next, change the default colors to the color-blind friendly scale from the notes.</p>
-<div id="cc325fa2" class="cell" data-execution_count="10">
+<div id="b4741d0e" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>   ggplot(hans_sml)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"gdp"</span>, y<span class="op">=</span><span class="st">"life_exp"</span>, size<span class="op">=</span><span class="st">"pop"</span>, color<span class="op">=</span><span class="st">"continent"</span>), alpha<span class="op">=</span><span class="fl">0.2</span>)</span>
@@ -641,7 +653,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, add the scale <code>scale_y_continuous</code> to the plot. What happens? Hint: It’s probably nothing.</p>
-<div id="81c00e44" class="cell" data-execution_count="11">
+<div id="d9a22876" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>   ggplot(hans_sml)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"gdp"</span>, y<span class="op">=</span><span class="st">"life_exp"</span>, size<span class="op">=</span><span class="st">"pop"</span>, color<span class="op">=</span><span class="st">"continent"</span>), alpha<span class="op">=</span><span class="fl">0.2</span>)</span>
@@ -659,7 +671,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Modify your previous code to add two parameters to the scale: <code>breaks=[25, 50, 75]</code> and <code>limits=[25,80]</code>. If you are unclear on what these do, change the values and take note of what happens.</p>
-<div id="d48ad2b9" class="cell" data-execution_count="12">
+<div id="c6bb52fe" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>   ggplot(hans_sml)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">+</span> geom_point(aes(x<span class="op">=</span><span class="st">"gdp"</span>, y<span class="op">=</span><span class="st">"life_exp"</span>, size<span class="op">=</span><span class="st">"pop"</span>, color<span class="op">=</span><span class="st">"continent"</span>), alpha<span class="op">=</span><span class="fl">0.2</span>)</span>

@@ -118,9 +118,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">
-      Humanities Data in Python: Notebooks
-      </li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./notebook14a.html">notebook14a.qmd</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -235,6 +233,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook13c.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook14a.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">notebook14a.qmd</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebook16a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">notebook16a.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -247,103 +257,246 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<div id="59daad52" class="cell" data-execution_count="2">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_color_props(img: Image.Image):</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns a dict with:</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">      - avg_pixel_value</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">      - proportion_* for red, orange, yellow, green, blue, purple, black, grey, white</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">    Uses HSV with simple, reasonable cutoffs.</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Average pixel (over RGB channels)</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    arr <span class="op">=</span> np.array(img.convert(<span class="st">"RGB"</span>))</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    avg_val <span class="op">=</span> arr.mean()</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Convert to HSV (Pillow HSV ranges: H in [0,255] ~ [0,360), S,V in [0,255])</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    hsv <span class="op">=</span> np.array(img.convert(<span class="st">"HSV"</span>)).astype(np.float32)</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    H <span class="op">=</span> hsv[..., <span class="dv">0</span>] <span class="op">*</span> (<span class="fl">360.0</span> <span class="op">/</span> <span class="fl">255.0</span>)</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> hsv[..., <span class="dv">1</span>] <span class="op">/</span> <span class="fl">255.0</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    V <span class="op">=</span> hsv[..., <span class="dv">2</span>] <span class="op">/</span> <span class="fl">255.0</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> H.size</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> total <span class="op">==</span> <span class="dv">0</span>:</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="co"># fallback to zeros if something odd happens</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        zeroes <span class="op">=</span> {</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>            <span class="st">'avg_pixel_value'</span>: avg_val,</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>            <span class="st">'proportion_red'</span>: <span class="fl">0.0</span>, <span class="st">'proportion_orange'</span>: <span class="fl">0.0</span>, <span class="st">'proportion_yellow'</span>: <span class="fl">0.0</span>,</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>            <span class="st">'proportion_green'</span>: <span class="fl">0.0</span>, <span class="st">'proportion_blue'</span>: <span class="fl">0.0</span>, <span class="st">'proportion_purple'</span>: <span class="fl">0.0</span>,</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>            <span class="st">'proportion_black'</span>: <span class="fl">0.0</span>, <span class="st">'proportion_grey'</span>: <span class="fl">0.0</span>, <span class="st">'proportion_white'</span>: <span class="fl">0.0</span>,</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        }</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> zeroes</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="co"># --- Cutoffs (tweak if needed) ---</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Neutral tones:</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="co">#   black: very low value</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="co">#   white: very low saturation and very high value</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="co">#   grey:  low saturation, mid value</span></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    black_v <span class="op">=</span> <span class="fl">0.20</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    white_s <span class="op">=</span> <span class="fl">0.10</span></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    white_v <span class="op">=</span> <span class="fl">0.90</span></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    grey_s  <span class="op">=</span> <span class="fl">0.10</span></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    grey_v_low, grey_v_high <span class="op">=</span> <span class="fl">0.20</span>, <span class="fl">0.90</span></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    <span class="co"># For "colorful" pixels, require at least this S and V</span></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    color_s_min <span class="op">=</span> <span class="fl">0.20</span></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    color_v_min <span class="op">=</span> <span class="fl">0.20</span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Hue bands (degrees) for colors:</span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    <span class="co"># red wraps around 0°</span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    red_lo2, red_hi2 <span class="op">=</span> <span class="fl">345.0</span>, <span class="fl">360.0</span></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    red_lo1, red_hi1 <span class="op">=</span> <span class="fl">0.0</span>, <span class="fl">15.0</span></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    orange_lo, orange_hi <span class="op">=</span> <span class="fl">15.0</span>, <span class="fl">45.0</span></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    yellow_lo, yellow_hi <span class="op">=</span> <span class="fl">45.0</span>, <span class="fl">70.0</span></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    green_lo, green_hi <span class="op">=</span> <span class="fl">70.0</span>, <span class="fl">170.0</span></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    blue_lo,  blue_hi  <span class="op">=</span> <span class="fl">170.0</span>, <span class="fl">255.0</span></span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    purple_lo, purple_hi <span class="op">=</span> <span class="fl">255.0</span>, <span class="fl">345.0</span></span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    <span class="co"># --- Masks ---</span></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    mask_black <span class="op">=</span> V <span class="op">&lt;</span> black_v</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    mask_white <span class="op">=</span> (S <span class="op">&lt;</span> white_s) <span class="op">&amp;</span> (V <span class="op">&gt;=</span> white_v)</span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    mask_grey  <span class="op">=</span> (S <span class="op">&lt;</span> grey_s) <span class="op">&amp;</span> (V <span class="op">&gt;=</span> grey_v_low) <span class="op">&amp;</span> (V <span class="op">&lt;</span> grey_v_high)</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    mask_color_eligible <span class="op">=</span> (S <span class="op">&gt;=</span> color_s_min) <span class="op">&amp;</span> (V <span class="op">&gt;=</span> color_v_min)</span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>    mask_red <span class="op">=</span> mask_color_eligible <span class="op">&amp;</span> ( ((H <span class="op">&gt;=</span> red_lo2) <span class="op">&amp;</span> (H <span class="op">&lt;</span> red_hi2)) <span class="op">|</span> ((H <span class="op">&gt;=</span> red_lo1) <span class="op">&amp;</span> (H <span class="op">&lt;</span> red_hi1)) )</span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>    mask_orange <span class="op">=</span> mask_color_eligible <span class="op">&amp;</span> (H <span class="op">&gt;=</span> orange_lo) <span class="op">&amp;</span> (H <span class="op">&lt;</span> orange_hi)</span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>    mask_yellow <span class="op">=</span> mask_color_eligible <span class="op">&amp;</span> (H <span class="op">&gt;=</span> yellow_lo) <span class="op">&amp;</span> (H <span class="op">&lt;</span> yellow_hi)</span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>    mask_green  <span class="op">=</span> mask_color_eligible <span class="op">&amp;</span> (H <span class="op">&gt;=</span> green_lo) <span class="op">&amp;</span> (H <span class="op">&lt;</span> green_hi)</span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>    mask_blue   <span class="op">=</span> mask_color_eligible <span class="op">&amp;</span> (H <span class="op">&gt;=</span> blue_lo) <span class="op">&amp;</span> (H <span class="op">&lt;</span> blue_hi)</span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>    mask_purple <span class="op">=</span> mask_color_eligible <span class="op">&amp;</span> (H <span class="op">&gt;=</span> purple_lo) <span class="op">&amp;</span> (H <span class="op">&lt;</span> purple_hi)</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Counts</span></span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>    c_black  <span class="op">=</span> np.count_nonzero(mask_black)</span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>    c_white  <span class="op">=</span> np.count_nonzero(mask_white)</span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>    c_grey   <span class="op">=</span> np.count_nonzero(mask_grey)</span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>    c_red    <span class="op">=</span> np.count_nonzero(mask_red)</span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>    c_orange <span class="op">=</span> np.count_nonzero(mask_orange)</span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>    c_yellow <span class="op">=</span> np.count_nonzero(mask_yellow)</span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>    c_green  <span class="op">=</span> np.count_nonzero(mask_green)</span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>    c_blue   <span class="op">=</span> np.count_nonzero(mask_blue)</span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>    c_purple <span class="op">=</span> np.count_nonzero(mask_purple)</span>
-<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Proportions</span></span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>    props <span class="op">=</span> {</span>
-<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>        <span class="st">'avg_pixel_value'</span>: avg_val,</span>
-<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_red'</span>:    c_red    <span class="op">/</span> total,</span>
-<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_orange'</span>: c_orange <span class="op">/</span> total,</span>
-<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_yellow'</span>: c_yellow <span class="op">/</span> total,</span>
-<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_green'</span>:  c_green  <span class="op">/</span> total,</span>
-<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_blue'</span>:   c_blue   <span class="op">/</span> total,</span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_purple'</span>: c_purple <span class="op">/</span> total,</span>
-<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_black'</span>:  c_black  <span class="op">/</span> total,</span>
-<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_grey'</span>:   c_grey   <span class="op">/</span> total,</span>
-<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_white'</span>:  c_white  <span class="op">/</span> total,</span>
-<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> props</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Today we will start by loading all of the modules that we will need for our analysis. These should all be available by default in Colab and therefore should not need any extra installation.</p>
+<section id="task-1-keylogs-predict-duration" class="level2">
+<h2 class="anchored" data-anchor-id="task-1-keylogs-predict-duration">1. Task 1: Keylogs, Predict Duration</h2>
+<p>Before we get to images, let’s see an example of predictive models for the keylogs dataset. We will investigate two different tasks. To start, load all of the keylogging data into Python:</p>
+<div id="7ea1e559" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>klog <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/keylog_class.csv.bz2"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>klog</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">id</th>
+<th data-quarto-table-cell-role="th">task</th>
+<th data-quarto-table-cell-role="th">time</th>
+<th data-quarto-table-cell-role="th">type</th>
+<th data-quarto-table-cell-role="th">key</th>
+<th data-quarto-table-cell-role="th">key_code</th>
+<th data-quarto-table-cell-role="th">alt_key</th>
+<th data-quarto-table-cell-role="th">ctrl_key</th>
+<th data-quarto-table-cell-role="th">meta_key</th>
+<th data-quarto-table-cell-role="th">shift_key</th>
+<th data-quarto-table-cell-role="th">is_repeat</th>
+<th data-quarto-table-cell-role="th">range_start</th>
+<th data-quarto-table-cell-role="th">range_end</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>1</td>
+<td>copy</td>
+<td>308.7</td>
+<td>mouse</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>971</td>
+<td>248</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>1</td>
+<td>copy</td>
+<td>867.8</td>
+<td>mouse</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>503</td>
+<td>282</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>1</td>
+<td>copy</td>
+<td>22122.3</td>
+<td>mouse</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>526</td>
+<td>186</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>1</td>
+<td>copy</td>
+<td>22376.4</td>
+<td>mouse</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>520</td>
+<td>274</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>1</td>
+<td>copy</td>
+<td>22640.5</td>
+<td>mouse</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>531</td>
+<td>304</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">110095</td>
+<td>48</td>
+<td>write</td>
+<td>287255.3</td>
+<td>mouse</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>597</td>
+<td>595</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">110096</td>
+<td>48</td>
+<td>write</td>
+<td>287546.7</td>
+<td>mouse</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>580</td>
+<td>610</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">110097</td>
+<td>48</td>
+<td>write</td>
+<td>287802.4</td>
+<td>mouse</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>677</td>
+<td>706</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">110098</td>
+<td>48</td>
+<td>write</td>
+<td>288286.9</td>
+<td>mouse</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>631</td>
+<td>583</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">110099</td>
+<td>48</td>
+<td>write</td>
+<td>288541.9</td>
+<td>mouse</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>572</td>
+<td>540</td>
+</tr>
+</tbody>
+</table>
+
+<p>110100 rows × 13 columns</p>
 </div>
-<div id="6d62d249" class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"image_catalog.csv"</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+<p>As we did last time, we need to conver this dataset into a new form that has each letter typed as a unit of observation.</p>
+<div id="03f5f950" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>letters <span class="op">=</span> (</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    klog</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">'type == "down" or type == "up"'</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    .sort_values([<span class="st">"id"</span>, <span class="st">"time"</span>, <span class="st">"key_code"</span>])</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    .assign(</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        time_up <span class="op">=</span> <span class="kw">lambda</span> d: d.groupby(<span class="st">"key_code"</span>)[<span class="st">"time"</span>].shift(<span class="op">-</span><span class="dv">1</span>),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">'type == "down"'</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    .dropna()</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    .drop(columns<span class="op">=</span>[<span class="st">"type"</span>, <span class="st">"alt_key"</span>, <span class="st">"ctrl_key"</span>, <span class="st">"is_repeat"</span>])</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    .assign(</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        duration <span class="op">=</span> <span class="kw">lambda</span> d: d[<span class="st">"time_up"</span>] <span class="op">-</span> d[<span class="st">"time"</span>]</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    .assign(</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        gap <span class="op">=</span> <span class="kw">lambda</span> d: d.groupby(<span class="st">"id"</span>)[<span class="st">"time"</span>].shift(<span class="op">-</span><span class="dv">1</span>) <span class="op">-</span> d[<span class="st">"time"</span>]</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    ).assign(</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>        gap_last <span class="op">=</span> <span class="kw">lambda</span> d: d.groupby(<span class="st">"id"</span>)[<span class="st">"gap"</span>].shift(<span class="dv">1</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">"key.str.len() == 1"</span>, engine<span class="op">=</span><span class="st">"python"</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">"0 &lt; duration &lt; 1000"</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">"0 &lt; gap &lt; 1000"</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    .dropna()</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>letters</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 
@@ -352,110 +505,217 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">label</th>
-<th data-quarto-table-cell-role="th">path</th>
-<th data-quarto-table-cell-role="th">label2</th>
+<th data-quarto-table-cell-role="th">id</th>
+<th data-quarto-table-cell-role="th">task</th>
+<th data-quarto-table-cell-role="th">time</th>
+<th data-quarto-table-cell-role="th">key</th>
+<th data-quarto-table-cell-role="th">key_code</th>
+<th data-quarto-table-cell-role="th">meta_key</th>
+<th data-quarto-table-cell-role="th">shift_key</th>
+<th data-quarto-table-cell-role="th">range_start</th>
+<th data-quarto-table-cell-role="th">range_end</th>
+<th data-quarto-table-cell-role="th">time_up</th>
+<th data-quarto-table-cell-role="th">duration</th>
+<th data-quarto-table-cell-role="th">gap</th>
+<th data-quarto-table-cell-role="th">gap_last</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
-<td>classroom</td>
-<td>classroom/image-00032.jpg</td>
-<td>classroom</td>
+<td data-quarto-table-cell-role="th">11</td>
+<td>1</td>
+<td>copy</td>
+<td>46336.5</td>
+<td>F</td>
+<td>KeyF</td>
+<td>False</td>
+<td>True</td>
+<td>0</td>
+<td>0</td>
+<td>46472.2</td>
+<td>135.7</td>
+<td>300.5</td>
+<td>272.1</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
-<td>classroom</td>
-<td>classroom/image-00033.jpg</td>
-<td>classroom</td>
+<td data-quarto-table-cell-role="th">15</td>
+<td>1</td>
+<td>copy</td>
+<td>46637.0</td>
+<td>a</td>
+<td>KeyA</td>
+<td>False</td>
+<td>False</td>
+<td>1</td>
+<td>1</td>
+<td>46749.9</td>
+<td>112.9</td>
+<td>269.9</td>
+<td>300.5</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
-<td>classroom</td>
-<td>classroom/image-00034.jpg</td>
-<td>classroom</td>
+<td data-quarto-table-cell-role="th">18</td>
+<td>1</td>
+<td>copy</td>
+<td>46906.9</td>
+<td>r</td>
+<td>KeyR</td>
+<td>False</td>
+<td>False</td>
+<td>2</td>
+<td>2</td>
+<td>47027.1</td>
+<td>120.2</td>
+<td>100.2</td>
+<td>269.9</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
-<td>classroom</td>
-<td>classroom/image-00035.jpg</td>
-<td>classroom</td>
+<td data-quarto-table-cell-role="th">20</td>
+<td>1</td>
+<td>copy</td>
+<td>47007.1</td>
+<td></td>
+<td>Space</td>
+<td>False</td>
+<td>False</td>
+<td>3</td>
+<td>3</td>
+<td>47131.6</td>
+<td>124.5</td>
+<td>139.9</td>
+<td>100.2</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
-<td>classroom</td>
-<td>classroom/image-00036.jpg</td>
-<td>classroom</td>
+<td data-quarto-table-cell-role="th">26</td>
+<td>1</td>
+<td>copy</td>
+<td>47223.2</td>
+<td></td>
+<td>Space</td>
+<td>False</td>
+<td>False</td>
+<td>3</td>
+<td>3</td>
+<td>47351.6</td>
+<td>128.4</td>
+<td>173.2</td>
+<td>76.2</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">...</td>
 <td>...</td>
 <td>...</td>
 <td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">1214</td>
-<td>plant</td>
-<td>plant/image-01187.jpg</td>
-<td>plant</td>
+<td data-quarto-table-cell-role="th">110074</td>
+<td>48</td>
+<td>write</td>
+<td>284983.7</td>
+<td>r</td>
+<td>KeyR</td>
+<td>False</td>
+<td>False</td>
+<td>294</td>
+<td>294</td>
+<td>285076.6</td>
+<td>92.9</td>
+<td>161.5</td>
+<td>241.2</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">1215</td>
-<td>plant</td>
-<td>plant/image-01188.jpg</td>
-<td>plant</td>
+<td data-quarto-table-cell-role="th">110077</td>
+<td>48</td>
+<td>write</td>
+<td>285145.2</td>
+<td>e</td>
+<td>KeyE</td>
+<td>False</td>
+<td>False</td>
+<td>295</td>
+<td>295</td>
+<td>285205.9</td>
+<td>60.7</td>
+<td>101.5</td>
+<td>161.5</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">1216</td>
-<td>plant</td>
-<td>plant/image-01189.jpg</td>
-<td>plant</td>
+<td data-quarto-table-cell-role="th">110080</td>
+<td>48</td>
+<td>write</td>
+<td>285246.7</td>
+<td>e</td>
+<td>KeyE</td>
+<td>False</td>
+<td>False</td>
+<td>296</td>
+<td>296</td>
+<td>285334.2</td>
+<td>87.5</td>
+<td>167.0</td>
+<td>101.5</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">1217</td>
-<td>plant</td>
-<td>plant/image-01190.jpg</td>
-<td>plant</td>
+<td data-quarto-table-cell-role="th">110083</td>
+<td>48</td>
+<td>write</td>
+<td>285413.7</td>
+<td>s</td>
+<td>KeyS</td>
+<td>False</td>
+<td>False</td>
+<td>297</td>
+<td>297</td>
+<td>285487.6</td>
+<td>73.9</td>
+<td>82.2</td>
+<td>167.0</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">1218</td>
-<td>plant</td>
-<td>plant/image-01191.jpg</td>
-<td>plant</td>
+<td data-quarto-table-cell-role="th">110086</td>
+<td>48</td>
+<td>write</td>
+<td>285495.9</td>
+<td>.</td>
+<td>Period</td>
+<td>False</td>
+<td>False</td>
+<td>298</td>
+<td>298</td>
+<td>285624.0</td>
+<td>128.1</td>
+<td>92.3</td>
+<td>82.2</td>
 </tr>
 </tbody>
 </table>
 
-<p>1219 rows × 3 columns</p>
+<p>30757 rows × 13 columns</p>
 </div>
 </div>
 </div>
-<div id="898f7ed5" class="cell" data-execution_count="4">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>avg_values <span class="op">=</span> []</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>med_values <span class="op">=</span> []</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, row <span class="kw">in</span> df.iterrows():</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    img_path <span class="op">=</span> <span class="st">"images/"</span> <span class="op">+</span> row[<span class="st">'path'</span>]</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    img <span class="op">=</span> Image.<span class="bu">open</span>(img_path).convert(<span class="st">"RGB"</span>)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    arr <span class="op">=</span> np.array(img)</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    avg_values.append(np.mean(arr))</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    med_values.append(np.median(arr))</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>df_features <span class="op">=</span> pd.DataFrame({</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'avg_pixel_value'</span>: avg_values,</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">'med_pixel_value'</span>: med_values</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Now, lets try to predict how long someone will hold down a key based on the gap between the following and the next key:</p>
+<div id="1ca6d492" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> letters[[<span class="st">"gap"</span>, <span class="st">"gap_last"</span>]]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> letters[<span class="st">"duration"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="7f2a2e2a" class="cell" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> df[<span class="st">"label"</span>]</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df_features</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(X, y, test_size<span class="op">=</span><span class="fl">0.25</span>, stratify<span class="op">=</span>y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div id="8974bbe0" class="cell" data-execution_count="6">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> LogisticRegressionCV(max_iter<span class="op">=</span><span class="dv">10000</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>model.fit(X_train, y_train)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="6">
+<p>Now, fit the model:</p>
+<div id="2c7adb82" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(X, y, test_size<span class="op">=</span><span class="fl">0.25</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> ElasticNetCV()</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>model.fit(X_train, y_train)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
 <style>#sk-container-id-1 {
   /* Definition of color scheme common for light and dark mode */
   --sklearn-color-text: #000;
@@ -933,7 +1193,7 @@ div.sk-label-container:hover .sk-estimator-doc-link.fitted:hover,
     height: 14px;
     cursor: pointer;
 }
-</style><div id="sk-container-id-1" class="sk-top-container"><div class="sk-text-repr-fallback"><pre>LogisticRegressionCV(max_iter=10000)</pre><b>In a Jupyter environment, please rerun this cell to show the HTML representation or trust the notebook. <br>On GitHub, the HTML representation is unable to render, please try loading this page with nbviewer.org.</b></div><div class="sk-container" hidden=""><div class="sk-item"><div class="sk-estimator fitted sk-toggleable"><input class="sk-toggleable__control sk-hidden--visually" id="sk-estimator-id-1" type="checkbox" checked=""><label for="sk-estimator-id-1" class="sk-toggleable__label fitted sk-toggleable__label-arrow"><div><div>LogisticRegressionCV</div></div><div><a class="sk-estimator-doc-link fitted" rel="noreferrer" target="_blank" href="https://scikit-learn.org/1.7/modules/generated/sklearn.linear_model.LogisticRegressionCV.html">?<span>Documentation for LogisticRegressionCV</span></a><span class="sk-estimator-doc-link fitted">i<span>Fitted</span></span></div></label><div class="sk-toggleable__content fitted" data-param-prefix="">
+</style><div id="sk-container-id-1" class="sk-top-container"><div class="sk-text-repr-fallback"><pre>ElasticNetCV()</pre><b>In a Jupyter environment, please rerun this cell to show the HTML representation or trust the notebook. <br>On GitHub, the HTML representation is unable to render, please try loading this page with nbviewer.org.</b></div><div class="sk-container" hidden=""><div class="sk-item"><div class="sk-estimator fitted sk-toggleable"><input class="sk-toggleable__control sk-hidden--visually" id="sk-estimator-id-1" type="checkbox" checked=""><label for="sk-estimator-id-1" class="sk-toggleable__label fitted sk-toggleable__label-arrow"><div><div>ElasticNetCV</div></div><div><a class="sk-estimator-doc-link fitted" rel="noreferrer" target="_blank" href="https://scikit-learn.org/1.7/modules/generated/sklearn.linear_model.ElasticNetCV.html">?<span>Documentation for ElasticNetCV</span></a><span class="sk-estimator-doc-link fitted">i<span>Fitted</span></span></div></label><div class="sk-toggleable__content fitted" data-param-prefix="">
         <div class="estimator-table">
             <details>
                 <summary>Parameters</summary>
@@ -942,13 +1202,43 @@ div.sk-label-container:hover .sk-estimator-doc-link.fitted:hover,
 <tbody>
 <tr class="default odd">
 <td><em></em></td>
-<td class="param">Cs&nbsp;</td>
-<td class="value">10</td>
+<td class="param">l1_ratio&nbsp;</td>
+<td class="value">0.5</td>
 </tr>
 <tr class="default even">
 <td><em></em></td>
+<td class="param">eps&nbsp;</td>
+<td class="value">0.001</td>
+</tr>
+<tr class="default odd">
+<td><em></em></td>
+<td class="param">n_alphas&nbsp;</td>
+<td class="value">'deprecated'</td>
+</tr>
+<tr class="default even">
+<td><em></em></td>
+<td class="param">alphas&nbsp;</td>
+<td class="value">'warn'</td>
+</tr>
+<tr class="default odd">
+<td><em></em></td>
 <td class="param">fit_intercept&nbsp;</td>
 <td class="value">True</td>
+</tr>
+<tr class="default even">
+<td><em></em></td>
+<td class="param">precompute&nbsp;</td>
+<td class="value">'auto'</td>
+</tr>
+<tr class="default odd">
+<td><em></em></td>
+<td class="param">max_iter&nbsp;</td>
+<td class="value">1000</td>
+</tr>
+<tr class="default even">
+<td><em></em></td>
+<td class="param">tol&nbsp;</td>
+<td class="value">0.0001</td>
 </tr>
 <tr class="default odd">
 <td><em></em></td>
@@ -957,63 +1247,23 @@ div.sk-label-container:hover .sk-estimator-doc-link.fitted:hover,
 </tr>
 <tr class="default even">
 <td><em></em></td>
-<td class="param">dual&nbsp;</td>
-<td class="value">False</td>
+<td class="param">copy_X&nbsp;</td>
+<td class="value">True</td>
 </tr>
 <tr class="default odd">
-<td><em></em></td>
-<td class="param">penalty&nbsp;</td>
-<td class="value">'l2'</td>
-</tr>
-<tr class="default even">
-<td><em></em></td>
-<td class="param">scoring&nbsp;</td>
-<td class="value">None</td>
-</tr>
-<tr class="default odd">
-<td><em></em></td>
-<td class="param">solver&nbsp;</td>
-<td class="value">'lbfgs'</td>
-</tr>
-<tr class="default even">
-<td><em></em></td>
-<td class="param">tol&nbsp;</td>
-<td class="value">0.0001</td>
-</tr>
-<tr class="user-set odd">
-<td><em></em></td>
-<td class="param">max_iter&nbsp;</td>
-<td class="value">10000</td>
-</tr>
-<tr class="default even">
-<td><em></em></td>
-<td class="param">class_weight&nbsp;</td>
-<td class="value">None</td>
-</tr>
-<tr class="default odd">
-<td><em></em></td>
-<td class="param">n_jobs&nbsp;</td>
-<td class="value">None</td>
-</tr>
-<tr class="default even">
 <td><em></em></td>
 <td class="param">verbose&nbsp;</td>
 <td class="value">0</td>
 </tr>
-<tr class="default odd">
-<td><em></em></td>
-<td class="param">refit&nbsp;</td>
-<td class="value">True</td>
-</tr>
 <tr class="default even">
 <td><em></em></td>
-<td class="param">intercept_scaling&nbsp;</td>
-<td class="value">1.0</td>
+<td class="param">n_jobs&nbsp;</td>
+<td class="value">None</td>
 </tr>
 <tr class="default odd">
 <td><em></em></td>
-<td class="param">multi_class&nbsp;</td>
-<td class="value">'deprecated'</td>
+<td class="param">positive&nbsp;</td>
+<td class="value">False</td>
 </tr>
 <tr class="default even">
 <td><em></em></td>
@@ -1022,8 +1272,8 @@ div.sk-label-container:hover .sk-estimator-doc-link.fitted:hover,
 </tr>
 <tr class="default odd">
 <td><em></em></td>
-<td class="param">l1_ratios&nbsp;</td>
-<td class="value">None</td>
+<td class="param">selection&nbsp;</td>
+<td class="value">'cyclic'</td>
 </tr>
 </tbody>
 </table>
@@ -1075,40 +1325,219 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </script>
 </div>
 </div>
-<div id="c64fd9e2" class="cell" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>y_pred_lreg <span class="op">=</span> model.predict(X_test)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="op">-</span> accuracy_score(y_test, y_pred_lreg)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="7">
-<pre><code>0.7147540983606557</code></pre>
+<p>And then see how well it does in the prediction task:</p>
+<div id="34ebcadc" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>y_pred_enet <span class="op">=</span> model.predict(X_test)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>mean_squared_error(y_test, y_pred_enet)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<pre><code>1026.6815996615858</code></pre>
 </div>
 </div>
-<div id="2541cf9a" class="cell" data-execution_count="8">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>ConfusionMatrixDisplay.from_predictions(</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    y_test,</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    y_pred_lreg,</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    display_labels<span class="op">=</span>model.classes_</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Notice that it is hard to grasp whether this is a good or a bad value. Maybe a plot would help:</p>
+<div id="c1d41c41" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>letters[<span class="st">"pred"</span>] <span class="op">=</span> model.predict(X)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    ggplot(letters, aes(<span class="st">"duration"</span>, <span class="st">"pred"</span>))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_point()</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_abline()</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="notebook14a_files/figure-html/cell-9-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="notebook14a_files/figure-html/cell-8-output-1.png" width="672" height="480" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<div id="9a13ec34" class="cell" data-execution_count="9">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>feature_rows <span class="op">=</span> []</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, row <span class="kw">in</span> df.iterrows():</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    img_path <span class="op">=</span> <span class="st">"images/"</span> <span class="op">+</span> row[<span class="st">'path'</span>]</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    img <span class="op">=</span> Image.<span class="bu">open</span>(img_path).convert(<span class="st">"RGB"</span>)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    features <span class="op">=</span> compute_color_props(img)</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    feature_rows.append(features)</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>df_features <span class="op">=</span> pd.DataFrame(feature_rows, index<span class="op">=</span>df.index)</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>df_features</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Would you say that we are able to predict the duration well?</p>
+<p>We can extend this code to the case where we want to predict which task is being performed based on the duration and the two gaps. Here is the code:</p>
+<div id="3f7ffbca" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> letters[[<span class="st">"duration"</span>, <span class="st">"gap_last"</span>, <span class="st">"gap"</span>]]</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> letters[<span class="st">"task"</span>]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(X, y, test_size<span class="op">=</span><span class="fl">0.25</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> LogisticRegressionCV()</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>model.fit(X_train, y_train)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>y_pred_lreg <span class="op">=</span> model.predict(X_test)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="op">-</span> accuracy_score(y_test, y_pred_lreg)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<pre><code>0.4426527958387516</code></pre>
+</div>
+</div>
+<p>Is this a good rate? Let’s confirm with a confusion matrix:</p>
+<div id="06d0a12c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>ConfusionMatrixDisplay.from_predictions(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    y_test,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    y_pred_lreg,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    display_labels<span class="op">=</span>model.classes_</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
+<pre><code>&lt;sklearn.metrics._plot.confusion_matrix.ConfusionMatrixDisplay at 0x1255930e0&gt;</code></pre>
+</div>
+</div>
+<p>You will likely see that we can do a little bit better than random guessing, but not by much.</p>
+<p>If you are curious, here are the parameters that the model selected for the coefficents of the three variables.</p>
+<div id="9f1139aa" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>model.coef_</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<pre><code>array([[0.00109614, 0.00038478, 0.00132287]])</code></pre>
+</div>
+</div>
+<p>Notice that because of the different scales, it is hard to figure out which one is the best predictor.</p>
+</section>
+<section id="class-image-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="class-image-dataset">2. Class Image Dataset</h2>
+<p>Next, let’s work with the class image dataset. To start, we need to donwload the dataset and unzip all of the images. We can do that with the following line of code:</p>
+<div id="ff12ba62" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span> wget <span class="op">-</span>nc humanitiesdata.org<span class="op">/</span>images.<span class="bu">zip</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="op">!</span> unzip images.<span class="bu">zip</span> <span class="op">-</span>d .</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Next, read the image metadata.</p>
+<div id="037f8471" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/image_catalog.csv"</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">label</th>
+<th data-quarto-table-cell-role="th">path</th>
+<th data-quarto-table-cell-role="th">label2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>classroom</td>
+<td>classroom/image-00032.jpg</td>
+<td>classroom</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>classroom</td>
+<td>classroom/image-00033.jpg</td>
+<td>classroom</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>classroom</td>
+<td>classroom/image-00034.jpg</td>
+<td>classroom</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>classroom</td>
+<td>classroom/image-00035.jpg</td>
+<td>classroom</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>classroom</td>
+<td>classroom/image-00036.jpg</td>
+<td>classroom</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1214</td>
+<td>plant</td>
+<td>plant/image-01187.jpg</td>
+<td>plant</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1215</td>
+<td>plant</td>
+<td>plant/image-01188.jpg</td>
+<td>plant</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1216</td>
+<td>plant</td>
+<td>plant/image-01189.jpg</td>
+<td>plant</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1217</td>
+<td>plant</td>
+<td>plant/image-01190.jpg</td>
+<td>plant</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1218</td>
+<td>plant</td>
+<td>plant/image-01191.jpg</td>
+<td>plant</td>
+</tr>
+</tbody>
+</table>
+
+<p>1219 rows × 3 columns</p>
+</div>
+</div>
+</div>
+<p>It will be useful to actually look at some of the images. Run the following code to have a function that allows us to visualize a set of up to 12 images.</p>
+<div id="c775c289" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_images(paths, labels):</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    paths <span class="op">=</span> paths.values<span class="op">;</span> labels <span class="op">=</span> labels.values</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">min</span>(<span class="dv">12</span>, <span class="bu">len</span>(paths), <span class="bu">len</span>(labels))</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.subplots(<span class="dv">3</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">9</span>))</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    axes <span class="op">=</span> axes.flatten()</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ax <span class="kw">in</span> axes: ax.axis(<span class="st">'off'</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>        axes[i].imshow(Image.<span class="bu">open</span>(<span class="st">"images/"</span> <span class="op">+</span> paths[i]))</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        axes[i].set_title(labels[i])</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>        axes[i].axis(<span class="st">'off'</span>)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Here is an example of how to look at twelve random images. Run it a bunch of times to get a sence for what the data looks like.</p>
+<div id="059bd646" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> df.sample(n<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>show_images(temp[<span class="st">"path"</span>], temp[<span class="st">"label"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook14a_files/figure-html/cell-15-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook14a_files/figure-html/cell-15-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Next, we want to build a predictive model that use the images themselves to predict the <em>type</em> of image. That is, which of the six sets what the image uploaded in to. But, we can’t (easily) but the full iamges into a linear model. We need, instead, to create numeric summarisations of the images. An easy way to do this is to compute the average and median brightness of the images. Here is the code that cycles through all of the images and then creates a new dataset with these columns, which we could then use for prediction.</p>
+<div id="d7a1a6df" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>avg_values <span class="op">=</span> []</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>med_values <span class="op">=</span> []</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, row <span class="kw">in</span> df.iterrows():</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    img_path <span class="op">=</span> <span class="st">"images/"</span> <span class="op">+</span> row[<span class="st">'path'</span>]</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    img <span class="op">=</span> Image.<span class="bu">open</span>(img_path).convert(<span class="st">"RGB"</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    arr <span class="op">=</span> np.array(img)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    avg_values.append(np.mean(arr))</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    med_values.append(np.median(arr))</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>df_features <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'avg_pixel_value'</span>: avg_values,</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">'med_pixel_value'</span>: med_values,</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">'path'</span>: df[<span class="st">'path'</span>],</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">'label'</span>: df[<span class="st">'label'</span>]</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>df_features</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
 <div>
 
 
@@ -1117,91 +1546,49 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">avg_pixel_value</th>
-<th data-quarto-table-cell-role="th">proportion_red</th>
-<th data-quarto-table-cell-role="th">proportion_orange</th>
-<th data-quarto-table-cell-role="th">proportion_yellow</th>
-<th data-quarto-table-cell-role="th">proportion_green</th>
-<th data-quarto-table-cell-role="th">proportion_blue</th>
-<th data-quarto-table-cell-role="th">proportion_purple</th>
-<th data-quarto-table-cell-role="th">proportion_black</th>
-<th data-quarto-table-cell-role="th">proportion_grey</th>
-<th data-quarto-table-cell-role="th">proportion_white</th>
+<th data-quarto-table-cell-role="th">med_pixel_value</th>
+<th data-quarto-table-cell-role="th">path</th>
+<th data-quarto-table-cell-role="th">label</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
 <td>131.802110</td>
-<td>0.000066</td>
-<td>0.064270</td>
-<td>0.001038</td>
-<td>0.000000</td>
-<td>0.077042</td>
-<td>0.000015</td>
-<td>0.115280</td>
-<td>0.187739</td>
-<td>0.012817</td>
+<td>142.0</td>
+<td>classroom/image-00032.jpg</td>
+<td>classroom</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
 <td>124.681590</td>
-<td>0.002101</td>
-<td>0.095606</td>
-<td>0.004476</td>
-<td>0.000621</td>
-<td>0.028091</td>
-<td>0.000361</td>
-<td>0.079717</td>
-<td>0.480779</td>
-<td>0.018911</td>
+<td>127.0</td>
+<td>classroom/image-00033.jpg</td>
+<td>classroom</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
 <td>118.269402</td>
-<td>0.024765</td>
-<td>0.174779</td>
-<td>0.002736</td>
-<td>0.002090</td>
-<td>0.005656</td>
-<td>0.002162</td>
-<td>0.176066</td>
-<td>0.464676</td>
-<td>0.037064</td>
+<td>131.0</td>
+<td>classroom/image-00034.jpg</td>
+<td>classroom</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
 <td>113.112349</td>
-<td>0.140396</td>
-<td>0.253906</td>
-<td>0.000010</td>
-<td>0.000000</td>
-<td>0.000743</td>
-<td>0.000249</td>
-<td>0.121999</td>
-<td>0.234400</td>
-<td>0.022532</td>
+<td>123.0</td>
+<td>classroom/image-00035.jpg</td>
+<td>classroom</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
 <td>119.475637</td>
-<td>0.000300</td>
-<td>0.041911</td>
-<td>0.000651</td>
-<td>0.000300</td>
-<td>0.000270</td>
-<td>0.000005</td>
-<td>0.118713</td>
-<td>0.584442</td>
-<td>0.022873</td>
+<td>130.0</td>
+<td>classroom/image-00036.jpg</td>
+<td>classroom</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
 <td>...</td>
 <td>...</td>
 <td>...</td>
@@ -1210,84 +1597,66 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 <tr class="odd">
 <td data-quarto-table-cell-role="th">1214</td>
 <td>106.800742</td>
-<td>0.052831</td>
-<td>0.124557</td>
-<td>0.007136</td>
-<td>0.185760</td>
-<td>0.110814</td>
-<td>0.037964</td>
-<td>0.092183</td>
-<td>0.079783</td>
-<td>0.002213</td>
+<td>103.0</td>
+<td>plant/image-01187.jpg</td>
+<td>plant</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1215</td>
 <td>107.501909</td>
-<td>0.171951</td>
-<td>0.167521</td>
-<td>0.087067</td>
-<td>0.066004</td>
-<td>0.016215</td>
-<td>0.043696</td>
-<td>0.065506</td>
-<td>0.099533</td>
-<td>0.007731</td>
+<td>100.0</td>
+<td>plant/image-01188.jpg</td>
+<td>plant</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">1216</td>
 <td>109.005669</td>
-<td>0.002243</td>
-<td>0.201828</td>
-<td>0.118546</td>
-<td>0.022222</td>
-<td>0.009394</td>
-<td>0.000015</td>
-<td>0.052439</td>
-<td>0.347214</td>
-<td>0.065165</td>
+<td>94.0</td>
+<td>plant/image-01189.jpg</td>
+<td>plant</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1217</td>
 <td>97.705373</td>
-<td>0.102814</td>
-<td>0.151967</td>
-<td>0.135773</td>
-<td>0.036494</td>
-<td>0.001790</td>
-<td>0.000224</td>
-<td>0.115438</td>
-<td>0.234802</td>
-<td>0.016449</td>
+<td>88.0</td>
+<td>plant/image-01190.jpg</td>
+<td>plant</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">1218</td>
 <td>110.972504</td>
-<td>0.142960</td>
-<td>0.121735</td>
-<td>0.088328</td>
-<td>0.027420</td>
-<td>0.004339</td>
-<td>0.000183</td>
-<td>0.077886</td>
-<td>0.273107</td>
-<td>0.065674</td>
+<td>102.0</td>
+<td>plant/image-01191.jpg</td>
+<td>plant</td>
 </tr>
 </tbody>
 </table>
 
-<p>1219 rows × 10 columns</p>
+<p>1219 rows × 4 columns</p>
 </div>
 </div>
 </div>
-<div id="d64cd35e" class="cell" data-execution_count="10">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> df[<span class="st">"label"</span>]</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df_features</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(X, y, test_size<span class="op">=</span><span class="fl">0.25</span>, stratify<span class="op">=</span>y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Before we jump to doing prediction, use the code below to see the darkest images in the collection. Modify the code to also see the brightest.</p>
+<div id="08645391" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> df_features.sort_values(<span class="st">"med_pixel_value"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>show_images(temp[<span class="st">"path"</span>], temp[<span class="st">"label"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook14a_files/figure-html/cell-17-output-1.png" class="img-fluid figure-img"></p>
+</figure>
 </div>
-<div id="dac031c5" class="cell" data-execution_count="11">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> LogisticRegressionCV(max_iter<span class="op">=</span><span class="dv">10000</span>)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>model.fit(X_train, y_train)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="11">
+</div>
+</div>
+<p>Now, let’s fit a model on these new columns that we created:</p>
+<div id="1fb308ff" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> df[<span class="st">"label"</span>]</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df_features[[<span class="st">"avg_pixel_value"</span>, <span class="st">"med_pixel_value"</span>]]</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(X, y, test_size<span class="op">=</span><span class="fl">0.25</span>, stratify<span class="op">=</span>y)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> LogisticRegressionCV(max_iter<span class="op">=</span><span class="dv">10000</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>model.fit(X_train, y_train)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="16">
 <style>#sk-container-id-2 {
   /* Definition of color scheme common for light and dark mode */
   --sklearn-color-text: #000;
@@ -1907,29 +2276,748 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </script>
 </div>
 </div>
-<div id="db8ae561" class="cell" data-execution_count="12">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>y_pred_lreg <span class="op">=</span> model.predict(X_test)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="op">-</span> accuracy_score(y_test, y_pred_lreg)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="12">
-<pre><code>0.5278688524590164</code></pre>
+<p>Once the model is fit, we can see it’s accuracy:</p>
+<div id="990e999c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="18">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>y_pred_lreg <span class="op">=</span> model.predict(X_test)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="op">-</span> accuracy_score(y_test, y_pred_lreg)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="17">
+<pre><code>0.6819672131147541</code></pre>
 </div>
 </div>
-<div id="f03217cd" class="cell" data-execution_count="13">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>ConfusionMatrixDisplay.from_predictions(</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    y_test,</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    y_pred_lreg,</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    display_labels<span class="op">=</span>model.classes_</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>It is not perfect by any means, but it is better than random guessing. Here is the confusion matrix:</p>
+<div id="4cd380b7" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>ConfusionMatrixDisplay.from_predictions(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    y_test,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    y_pred_lreg,</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    display_labels<span class="op">=</span>model.classes_</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="18">
+<pre><code>&lt;sklearn.metrics._plot.confusion_matrix.ConfusionMatrixDisplay at 0x1273ba490&gt;</code></pre>
+</div>
+</div>
+<p>What categories is it best and worst at predicting?</p>
+<p>We can construct a dataset that has the predicted probabilities of all six categories:</p>
+<div id="6ace8189" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="20">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> pd.DataFrame(model.predict_proba(X))</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>pred.columns <span class="op">=</span> model.classes_</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>pred[<span class="st">'path'</span>] <span class="op">=</span> df_features[<span class="st">'path'</span>] </span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>pred[<span class="st">'label'</span>] <span class="op">=</span> df_features[<span class="st">'label'</span>] </span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>pred</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="19">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">classroom</th>
+<th data-quarto-table-cell-role="th">dog</th>
+<th data-quarto-table-cell-role="th">food</th>
+<th data-quarto-table-cell-role="th">hand</th>
+<th data-quarto-table-cell-role="th">object</th>
+<th data-quarto-table-cell-role="th">plant</th>
+<th data-quarto-table-cell-role="th">path</th>
+<th data-quarto-table-cell-role="th">label</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>0.203848</td>
+<td>0.054787</td>
+<td>0.239952</td>
+<td>0.195807</td>
+<td>0.237168</td>
+<td>0.068438</td>
+<td>classroom/image-00032.jpg</td>
+<td>classroom</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>0.176921</td>
+<td>0.043953</td>
+<td>0.235311</td>
+<td>0.202825</td>
+<td>0.230402</td>
+<td>0.110587</td>
+<td>classroom/image-00033.jpg</td>
+<td>classroom</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>0.339990</td>
+<td>0.038867</td>
+<td>0.217857</td>
+<td>0.158015</td>
+<td>0.165596</td>
+<td>0.079675</td>
+<td>classroom/image-00034.jpg</td>
+<td>classroom</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>0.347387</td>
+<td>0.033425</td>
+<td>0.211954</td>
+<td>0.154251</td>
+<td>0.153737</td>
+<td>0.099246</td>
+<td>classroom/image-00035.jpg</td>
+<td>classroom</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>0.301221</td>
+<td>0.040248</td>
+<td>0.224084</td>
+<td>0.168423</td>
+<td>0.179258</td>
+<td>0.086766</td>
+<td>classroom/image-00036.jpg</td>
+<td>classroom</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1214</td>
+<td>0.223680</td>
+<td>0.026297</td>
+<td>0.209801</td>
+<td>0.174489</td>
+<td>0.165737</td>
+<td>0.199995</td>
+<td>plant/image-01187.jpg</td>
+<td>plant</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1215</td>
+<td>0.181459</td>
+<td>0.025749</td>
+<td>0.208475</td>
+<td>0.182521</td>
+<td>0.175487</td>
+<td>0.226310</td>
+<td>plant/image-01188.jpg</td>
+<td>plant</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1216</td>
+<td>0.114225</td>
+<td>0.023843</td>
+<td>0.198574</td>
+<td>0.193027</td>
+<td>0.190385</td>
+<td>0.279946</td>
+<td>plant/image-01189.jpg</td>
+<td>plant</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1217</td>
+<td>0.209195</td>
+<td>0.018811</td>
+<td>0.187833</td>
+<td>0.158930</td>
+<td>0.138328</td>
+<td>0.286904</td>
+<td>plant/image-01190.jpg</td>
+<td>plant</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1218</td>
+<td>0.151624</td>
+<td>0.027690</td>
+<td>0.211783</td>
+<td>0.193105</td>
+<td>0.192893</td>
+<td>0.222904</td>
+<td>plant/image-01191.jpg</td>
+<td>plant</td>
+</tr>
+</tbody>
+</table>
+
+<p>1219 rows × 8 columns</p>
+</div>
+</div>
+</div>
+<p>One thing we can do with this data is to try to understand how the model works by looking at the images with the highest probability of being each class. Here are the most “classroomy” images:</p>
+<div id="65923f85" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="21">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> pred.sort_values(<span class="st">"classroom"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>show_images(temp[<span class="st">"path"</span>], temp[<span class="st">"classroom"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="notebook14a_files/figure-html/cell-14-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="notebook14a_files/figure-html/cell-22-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook14a_files/figure-html/cell-22-output-2.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
+<p>Look at plant and food as well. Can you get any sense of what the predictor is using for the categories?</p>
+</section>
+<section id="images-with-color-histograms" class="level2">
+<h2 class="anchored" data-anchor-id="images-with-color-histograms">3. Images with Color Histograms</h2>
+<p>We will finish by generating some more complex numeric features from the images. Here is a function that computes the percentage of different colors in the image:</p>
+<div id="defa8bb9" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="22">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_color_props(img: Image.Image):</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns a dict with:</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="co">      - avg_pixel_value</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="co">      - proportion_* for red, orange, yellow, green, blue, purple, black, grey, white</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="co">    Uses HSV with simple, reasonable cutoffs.</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Average pixel (over RGB channels)</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>    arr <span class="op">=</span> np.array(img.convert(<span class="st">"RGB"</span>))</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>    avg_val <span class="op">=</span> arr.mean()</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Convert to HSV (Pillow HSV ranges: H in [0,255] ~ [0,360), S,V in [0,255])</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>    hsv <span class="op">=</span> np.array(img.convert(<span class="st">"HSV"</span>)).astype(np.float32)</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>    H <span class="op">=</span> hsv[..., <span class="dv">0</span>] <span class="op">*</span> (<span class="fl">360.0</span> <span class="op">/</span> <span class="fl">255.0</span>)</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> hsv[..., <span class="dv">1</span>] <span class="op">/</span> <span class="fl">255.0</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>    V <span class="op">=</span> hsv[..., <span class="dv">2</span>] <span class="op">/</span> <span class="fl">255.0</span></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> H.size</span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> total <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>        <span class="co"># fallback to zeros if something odd happens</span></span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>        zeroes <span class="op">=</span> {</span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a>            <span class="st">'avg_pixel_value'</span>: avg_val,</span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>            <span class="st">'proportion_red'</span>: <span class="fl">0.0</span>, <span class="st">'proportion_orange'</span>: <span class="fl">0.0</span>, <span class="st">'proportion_yellow'</span>: <span class="fl">0.0</span>,</span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a>            <span class="st">'proportion_green'</span>: <span class="fl">0.0</span>, <span class="st">'proportion_blue'</span>: <span class="fl">0.0</span>, <span class="st">'proportion_purple'</span>: <span class="fl">0.0</span>,</span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a>            <span class="st">'proportion_black'</span>: <span class="fl">0.0</span>, <span class="st">'proportion_grey'</span>: <span class="fl">0.0</span>, <span class="st">'proportion_white'</span>: <span class="fl">0.0</span>,</span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> zeroes</span>
+<span id="cb27-28"><a href="#cb27-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-29"><a href="#cb27-29" aria-hidden="true" tabindex="-1"></a>    <span class="co"># --- Cutoffs (tweak if needed) ---</span></span>
+<span id="cb27-30"><a href="#cb27-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Neutral tones:</span></span>
+<span id="cb27-31"><a href="#cb27-31" aria-hidden="true" tabindex="-1"></a>    <span class="co">#   black: very low value</span></span>
+<span id="cb27-32"><a href="#cb27-32" aria-hidden="true" tabindex="-1"></a>    <span class="co">#   white: very low saturation and very high value</span></span>
+<span id="cb27-33"><a href="#cb27-33" aria-hidden="true" tabindex="-1"></a>    <span class="co">#   grey:  low saturation, mid value</span></span>
+<span id="cb27-34"><a href="#cb27-34" aria-hidden="true" tabindex="-1"></a>    black_v <span class="op">=</span> <span class="fl">0.20</span></span>
+<span id="cb27-35"><a href="#cb27-35" aria-hidden="true" tabindex="-1"></a>    white_s <span class="op">=</span> <span class="fl">0.10</span></span>
+<span id="cb27-36"><a href="#cb27-36" aria-hidden="true" tabindex="-1"></a>    white_v <span class="op">=</span> <span class="fl">0.90</span></span>
+<span id="cb27-37"><a href="#cb27-37" aria-hidden="true" tabindex="-1"></a>    grey_s  <span class="op">=</span> <span class="fl">0.10</span></span>
+<span id="cb27-38"><a href="#cb27-38" aria-hidden="true" tabindex="-1"></a>    grey_v_low, grey_v_high <span class="op">=</span> <span class="fl">0.20</span>, <span class="fl">0.90</span></span>
+<span id="cb27-39"><a href="#cb27-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-40"><a href="#cb27-40" aria-hidden="true" tabindex="-1"></a>    <span class="co"># For "colorful" pixels, require at least this S and V</span></span>
+<span id="cb27-41"><a href="#cb27-41" aria-hidden="true" tabindex="-1"></a>    color_s_min <span class="op">=</span> <span class="fl">0.20</span></span>
+<span id="cb27-42"><a href="#cb27-42" aria-hidden="true" tabindex="-1"></a>    color_v_min <span class="op">=</span> <span class="fl">0.20</span></span>
+<span id="cb27-43"><a href="#cb27-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-44"><a href="#cb27-44" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Hue bands (degrees) for colors:</span></span>
+<span id="cb27-45"><a href="#cb27-45" aria-hidden="true" tabindex="-1"></a>    <span class="co"># red wraps around 0°</span></span>
+<span id="cb27-46"><a href="#cb27-46" aria-hidden="true" tabindex="-1"></a>    red_lo2, red_hi2 <span class="op">=</span> <span class="fl">345.0</span>, <span class="fl">360.0</span></span>
+<span id="cb27-47"><a href="#cb27-47" aria-hidden="true" tabindex="-1"></a>    red_lo1, red_hi1 <span class="op">=</span> <span class="fl">0.0</span>, <span class="fl">15.0</span></span>
+<span id="cb27-48"><a href="#cb27-48" aria-hidden="true" tabindex="-1"></a>    orange_lo, orange_hi <span class="op">=</span> <span class="fl">15.0</span>, <span class="fl">45.0</span></span>
+<span id="cb27-49"><a href="#cb27-49" aria-hidden="true" tabindex="-1"></a>    yellow_lo, yellow_hi <span class="op">=</span> <span class="fl">45.0</span>, <span class="fl">70.0</span></span>
+<span id="cb27-50"><a href="#cb27-50" aria-hidden="true" tabindex="-1"></a>    green_lo, green_hi <span class="op">=</span> <span class="fl">70.0</span>, <span class="fl">170.0</span></span>
+<span id="cb27-51"><a href="#cb27-51" aria-hidden="true" tabindex="-1"></a>    blue_lo,  blue_hi  <span class="op">=</span> <span class="fl">170.0</span>, <span class="fl">255.0</span></span>
+<span id="cb27-52"><a href="#cb27-52" aria-hidden="true" tabindex="-1"></a>    purple_lo, purple_hi <span class="op">=</span> <span class="fl">255.0</span>, <span class="fl">345.0</span></span>
+<span id="cb27-53"><a href="#cb27-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-54"><a href="#cb27-54" aria-hidden="true" tabindex="-1"></a>    <span class="co"># --- Masks ---</span></span>
+<span id="cb27-55"><a href="#cb27-55" aria-hidden="true" tabindex="-1"></a>    mask_black <span class="op">=</span> V <span class="op">&lt;</span> black_v</span>
+<span id="cb27-56"><a href="#cb27-56" aria-hidden="true" tabindex="-1"></a>    mask_white <span class="op">=</span> (S <span class="op">&lt;</span> white_s) <span class="op">&amp;</span> (V <span class="op">&gt;=</span> white_v)</span>
+<span id="cb27-57"><a href="#cb27-57" aria-hidden="true" tabindex="-1"></a>    mask_grey  <span class="op">=</span> (S <span class="op">&lt;</span> grey_s) <span class="op">&amp;</span> (V <span class="op">&gt;=</span> grey_v_low) <span class="op">&amp;</span> (V <span class="op">&lt;</span> grey_v_high)</span>
+<span id="cb27-58"><a href="#cb27-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-59"><a href="#cb27-59" aria-hidden="true" tabindex="-1"></a>    mask_color_eligible <span class="op">=</span> (S <span class="op">&gt;=</span> color_s_min) <span class="op">&amp;</span> (V <span class="op">&gt;=</span> color_v_min)</span>
+<span id="cb27-60"><a href="#cb27-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-61"><a href="#cb27-61" aria-hidden="true" tabindex="-1"></a>    mask_red <span class="op">=</span> mask_color_eligible <span class="op">&amp;</span> ( ((H <span class="op">&gt;=</span> red_lo2) <span class="op">&amp;</span> (H <span class="op">&lt;</span> red_hi2)) <span class="op">|</span> ((H <span class="op">&gt;=</span> red_lo1) <span class="op">&amp;</span> (H <span class="op">&lt;</span> red_hi1)) )</span>
+<span id="cb27-62"><a href="#cb27-62" aria-hidden="true" tabindex="-1"></a>    mask_orange <span class="op">=</span> mask_color_eligible <span class="op">&amp;</span> (H <span class="op">&gt;=</span> orange_lo) <span class="op">&amp;</span> (H <span class="op">&lt;</span> orange_hi)</span>
+<span id="cb27-63"><a href="#cb27-63" aria-hidden="true" tabindex="-1"></a>    mask_yellow <span class="op">=</span> mask_color_eligible <span class="op">&amp;</span> (H <span class="op">&gt;=</span> yellow_lo) <span class="op">&amp;</span> (H <span class="op">&lt;</span> yellow_hi)</span>
+<span id="cb27-64"><a href="#cb27-64" aria-hidden="true" tabindex="-1"></a>    mask_green  <span class="op">=</span> mask_color_eligible <span class="op">&amp;</span> (H <span class="op">&gt;=</span> green_lo) <span class="op">&amp;</span> (H <span class="op">&lt;</span> green_hi)</span>
+<span id="cb27-65"><a href="#cb27-65" aria-hidden="true" tabindex="-1"></a>    mask_blue   <span class="op">=</span> mask_color_eligible <span class="op">&amp;</span> (H <span class="op">&gt;=</span> blue_lo) <span class="op">&amp;</span> (H <span class="op">&lt;</span> blue_hi)</span>
+<span id="cb27-66"><a href="#cb27-66" aria-hidden="true" tabindex="-1"></a>    mask_purple <span class="op">=</span> mask_color_eligible <span class="op">&amp;</span> (H <span class="op">&gt;=</span> purple_lo) <span class="op">&amp;</span> (H <span class="op">&lt;</span> purple_hi)</span>
+<span id="cb27-67"><a href="#cb27-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-68"><a href="#cb27-68" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Counts</span></span>
+<span id="cb27-69"><a href="#cb27-69" aria-hidden="true" tabindex="-1"></a>    c_black  <span class="op">=</span> np.count_nonzero(mask_black)</span>
+<span id="cb27-70"><a href="#cb27-70" aria-hidden="true" tabindex="-1"></a>    c_white  <span class="op">=</span> np.count_nonzero(mask_white)</span>
+<span id="cb27-71"><a href="#cb27-71" aria-hidden="true" tabindex="-1"></a>    c_grey   <span class="op">=</span> np.count_nonzero(mask_grey)</span>
+<span id="cb27-72"><a href="#cb27-72" aria-hidden="true" tabindex="-1"></a>    c_red    <span class="op">=</span> np.count_nonzero(mask_red)</span>
+<span id="cb27-73"><a href="#cb27-73" aria-hidden="true" tabindex="-1"></a>    c_orange <span class="op">=</span> np.count_nonzero(mask_orange)</span>
+<span id="cb27-74"><a href="#cb27-74" aria-hidden="true" tabindex="-1"></a>    c_yellow <span class="op">=</span> np.count_nonzero(mask_yellow)</span>
+<span id="cb27-75"><a href="#cb27-75" aria-hidden="true" tabindex="-1"></a>    c_green  <span class="op">=</span> np.count_nonzero(mask_green)</span>
+<span id="cb27-76"><a href="#cb27-76" aria-hidden="true" tabindex="-1"></a>    c_blue   <span class="op">=</span> np.count_nonzero(mask_blue)</span>
+<span id="cb27-77"><a href="#cb27-77" aria-hidden="true" tabindex="-1"></a>    c_purple <span class="op">=</span> np.count_nonzero(mask_purple)</span>
+<span id="cb27-78"><a href="#cb27-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-79"><a href="#cb27-79" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Proportions</span></span>
+<span id="cb27-80"><a href="#cb27-80" aria-hidden="true" tabindex="-1"></a>    props <span class="op">=</span> {</span>
+<span id="cb27-81"><a href="#cb27-81" aria-hidden="true" tabindex="-1"></a>        <span class="st">'avg_pixel_value'</span>: avg_val,</span>
+<span id="cb27-82"><a href="#cb27-82" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_red'</span>:    c_red    <span class="op">/</span> total,</span>
+<span id="cb27-83"><a href="#cb27-83" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_orange'</span>: c_orange <span class="op">/</span> total,</span>
+<span id="cb27-84"><a href="#cb27-84" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_yellow'</span>: c_yellow <span class="op">/</span> total,</span>
+<span id="cb27-85"><a href="#cb27-85" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_green'</span>:  c_green  <span class="op">/</span> total,</span>
+<span id="cb27-86"><a href="#cb27-86" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_blue'</span>:   c_blue   <span class="op">/</span> total,</span>
+<span id="cb27-87"><a href="#cb27-87" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_purple'</span>: c_purple <span class="op">/</span> total,</span>
+<span id="cb27-88"><a href="#cb27-88" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_black'</span>:  c_black  <span class="op">/</span> total,</span>
+<span id="cb27-89"><a href="#cb27-89" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_grey'</span>:   c_grey   <span class="op">/</span> total,</span>
+<span id="cb27-90"><a href="#cb27-90" aria-hidden="true" tabindex="-1"></a>        <span class="st">'proportion_white'</span>:  c_white  <span class="op">/</span> total,</span>
+<span id="cb27-91"><a href="#cb27-91" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb27-92"><a href="#cb27-92" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> props</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>We will apply it here, similarly to what we did before:</p>
+<div id="21f36a6b" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="23">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>feature_rows <span class="op">=</span> []</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, row <span class="kw">in</span> df.iterrows():</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    img_path <span class="op">=</span> <span class="st">"images/"</span> <span class="op">+</span> row[<span class="st">'path'</span>]</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    img <span class="op">=</span> Image.<span class="bu">open</span>(img_path).convert(<span class="st">"RGB"</span>)</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>    features <span class="op">=</span> compute_color_props(img)</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>    feature_rows.append(features)</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>df_features <span class="op">=</span> pd.DataFrame(feature_rows, index<span class="op">=</span>df.index)</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>df_features[<span class="st">'path'</span>] <span class="op">=</span> df[<span class="st">'path'</span>]</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>df_features[<span class="st">'label'</span>] <span class="op">=</span> df[<span class="st">'label'</span>]</span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>df_features</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="22">
+<div>
 
 
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">avg_pixel_value</th>
+<th data-quarto-table-cell-role="th">proportion_red</th>
+<th data-quarto-table-cell-role="th">proportion_orange</th>
+<th data-quarto-table-cell-role="th">proportion_yellow</th>
+<th data-quarto-table-cell-role="th">proportion_green</th>
+<th data-quarto-table-cell-role="th">proportion_blue</th>
+<th data-quarto-table-cell-role="th">proportion_purple</th>
+<th data-quarto-table-cell-role="th">proportion_black</th>
+<th data-quarto-table-cell-role="th">proportion_grey</th>
+<th data-quarto-table-cell-role="th">proportion_white</th>
+<th data-quarto-table-cell-role="th">path</th>
+<th data-quarto-table-cell-role="th">label</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>131.802110</td>
+<td>0.000066</td>
+<td>0.064270</td>
+<td>0.001038</td>
+<td>0.000000</td>
+<td>0.077042</td>
+<td>0.000015</td>
+<td>0.115280</td>
+<td>0.187739</td>
+<td>0.012817</td>
+<td>classroom/image-00032.jpg</td>
+<td>classroom</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>124.681590</td>
+<td>0.002101</td>
+<td>0.095606</td>
+<td>0.004476</td>
+<td>0.000621</td>
+<td>0.028091</td>
+<td>0.000361</td>
+<td>0.079717</td>
+<td>0.480779</td>
+<td>0.018911</td>
+<td>classroom/image-00033.jpg</td>
+<td>classroom</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>118.269402</td>
+<td>0.024765</td>
+<td>0.174779</td>
+<td>0.002736</td>
+<td>0.002090</td>
+<td>0.005656</td>
+<td>0.002162</td>
+<td>0.176066</td>
+<td>0.464676</td>
+<td>0.037064</td>
+<td>classroom/image-00034.jpg</td>
+<td>classroom</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>113.112349</td>
+<td>0.140396</td>
+<td>0.253906</td>
+<td>0.000010</td>
+<td>0.000000</td>
+<td>0.000743</td>
+<td>0.000249</td>
+<td>0.121999</td>
+<td>0.234400</td>
+<td>0.022532</td>
+<td>classroom/image-00035.jpg</td>
+<td>classroom</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>119.475637</td>
+<td>0.000300</td>
+<td>0.041911</td>
+<td>0.000651</td>
+<td>0.000300</td>
+<td>0.000270</td>
+<td>0.000005</td>
+<td>0.118713</td>
+<td>0.584442</td>
+<td>0.022873</td>
+<td>classroom/image-00036.jpg</td>
+<td>classroom</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1214</td>
+<td>106.800742</td>
+<td>0.052831</td>
+<td>0.124557</td>
+<td>0.007136</td>
+<td>0.185760</td>
+<td>0.110814</td>
+<td>0.037964</td>
+<td>0.092183</td>
+<td>0.079783</td>
+<td>0.002213</td>
+<td>plant/image-01187.jpg</td>
+<td>plant</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1215</td>
+<td>107.501909</td>
+<td>0.171951</td>
+<td>0.167521</td>
+<td>0.087067</td>
+<td>0.066004</td>
+<td>0.016215</td>
+<td>0.043696</td>
+<td>0.065506</td>
+<td>0.099533</td>
+<td>0.007731</td>
+<td>plant/image-01188.jpg</td>
+<td>plant</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1216</td>
+<td>109.005669</td>
+<td>0.002243</td>
+<td>0.201828</td>
+<td>0.118546</td>
+<td>0.022222</td>
+<td>0.009394</td>
+<td>0.000015</td>
+<td>0.052439</td>
+<td>0.347214</td>
+<td>0.065165</td>
+<td>plant/image-01189.jpg</td>
+<td>plant</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1217</td>
+<td>97.705373</td>
+<td>0.102814</td>
+<td>0.151967</td>
+<td>0.135773</td>
+<td>0.036494</td>
+<td>0.001790</td>
+<td>0.000224</td>
+<td>0.115438</td>
+<td>0.234802</td>
+<td>0.016449</td>
+<td>plant/image-01190.jpg</td>
+<td>plant</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1218</td>
+<td>110.972504</td>
+<td>0.142960</td>
+<td>0.121735</td>
+<td>0.088328</td>
+<td>0.027420</td>
+<td>0.004339</td>
+<td>0.000183</td>
+<td>0.077886</td>
+<td>0.273107</td>
+<td>0.065674</td>
+<td>plant/image-01191.jpg</td>
+<td>plant</td>
+</tr>
+</tbody>
+</table>
+
+<p>1219 rows × 12 columns</p>
+</div>
+</div>
+</div>
+<p>Go through the colors and see what the most red, orange, etc. images are in the corpus.</p>
+<div id="3a81e393" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="24">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> df_features.sort_values(<span class="st">"proportion_red"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>show_images(temp[<span class="st">"path"</span>], temp[<span class="st">"label"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook14a_files/figure-html/cell-25-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Now, let’s use these to build a model:</p>
+<div id="40a99641" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="25">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> df[<span class="st">"label"</span>]</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df_features.iloc[:,:<span class="dv">10</span>]</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(X, y, test_size<span class="op">=</span><span class="fl">0.25</span>, stratify<span class="op">=</span>y)</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> LogisticRegressionCV(max_iter<span class="op">=</span><span class="dv">10000</span>)</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>model.fit(X_train, y_train)</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>y_pred_lreg <span class="op">=</span> model.predict(X_test)</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="op">-</span> accuracy_score(y_test, y_pred_lreg)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="24">
+<pre><code>0.5377049180327869</code></pre>
+</div>
+</div>
+<p>It still is far from perfect, but it does get a little bit better. The error rate is actually less convincing than looking at the confusion matrix:</p>
+<div id="2a1edb8f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="26">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>ConfusionMatrixDisplay.from_predictions(</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    y_test,</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    y_pred_lreg,</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    display_labels<span class="op">=</span>model.classes_</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="25">
+<pre><code>&lt;sklearn.metrics._plot.confusion_matrix.ConfusionMatrixDisplay at 0x1277ee350&gt;</code></pre>
+</div>
+</div>
+<p>Let’s re-build the prediction matrix:</p>
+<div id="e8881cb3" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="27">
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> pd.DataFrame(model.predict_proba(X))</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>pred.columns <span class="op">=</span> model.classes_</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>pred[<span class="st">'path'</span>] <span class="op">=</span> df_features[<span class="st">'path'</span>] </span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>pred[<span class="st">'label'</span>] <span class="op">=</span> df_features[<span class="st">'label'</span>] </span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>pred[<span class="st">'pred'</span>] <span class="op">=</span> model.predict(X) </span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>pred</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="26">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">classroom</th>
+<th data-quarto-table-cell-role="th">dog</th>
+<th data-quarto-table-cell-role="th">food</th>
+<th data-quarto-table-cell-role="th">hand</th>
+<th data-quarto-table-cell-role="th">object</th>
+<th data-quarto-table-cell-role="th">plant</th>
+<th data-quarto-table-cell-role="th">path</th>
+<th data-quarto-table-cell-role="th">label</th>
+<th data-quarto-table-cell-role="th">pred</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>0.601452</td>
+<td>0.021685</td>
+<td>0.134306</td>
+<td>0.033526</td>
+<td>0.180371</td>
+<td>0.028660</td>
+<td>classroom/image-00032.jpg</td>
+<td>classroom</td>
+<td>classroom</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>0.484124</td>
+<td>0.040749</td>
+<td>0.167962</td>
+<td>0.063594</td>
+<td>0.209106</td>
+<td>0.034466</td>
+<td>classroom/image-00033.jpg</td>
+<td>classroom</td>
+<td>classroom</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>0.235350</td>
+<td>0.036593</td>
+<td>0.336398</td>
+<td>0.088757</td>
+<td>0.262635</td>
+<td>0.040266</td>
+<td>classroom/image-00034.jpg</td>
+<td>classroom</td>
+<td>food</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>0.209666</td>
+<td>0.072084</td>
+<td>0.252893</td>
+<td>0.116422</td>
+<td>0.253919</td>
+<td>0.095016</td>
+<td>classroom/image-00035.jpg</td>
+<td>classroom</td>
+<td>object</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>0.549619</td>
+<td>0.036865</td>
+<td>0.153769</td>
+<td>0.047840</td>
+<td>0.176884</td>
+<td>0.035023</td>
+<td>classroom/image-00036.jpg</td>
+<td>classroom</td>
+<td>classroom</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1214</td>
+<td>0.000104</td>
+<td>0.004975</td>
+<td>0.074612</td>
+<td>0.024594</td>
+<td>0.126059</td>
+<td>0.769656</td>
+<td>plant/image-01187.jpg</td>
+<td>plant</td>
+<td>plant</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1215</td>
+<td>0.000600</td>
+<td>0.012909</td>
+<td>0.132748</td>
+<td>0.025045</td>
+<td>0.102473</td>
+<td>0.726226</td>
+<td>plant/image-01188.jpg</td>
+<td>plant</td>
+<td>plant</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1216</td>
+<td>0.050534</td>
+<td>0.034935</td>
+<td>0.109642</td>
+<td>0.308971</td>
+<td>0.153358</td>
+<td>0.342560</td>
+<td>plant/image-01189.jpg</td>
+<td>plant</td>
+<td>plant</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1217</td>
+<td>0.009194</td>
+<td>0.039171</td>
+<td>0.133304</td>
+<td>0.205506</td>
+<td>0.163395</td>
+<td>0.449430</td>
+<td>plant/image-01190.jpg</td>
+<td>plant</td>
+<td>plant</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1218</td>
+<td>0.013112</td>
+<td>0.040416</td>
+<td>0.087991</td>
+<td>0.266021</td>
+<td>0.226003</td>
+<td>0.366456</td>
+<td>plant/image-01191.jpg</td>
+<td>plant</td>
+<td>plant</td>
+</tr>
+</tbody>
+</table>
+
+<p>1219 rows × 9 columns</p>
+</div>
+</div>
+</div>
+<p>Now, lets the task we did last time. What are the most “planty” images? What is the way the model is trying to identify Roux?</p>
+<div id="b9fa3a71" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="28">
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> pred.sort_values(<span class="st">"plant"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>show_images(temp[<span class="st">"path"</span>], temp[<span class="st">"plant"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook14a_files/figure-html/cell-29-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook14a_files/figure-html/cell-29-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Finally, it can be useful to look at the highest scores that are <em>wrong</em>. Take a look at the wrong plant predictions:</p>
+<div id="8ec346cf" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="29">
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> pred.query(<span class="st">"label != pred"</span>).sort_values(<span class="st">"plant"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>show_images(temp[<span class="st">"path"</span>], temp[<span class="st">"plant"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook14a_files/figure-html/cell-30-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>What’s going on here?</p>
+
+
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

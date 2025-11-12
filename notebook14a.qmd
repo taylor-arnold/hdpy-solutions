@@ -474,6 +474,7 @@ Finally, it can be useful to look at the highest scores that are *wrong*.
 Take a look at the wrong plant predictions:
 
 ```{python}
+#| tags: [noclear]
 temp = pred.query("label != pred").sort_values("plant", ascending=False)
 show_images(temp["path"], temp["plant"])
 ```
