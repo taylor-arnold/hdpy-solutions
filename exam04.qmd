@@ -1,0 +1,189 @@
+I'll load the libraries:
+
+```{python}
+#| tags: [noclear]
+import pandas as pd
+import numpy as np
+from plotnine import *
+
+theme_set(theme_minimal())
+ubase = "https://raw.githubusercontent.com/distant-viewing/hdpy/refs/heads/main/"
+```
+
+And the datasets.
+
+```{python}
+#| tags: [noclear]
+competition = pd.read_csv(ubase + "data/curling-competition.csv")
+competitors = pd.read_csv(ubase + "data/curling-competitors.csv")
+ends = pd.read_csv(ubase + "data/curling-ends.csv")
+games = pd.read_csv(ubase + "data/curling-games.csv")
+stones = pd.read_csv(ubase + "data/curling-stones.csv")
+teams = pd.read_csv(ubase + "data/curling-teams.csv")
+```
+
+And I need to modify the games dataset to match the one on the exam:
+
+```{python}
+games.loc[:, "WinnerStr"] = games["ResultStr1"]
+games.loc[:, "LoserStr"] = games["ResultStr2"]
+games.loc[:, "WinnerID"] = games["TeamID1"]
+games.loc[:, "LoserID"] = games["TeamID2"]
+
+team_2_won = (games["ResultStr1"] < games["ResultStr2"])
+games.loc[team_2_won, "WinnerStr"] = games["ResultStr2"]
+games.loc[team_2_won, "LoserStr"] = games["ResultStr1"]
+games.loc[team_2_won, "WinnerID"] = games["TeamID2"]
+games.loc[team_2_won, "LoserID"] = games["TeamID1"]
+
+games = games.filter(items=[
+    "CompetitionID", "SessionID", "GameID", "GroupID", "WinnerStr", "LoserStr", "Winner", "WinnerID", "LoserID"
+])
+games
+```
+
+Here are the questions and answers:
+
+<hr>
+
+**1. Create a table that counts the number of teams in each competition (CompetitionID).**
+
+```{python}
+(
+    teams
+    .groupby("CompetitionID")
+    .agg(
+        num_teams = ("TeamID", "count")
+    )
+    .reset_index()
+)
+```
+
+<hr>
+
+**2. Create a table showing the number of times each player participated in a competition (in other words, shows up on the competitors table). Sort the results from the largest number to the smallest number.**
+
+```{python}
+(
+    competitors
+    .groupby("Reportingname")
+    .agg(
+        num_comps = ("Reportingname", "count")
+    )
+    .reset_index()
+)
+```
+
+<hr>
+
+**3. Compute a table that gives the average result of an end based on whether a power play was called. In other words, the result will have one row for power play called and another row for no power play called.**
+
+```{python}
+(
+    ends
+    .groupby("PowerPlay")
+    .agg(
+        result_mean = ("Result", "mean")
+    )
+    .reset_index()
+)
+```
+
+<hr>
+
+**4. Compute the score difference (winner - loser) of each game and then take the average difference by competition. Sort the results in ascending order.**
+
+```{python}
+(
+    games
+    .eval("diff = WinnerStr - LoserStr")
+    .groupby("CompetitionID")
+    .agg(
+        diff_avg = ("diff", "mean")
+    )
+    .reset_index()
+)
+```
+
+<hr>
+
+**5. Create a text plot where the text elements are countries. The label should be the full country name (e.g., "Norway"), the x-axis is given by their highest score when they won and the y-axis their total number of games (when they won).**
+
+```{python}
+temp = (
+    games
+    .merge(teams, left_on = ["CompetitionID", "WinnerID"],
+                  right_on = ["CompetitionID", "TeamID"])
+    .groupby("Name")
+    .agg(
+        num = ("Name", "count"),
+        score_max = ("WinnerStr", "max")
+    )
+    .reset_index()
+)
+
+(
+    ggplot(temp, aes("score_max", "num"))
+    + geom_text(aes(label = "Name"))
+)
+```
+
+<hr>
+
+**6. Compute a table that provides the largest loss (difference of scores) for each team during CompetitionID number 0. If a team never loses, they do not need to be on the table.**
+
+```{python}
+(
+    games
+    .query("CompetitionID == 0")
+    .eval("diff = WinnerStr - LoserStr")
+    .groupby("LoserID")
+    .agg(
+        score_worse = ("diff", "max")
+    )
+    .reset_index()
+)
+```
+
+<hr>
+
+**7. Compute the average score (Result) for each value of EndID. There are two interpretations of this; I will accept either.**
+
+```{python}
+(
+    ends
+    .groupby("EndID")
+    .agg(
+        result_mean = ("Result", "mean")
+    )
+    .reset_index()
+)
+```
+
+Note: It would also be correct (and really, probably "more" correct) to 
+multiply these results by two with `.eval()` if wanted the total points scored
+*by either team* in an End. Here we have the average points scored by a particular
+team.
+
+<hr>
+
+**8. Produce a plot with each country (NOC) on the y-axis and their average score when they win on the x-axis. Note: These are countries NOT teams. Sort the labels in the plot by the average score (any direction).**
+
+```{python}
+temp = (
+    games
+    .merge(teams, left_on = ["CompetitionID", "WinnerID"],
+                  right_on = ["CompetitionID", "TeamID"])
+    .groupby("NOC")
+    .agg(
+        score_mean = ("WinnerStr", "mean")
+    )
+    .reset_index()
+)
+(
+    ggplot(temp, aes("score_mean", "reorder(NOC, score_mean)"))
+    + geom_point()
+)
+```
+
+

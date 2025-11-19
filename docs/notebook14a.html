@@ -245,6 +245,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook16a.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./exam04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">exam04.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -261,7 +267,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="task-1-keylogs-predict-duration" class="level2">
 <h2 class="anchored" data-anchor-id="task-1-keylogs-predict-duration">1. Task 1: Keylogs, Predict Duration</h2>
 <p>Before we get to images, let’s see an example of predictive models for the keylogs dataset. We will investigate two different tasks. To start, load all of the keylogging data into Python:</p>
-<div id="7ea1e559" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div id="2ffd53d7" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>klog <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/keylog_class.csv.bz2"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>klog</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -472,7 +478,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>As we did last time, we need to conver this dataset into a new form that has each letter typed as a unit of observation.</p>
-<div id="03f5f950" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div id="57fa59c5" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>letters <span class="op">=</span> (</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    klog</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">'type == "down" or type == "up"'</span>)</span>
@@ -705,12 +711,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, lets try to predict how long someone will hold down a key based on the gap between the following and the next key:</p>
-<div id="1ca6d492" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
+<div id="6f41616f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> letters[[<span class="st">"gap"</span>, <span class="st">"gap_last"</span>]]</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> letters[<span class="st">"duration"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Now, fit the model:</p>
-<div id="2c7adb82" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
+<div id="28c091a1" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(X, y, test_size<span class="op">=</span><span class="fl">0.25</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> ElasticNetCV()</span>
@@ -1326,15 +1332,15 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </div>
 </div>
 <p>And then see how well it does in the prediction task:</p>
-<div id="34ebcadc" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="6">
+<div id="2625557f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>y_pred_enet <span class="op">=</span> model.predict(X_test)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>mean_squared_error(y_test, y_pred_enet)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
-<pre><code>1026.6815996615858</code></pre>
+<pre><code>983.1311555528013</code></pre>
 </div>
 </div>
 <p>Notice that it is hard to grasp whether this is a good or a bad value. Maybe a plot would help:</p>
-<div id="c1d41c41" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="7">
+<div id="6c5f461b" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>letters[<span class="st">"pred"</span>] <span class="op">=</span> model.predict(X)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    ggplot(letters, aes(<span class="st">"duration"</span>, <span class="st">"pred"</span>))</span>
@@ -1351,7 +1357,7 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </div>
 <p>Would you say that we are able to predict the duration well?</p>
 <p>We can extend this code to the case where we want to predict which task is being performed based on the duration and the two gaps. Here is the code:</p>
-<div id="3f7ffbca" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="8">
+<div id="e39129cf" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> letters[[<span class="st">"duration"</span>, <span class="st">"gap_last"</span>, <span class="st">"gap"</span>]]</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> letters[<span class="st">"task"</span>]</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1362,26 +1368,26 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>y_pred_lreg <span class="op">=</span> model.predict(X_test)</span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="op">-</span> accuracy_score(y_test, y_pred_lreg)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
-<pre><code>0.4426527958387516</code></pre>
+<pre><code>0.4420026007802341</code></pre>
 </div>
 </div>
 <p>Is this a good rate? Let’s confirm with a confusion matrix:</p>
-<div id="06d0a12c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="9">
+<div id="045b171f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>ConfusionMatrixDisplay.from_predictions(</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    y_test,</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    y_pred_lreg,</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    display_labels<span class="op">=</span>model.classes_</span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
-<pre><code>&lt;sklearn.metrics._plot.confusion_matrix.ConfusionMatrixDisplay at 0x1255930e0&gt;</code></pre>
+<pre><code>&lt;sklearn.metrics._plot.confusion_matrix.ConfusionMatrixDisplay at 0x1111a30e0&gt;</code></pre>
 </div>
 </div>
 <p>You will likely see that we can do a little bit better than random guessing, but not by much.</p>
 <p>If you are curious, here are the parameters that the model selected for the coefficents of the three variables.</p>
-<div id="9f1139aa" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="10">
+<div id="050bf715" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>model.coef_</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="10">
-<pre><code>array([[0.00109614, 0.00038478, 0.00132287]])</code></pre>
+<pre><code>array([[0.00141064, 0.00042306, 0.00133577]])</code></pre>
 </div>
 </div>
 <p>Notice that because of the different scales, it is hard to figure out which one is the best predictor.</p>
@@ -1389,12 +1395,12 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 <section id="class-image-dataset" class="level2">
 <h2 class="anchored" data-anchor-id="class-image-dataset">2. Class Image Dataset</h2>
 <p>Next, let’s work with the class image dataset. To start, we need to donwload the dataset and unzip all of the images. We can do that with the following line of code:</p>
-<div id="ff12ba62" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="11">
+<div id="932b846f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span> wget <span class="op">-</span>nc humanitiesdata.org<span class="op">/</span>images.<span class="bu">zip</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="op">!</span> unzip images.<span class="bu">zip</span> <span class="op">-</span>d .</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Next, read the image metadata.</p>
-<div id="037f8471" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="12">
+<div id="8e839973" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/image_catalog.csv"</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="11">
@@ -1485,7 +1491,7 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </div>
 </div>
 <p>It will be useful to actually look at some of the images. Run the following code to have a function that allows us to visualize a set of up to 12 images.</p>
-<div id="c775c289" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="13">
+<div id="d9632e7c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_images(paths, labels):</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    paths <span class="op">=</span> paths.values<span class="op">;</span> labels <span class="op">=</span> labels.values</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">min</span>(<span class="dv">12</span>, <span class="bu">len</span>(paths), <span class="bu">len</span>(labels))</span>
@@ -1500,7 +1506,7 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 <span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Here is an example of how to look at twelve random images. Run it a bunch of times to get a sence for what the data looks like.</p>
-<div id="059bd646" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="14">
+<div id="901c544c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> df.sample(n<span class="op">=</span><span class="dv">12</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>show_images(temp[<span class="st">"path"</span>], temp[<span class="st">"label"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
@@ -1519,7 +1525,7 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </div>
 </div>
 <p>Next, we want to build a predictive model that use the images themselves to predict the <em>type</em> of image. That is, which of the six sets what the image uploaded in to. But, we can’t (easily) but the full iamges into a linear model. We need, instead, to create numeric summarisations of the images. An easy way to do this is to compute the average and median brightness of the images. Here is the code that cycles through all of the images and then creates a new dataset with these columns, which we could then use for prediction.</p>
-<div id="d7a1a6df" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="15">
+<div id="dc0cba8b" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>avg_values <span class="op">=</span> []</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>med_values <span class="op">=</span> []</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1637,7 +1643,7 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </div>
 </div>
 <p>Before we jump to doing prediction, use the code below to see the darkest images in the collection. Modify the code to also see the brightest.</p>
-<div id="08645391" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="16">
+<div id="e4f8fd12" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> df_features.sort_values(<span class="st">"med_pixel_value"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>show_images(temp[<span class="st">"path"</span>], temp[<span class="st">"label"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
@@ -1649,7 +1655,7 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </div>
 </div>
 <p>Now, let’s fit a model on these new columns that we created:</p>
-<div id="1fb308ff" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="17">
+<div id="7cb78f00" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="17">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> df[<span class="st">"label"</span>]</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df_features[[<span class="st">"avg_pixel_value"</span>, <span class="st">"med_pixel_value"</span>]]</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(X, y, test_size<span class="op">=</span><span class="fl">0.25</span>, stratify<span class="op">=</span>y)</span>
@@ -2277,27 +2283,27 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </div>
 </div>
 <p>Once the model is fit, we can see it’s accuracy:</p>
-<div id="990e999c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="18">
+<div id="77888cfe" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="18">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>y_pred_lreg <span class="op">=</span> model.predict(X_test)</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="op">-</span> accuracy_score(y_test, y_pred_lreg)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="17">
-<pre><code>0.6819672131147541</code></pre>
+<pre><code>0.6950819672131148</code></pre>
 </div>
 </div>
 <p>It is not perfect by any means, but it is better than random guessing. Here is the confusion matrix:</p>
-<div id="4cd380b7" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="19">
+<div id="a2e9f8c4" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="19">
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>ConfusionMatrixDisplay.from_predictions(</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    y_test,</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    y_pred_lreg,</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    display_labels<span class="op">=</span>model.classes_</span>
 <span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="18">
-<pre><code>&lt;sklearn.metrics._plot.confusion_matrix.ConfusionMatrixDisplay at 0x1273ba490&gt;</code></pre>
+<pre><code>&lt;sklearn.metrics._plot.confusion_matrix.ConfusionMatrixDisplay at 0x11450f9d0&gt;</code></pre>
 </div>
 </div>
 <p>What categories is it best and worst at predicting?</p>
 <p>We can construct a dataset that has the predicted probabilities of all six categories:</p>
-<div id="6ace8189" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="20">
+<div id="d22bca93" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="20">
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> pd.DataFrame(model.predict_proba(X))</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>pred.columns <span class="op">=</span> model.classes_</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>pred[<span class="st">'path'</span>] <span class="op">=</span> df_features[<span class="st">'path'</span>] </span>
@@ -2324,56 +2330,56 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
-<td>0.203848</td>
-<td>0.054787</td>
-<td>0.239952</td>
-<td>0.195807</td>
-<td>0.237168</td>
-<td>0.068438</td>
+<td>0.217417</td>
+<td>0.049899</td>
+<td>0.244426</td>
+<td>0.162942</td>
+<td>0.274360</td>
+<td>0.050956</td>
 <td>classroom/image-00032.jpg</td>
 <td>classroom</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
-<td>0.176921</td>
-<td>0.043953</td>
-<td>0.235311</td>
-<td>0.202825</td>
-<td>0.230402</td>
-<td>0.110587</td>
+<td>0.172392</td>
+<td>0.043400</td>
+<td>0.245628</td>
+<td>0.193045</td>
+<td>0.250367</td>
+<td>0.095169</td>
 <td>classroom/image-00033.jpg</td>
 <td>classroom</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
-<td>0.339990</td>
-<td>0.038867</td>
-<td>0.217857</td>
-<td>0.158015</td>
-<td>0.165596</td>
-<td>0.079675</td>
+<td>0.425065</td>
+<td>0.046289</td>
+<td>0.191696</td>
+<td>0.108248</td>
+<td>0.173683</td>
+<td>0.055019</td>
 <td>classroom/image-00034.jpg</td>
 <td>classroom</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
-<td>0.347387</td>
-<td>0.033425</td>
-<td>0.211954</td>
-<td>0.154251</td>
-<td>0.153737</td>
-<td>0.099246</td>
+<td>0.433279</td>
+<td>0.043395</td>
+<td>0.185600</td>
+<td>0.109181</td>
+<td>0.156025</td>
+<td>0.072520</td>
 <td>classroom/image-00035.jpg</td>
 <td>classroom</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
-<td>0.301221</td>
-<td>0.040248</td>
-<td>0.224084</td>
-<td>0.168423</td>
-<td>0.179258</td>
-<td>0.086766</td>
+<td>0.363656</td>
+<td>0.046972</td>
+<td>0.207590</td>
+<td>0.125591</td>
+<td>0.192381</td>
+<td>0.063810</td>
 <td>classroom/image-00036.jpg</td>
 <td>classroom</td>
 </tr>
@@ -2390,56 +2396,56 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">1214</td>
-<td>0.223680</td>
-<td>0.026297</td>
-<td>0.209801</td>
-<td>0.174489</td>
-<td>0.165737</td>
-<td>0.199995</td>
+<td>0.232162</td>
+<td>0.035917</td>
+<td>0.206829</td>
+<td>0.169114</td>
+<td>0.161532</td>
+<td>0.194447</td>
 <td>plant/image-01187.jpg</td>
 <td>plant</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1215</td>
-<td>0.181459</td>
-<td>0.025749</td>
-<td>0.208475</td>
-<td>0.182521</td>
-<td>0.175487</td>
-<td>0.226310</td>
+<td>0.169832</td>
+<td>0.032952</td>
+<td>0.209488</td>
+<td>0.190488</td>
+<td>0.166483</td>
+<td>0.230757</td>
 <td>plant/image-01188.jpg</td>
 <td>plant</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">1216</td>
-<td>0.114225</td>
-<td>0.023843</td>
-<td>0.198574</td>
-<td>0.193027</td>
-<td>0.190385</td>
-<td>0.279946</td>
+<td>0.083237</td>
+<td>0.025658</td>
+<td>0.199465</td>
+<td>0.225097</td>
+<td>0.164422</td>
+<td>0.302121</td>
 <td>plant/image-01189.jpg</td>
 <td>plant</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1217</td>
-<td>0.209195</td>
-<td>0.018811</td>
-<td>0.187833</td>
-<td>0.158930</td>
-<td>0.138328</td>
-<td>0.286904</td>
+<td>0.205316</td>
+<td>0.028719</td>
+<td>0.179042</td>
+<td>0.161226</td>
+<td>0.122721</td>
+<td>0.302976</td>
 <td>plant/image-01190.jpg</td>
 <td>plant</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">1218</td>
-<td>0.151624</td>
-<td>0.027690</td>
-<td>0.211783</td>
-<td>0.193105</td>
-<td>0.192893</td>
-<td>0.222904</td>
+<td>0.130315</td>
+<td>0.031964</td>
+<td>0.216595</td>
+<td>0.210182</td>
+<td>0.182115</td>
+<td>0.228829</td>
 <td>plant/image-01191.jpg</td>
 <td>plant</td>
 </tr>
@@ -2451,7 +2457,7 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </div>
 </div>
 <p>One thing we can do with this data is to try to understand how the model works by looking at the images with the highest probability of being each class. Here are the most “classroomy” images:</p>
-<div id="65923f85" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="21">
+<div id="4c612ab6" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="21">
 <div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> pred.sort_values(<span class="st">"classroom"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>show_images(temp[<span class="st">"path"</span>], temp[<span class="st">"classroom"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
@@ -2474,7 +2480,7 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 <section id="images-with-color-histograms" class="level2">
 <h2 class="anchored" data-anchor-id="images-with-color-histograms">3. Images with Color Histograms</h2>
 <p>We will finish by generating some more complex numeric features from the images. Here is a function that computes the percentage of different colors in the image:</p>
-<div id="defa8bb9" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="22">
+<div id="f59e50d4" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="22">
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_color_props(img: Image.Image):</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns a dict with:</span></span>
@@ -2569,7 +2575,7 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 <span id="cb27-92"><a href="#cb27-92" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> props</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>We will apply it here, similarly to what we did before:</p>
-<div id="21f36a6b" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="23">
+<div id="ed02103b" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="23">
 <div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>feature_rows <span class="op">=</span> []</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, row <span class="kw">in</span> df.iterrows():</span>
@@ -2779,7 +2785,7 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </div>
 </div>
 <p>Go through the colors and see what the most red, orange, etc. images are in the corpus.</p>
-<div id="3a81e393" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="24">
+<div id="adb9db4d" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="24">
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> df_features.sort_values(<span class="st">"proportion_red"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>show_images(temp[<span class="st">"path"</span>], temp[<span class="st">"label"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
@@ -2791,7 +2797,7 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </div>
 </div>
 <p>Now, let’s use these to build a model:</p>
-<div id="40a99641" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="25">
+<div id="49b23b6d" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="25">
 <div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> df[<span class="st">"label"</span>]</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df_features.iloc[:,:<span class="dv">10</span>]</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(X, y, test_size<span class="op">=</span><span class="fl">0.25</span>, stratify<span class="op">=</span>y)</span>
@@ -2802,22 +2808,22 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 <span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>y_pred_lreg <span class="op">=</span> model.predict(X_test)</span>
 <span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="op">-</span> accuracy_score(y_test, y_pred_lreg)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="24">
-<pre><code>0.5377049180327869</code></pre>
+<pre><code>0.5180327868852459</code></pre>
 </div>
 </div>
 <p>It still is far from perfect, but it does get a little bit better. The error rate is actually less convincing than looking at the confusion matrix:</p>
-<div id="2a1edb8f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="26">
+<div id="f9d3942f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="26">
 <div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>ConfusionMatrixDisplay.from_predictions(</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    y_test,</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    y_pred_lreg,</span>
 <span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    display_labels<span class="op">=</span>model.classes_</span>
 <span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="25">
-<pre><code>&lt;sklearn.metrics._plot.confusion_matrix.ConfusionMatrixDisplay at 0x1277ee350&gt;</code></pre>
+<pre><code>&lt;sklearn.metrics._plot.confusion_matrix.ConfusionMatrixDisplay at 0x1146d3d90&gt;</code></pre>
 </div>
 </div>
 <p>Let’s re-build the prediction matrix:</p>
-<div id="e8881cb3" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="27">
+<div id="4cc46375" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="27">
 <div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> pd.DataFrame(model.predict_proba(X))</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>pred.columns <span class="op">=</span> model.classes_</span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>pred[<span class="st">'path'</span>] <span class="op">=</span> df_features[<span class="st">'path'</span>] </span>
@@ -2846,60 +2852,60 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
-<td>0.601452</td>
-<td>0.021685</td>
-<td>0.134306</td>
-<td>0.033526</td>
-<td>0.180371</td>
-<td>0.028660</td>
+<td>0.526677</td>
+<td>0.038795</td>
+<td>0.114584</td>
+<td>0.046604</td>
+<td>0.239168</td>
+<td>0.034173</td>
 <td>classroom/image-00032.jpg</td>
 <td>classroom</td>
 <td>classroom</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
-<td>0.484124</td>
-<td>0.040749</td>
-<td>0.167962</td>
-<td>0.063594</td>
-<td>0.209106</td>
-<td>0.034466</td>
+<td>0.499175</td>
+<td>0.028482</td>
+<td>0.152112</td>
+<td>0.053299</td>
+<td>0.228894</td>
+<td>0.038038</td>
 <td>classroom/image-00033.jpg</td>
 <td>classroom</td>
 <td>classroom</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
-<td>0.235350</td>
-<td>0.036593</td>
-<td>0.336398</td>
-<td>0.088757</td>
-<td>0.262635</td>
-<td>0.040266</td>
+<td>0.226457</td>
+<td>0.038812</td>
+<td>0.316371</td>
+<td>0.083161</td>
+<td>0.293371</td>
+<td>0.041829</td>
 <td>classroom/image-00034.jpg</td>
 <td>classroom</td>
 <td>food</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
-<td>0.209666</td>
-<td>0.072084</td>
-<td>0.252893</td>
-<td>0.116422</td>
-<td>0.253919</td>
-<td>0.095016</td>
+<td>0.153319</td>
+<td>0.079302</td>
+<td>0.241169</td>
+<td>0.128135</td>
+<td>0.306548</td>
+<td>0.091527</td>
 <td>classroom/image-00035.jpg</td>
 <td>classroom</td>
 <td>object</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
-<td>0.549619</td>
-<td>0.036865</td>
-<td>0.153769</td>
-<td>0.047840</td>
-<td>0.176884</td>
-<td>0.035023</td>
+<td>0.553778</td>
+<td>0.024928</td>
+<td>0.135843</td>
+<td>0.036775</td>
+<td>0.207911</td>
+<td>0.040766</td>
 <td>classroom/image-00036.jpg</td>
 <td>classroom</td>
 <td>classroom</td>
@@ -2918,60 +2924,60 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">1214</td>
-<td>0.000104</td>
-<td>0.004975</td>
-<td>0.074612</td>
-<td>0.024594</td>
-<td>0.126059</td>
-<td>0.769656</td>
+<td>0.000206</td>
+<td>0.008849</td>
+<td>0.063418</td>
+<td>0.029700</td>
+<td>0.149957</td>
+<td>0.747871</td>
 <td>plant/image-01187.jpg</td>
 <td>plant</td>
 <td>plant</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1215</td>
-<td>0.000600</td>
-<td>0.012909</td>
-<td>0.132748</td>
-<td>0.025045</td>
-<td>0.102473</td>
-<td>0.726226</td>
+<td>0.001374</td>
+<td>0.050745</td>
+<td>0.123437</td>
+<td>0.045502</td>
+<td>0.138386</td>
+<td>0.640557</td>
 <td>plant/image-01188.jpg</td>
 <td>plant</td>
 <td>plant</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">1216</td>
-<td>0.050534</td>
-<td>0.034935</td>
-<td>0.109642</td>
-<td>0.308971</td>
-<td>0.153358</td>
-<td>0.342560</td>
+<td>0.121807</td>
+<td>0.034352</td>
+<td>0.101796</td>
+<td>0.214447</td>
+<td>0.134299</td>
+<td>0.393300</td>
 <td>plant/image-01189.jpg</td>
 <td>plant</td>
 <td>plant</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1217</td>
-<td>0.009194</td>
-<td>0.039171</td>
-<td>0.133304</td>
-<td>0.205506</td>
-<td>0.163395</td>
-<td>0.449430</td>
+<td>0.023938</td>
+<td>0.044086</td>
+<td>0.126535</td>
+<td>0.177415</td>
+<td>0.184779</td>
+<td>0.443247</td>
 <td>plant/image-01190.jpg</td>
 <td>plant</td>
 <td>plant</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">1218</td>
-<td>0.013112</td>
-<td>0.040416</td>
-<td>0.087991</td>
-<td>0.266021</td>
-<td>0.226003</td>
-<td>0.366456</td>
+<td>0.021332</td>
+<td>0.059934</td>
+<td>0.088788</td>
+<td>0.253440</td>
+<td>0.210459</td>
+<td>0.366048</td>
 <td>plant/image-01191.jpg</td>
 <td>plant</td>
 <td>plant</td>
@@ -2984,7 +2990,7 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </div>
 </div>
 <p>Now, lets the task we did last time. What are the most “planty” images? What is the way the model is trying to identify Roux?</p>
-<div id="b9fa3a71" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="28">
+<div id="cfb106ef" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="28">
 <div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> pred.sort_values(<span class="st">"plant"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>show_images(temp[<span class="st">"path"</span>], temp[<span class="st">"plant"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
@@ -3003,7 +3009,7 @@ document.querySelectorAll('.fa-regular.fa-copy').forEach(function(element) {
 </div>
 </div>
 <p>Finally, it can be useful to look at the highest scores that are <em>wrong</em>. Take a look at the wrong plant predictions:</p>
-<div id="8ec346cf" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="29">
+<div id="a535d8ad" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="29">
 <div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> pred.query(<span class="st">"label != pred"</span>).sort_values(<span class="st">"plant"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>show_images(temp[<span class="st">"path"</span>], temp[<span class="st">"plant"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">

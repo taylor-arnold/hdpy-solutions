@@ -245,6 +245,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook16a.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./exam04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">exam04.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -258,11 +264,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>We will use the pingouin module again today. Because Google Colab restarts a fresh session each time we use it, we need to re-load the module just as we did last time.</p>
-<div id="7145777e" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
+<div id="0244020f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span> pip install pingouin</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Then, we can install pingouin as well as all of the other modules that we need for today.</p>
-<div id="37f393aa" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
+<div id="1f3914ab" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pingouin <span class="im">as</span> pg</span>
@@ -274,7 +280,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="read-data-and-pre-process" class="level2">
 <h2 class="anchored" data-anchor-id="read-data-and-pre-process">1. Read Data and Pre-process</h2>
 <p>As before, we will start by reading the keylog dataset. This is similar to last time, except that it has two extra columns: one for the writing id (I decided to use generic numbers rather than your usual ones).</p>
-<div id="5a3559c4" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div id="90c8e843" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>klog <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/keylog_class.csv.bz2"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>klog</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -485,7 +491,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Then, we will create a dataset with each “letter” (in a general sense; could also be a digit, punctionation mark, or even a backspace) as the unit of observation:</p>
-<div id="2d923d87" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
+<div id="0f9aa1da" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>letters <span class="op">=</span> (</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    klog</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">'type == "down" or type == "up"'</span>)</span>
@@ -703,7 +709,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And finally, also a dataset of the words:</p>
-<div id="4c399dba" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
+<div id="a14b8249" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>words <span class="op">=</span> (</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    letters</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    .assign(</span>
@@ -876,7 +882,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="comparing-the-copy-and-write-tasks" class="level2">
 <h2 class="anchored" data-anchor-id="comparing-the-copy-and-write-tasks">2. Comparing the Copy and Write Tasks</h2>
 <p>To start, run a two-sample T-test testing whether the duration that the keys are held is different between the two tasks. If not, which one seems to have a longer duration?</p>
-<div id="498895d4" class="cell" data-execution_count="6">
+<div id="e5015f00" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    letters.loc[letters[<span class="st">"task"</span>] <span class="op">==</span> <span class="st">"copy"</span>, <span class="st">"duration"</span>],</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    letters.loc[letters[<span class="st">"task"</span>] <span class="op">==</span> <span class="st">"write"</span>, <span class="st">"duration"</span>]</span>
@@ -921,11 +927,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="key-duration" class="level2">
 <h2 class="anchored" data-anchor-id="key-duration">3. Key Duration</h2>
 <p>Make a dataset called <code>letter_write</code> that consists of only those rows where the task is the writing task. This should be easy, but we will need this dataset in several questions.</p>
-<div id="ea0a35b5" class="cell" data-execution_count="7">
+<div id="1ac8b8d7" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>letters_write <span class="op">=</span> letters.query(<span class="st">'task == "write"'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Now, use a one-way ANOVA to test whether the average durations of the keys are different based on the key_code value using only the data from the writing task. We will only use this dataset in the rest of this section.</p>
-<div id="fb3754a6" class="cell" data-execution_count="8">
+<div id="c3b2d2eb" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>pg.anova(dv<span class="op">=</span><span class="st">'duration'</span>, between<span class="op">=</span><span class="st">'key_code'</span>, data<span class="op">=</span>letters_write, detailed<span class="op">=</span><span class="va">True</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <div>
@@ -972,7 +978,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Create a dataset called <code>key_code_avg</code> that has the average duration of each key code for the writing task, restricted to only those keys that have at least ten examples.</p>
-<div id="4346eb08" class="cell" data-execution_count="9">
+<div id="099fd855" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>key_code_avg <span class="op">=</span> (</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    letters_write</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"key_code"</span>)</span>
@@ -1221,7 +1227,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Plot the <code>key_code_avg</code> dataset, with average duration on the x-axis and the key code on the y-axis. Reorder the key codes based on the average duration.</p>
-<div id="9d347b6e" class="cell" data-execution_count="10">
+<div id="b401d673" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    ggplot(key_code_avg, aes(<span class="st">"duration_mean"</span>, <span class="st">"reorder(key_code, duration_mean)"</span>))</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_point()</span>
@@ -1239,7 +1245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="key-gap" class="level2">
 <h2 class="anchored" data-anchor-id="key-gap">4. Key Gap</h2>
 <p>There is another value in the table that I added called <code>gap</code> that records the time beteween pushing down one key and pushing down the next. This could be bigger or smaller than the duration for a specific example. Run a two-sample T-test between the gap and duration times. Is there evidence that one is longer than the other on average? Which one?</p>
-<div id="6ac1fe64" class="cell" data-execution_count="11">
+<div id="b9341131" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>pg.ttest(</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    letters[<span class="st">"gap"</span>],</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    letters[<span class="st">"duration"</span>]</span>
@@ -1281,7 +1287,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Create another version of <code>key_code_avg</code>, but this time use the average gap rather than the average duraation. As in the first example, only include key codes that have at least 10 examples.</p>
-<div id="bcc53b13" class="cell" data-execution_count="12">
+<div id="bea20cb5" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>key_code_avg <span class="op">=</span> (</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    letters_write</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    .groupby(<span class="st">"key_code"</span>)</span>
@@ -1530,7 +1536,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Plot, similar to what you did before, the gap mean of each key code with the mean on the x-axis, the key code on the y-axis, and the y-axis reordered by the average gaps.</p>
-<div id="307d3663" class="cell" data-execution_count="13">
+<div id="7e27190d" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    ggplot(key_code_avg, aes(<span class="st">"gap_mean"</span>, <span class="st">"reorder(key_code, gap_mean)"</span>))</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_point()</span>
@@ -1548,7 +1554,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="words" class="level2">
 <h2 class="anchored" data-anchor-id="words">5. Words</h2>
 <p>Take the words dataset and create a new dataset called <code>words_avg</code> that records the average <code>gap_after</code> (the delay between starting a word and starting the next one) based on id and whether a word ends a sentence or not (this is already in the data). Before grouping, filter to only those gaps less than 8000 ms to remove a few large outliers.</p>
-<div id="dcefb2d6" class="cell" data-execution_count="14">
+<div id="ee8d7d78" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>words_avg <span class="op">=</span> (</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    words</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">"task == 'write'"</span>)</span>
@@ -1869,7 +1875,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, plot the gap mean on the x-axis, the id on the y-axis (sorted by the gam mean) and color the points based on the flag <code>end_sent</code>. Use the helper function <code>factor()</code> (much like we do with reorder) to get a better legend of the color.</p>
-<div id="de96dc92" class="cell" data-execution_count="15">
+<div id="c9f1dcbc" class="cell" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    ggplot(words_avg, aes(<span class="st">"gap_mean"</span>, <span class="st">"reorder(id, gap_mean)"</span>))</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_point(aes(color<span class="op">=</span><span class="st">"factor(end_sent)"</span>))</span>
@@ -1887,7 +1893,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="interesting-visualization" class="level2">
 <h2 class="anchored" data-anchor-id="interesting-visualization">6. Interesting Visualization</h2>
 <p>Let’s quickly create an interesting visualzation. Here is the code to compute the cumulative average keys per millisecond throughout the task for a specific typer.</p>
-<div id="4590d92c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="16">
+<div id="86e126af" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>letters_rate <span class="op">=</span> (</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    letters</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">"id == 12"</span>)</span>
@@ -2117,7 +2123,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And here is the plot:</p>
-<div id="4ca7cec5" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="17">
+<div id="9fca6806" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="17">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    ggplot(letters_rate, aes(<span class="st">"time_rel"</span>, <span class="st">"char_per_ms"</span>))</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> geom_line()</span>
@@ -2135,7 +2141,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="contingency-tables" class="level2">
 <h2 class="anchored" data-anchor-id="contingency-tables">7. Contingency Tables</h2>
 <p>We will finish by building a contingency table. Here is a dataset that we can use for this task that just has one row for each typed key and an indicator for when the Baskspace was used:</p>
-<div id="57937502" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="18">
+<div id="d5dc0b35" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="18">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>typed_keys <span class="op">=</span> (</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    klog</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">'type == "down"'</span>)</span>
@@ -2362,13 +2368,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Run a chi-squared test on the contigency table showing whether a key is likely to be a backspace or not vs.&nbsp;whether we are doing the write or copy task. Hint: use the <code>py.chi2_independence</code> function. Save the three output components just as we did in the class notes.</p>
-<div id="192e33ae" class="cell" data-execution_count="19">
+<div id="35580b17" class="cell" data-execution_count="19">
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>expect, obs, stats <span class="op">=</span> pg.chi2_independence(</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  typed_keys, <span class="st">'task'</span>, <span class="st">'is_bspace'</span>, correction<span class="op">=</span><span class="va">False</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Print out the <code>expect</code> table. These are the counts we would <em>expect</em> to get if the relationship between the two variables (task and “is backspace”) are unrelated.</p>
-<div id="617d7c7a" class="cell" data-execution_count="20">
+<div id="e4190da1" class="cell" data-execution_count="20">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>expect</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="19">
 <div>
@@ -2405,7 +2411,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, print out the obs table. What counts are higher/lower than the expected counts? How can you translate this into an observed relationship between the two indicator variables?</p>
-<div id="a932f60c" class="cell" data-execution_count="21">
+<div id="b8baae6a" class="cell" data-execution_count="21">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>obs</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="20">
 <div>
@@ -2442,7 +2448,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Finally, print out the stats from the test:</p>
-<div id="7e2f61d5" class="cell" data-execution_count="22">
+<div id="a22ac151" class="cell" data-execution_count="22">
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>stats</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="21">
 <div>

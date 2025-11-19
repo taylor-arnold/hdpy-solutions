@@ -245,6 +245,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">notebook16a.qmd</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./exam04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">exam04.qmd</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -260,7 +266,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>As last time, we will load in some libraries for doing the modelling of the images.</p>
 <p>We will also create two objects right now that will allow us to apply the concepts from the notes to our image dataset.</p>
 <p>Finally, we also need to grab the image dataset again:</p>
-<div id="8e4061d0" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
+<div id="c10c207d" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span> wget <span class="op">-</span>nc humanitiesdata.org<span class="op">/</span>images.<span class="bu">zip</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">!</span> unzip images.<span class="bu">zip</span> <span class="op">-</span>d .</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -268,7 +274,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="deep-learning-embedding" class="level2">
 <h2 class="anchored" data-anchor-id="deep-learning-embedding">1. Deep Learning Embedding</h2>
 <p>We will load the same metadata as last time:</p>
-<div id="b676c1d1" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
+<div id="130542c2" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(ubase <span class="op">+</span> <span class="st">"data/image_catalog.csv"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -359,22 +365,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And then load the Embedding model that has pre-trained features that we can use for our model.</p>
-<div id="36b7ef49" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
+<div id="11d539bb" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>vit <span class="op">=</span> ViTEmbedder()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>And then, we will apply the embedding to each of the images. This might take a few minutes to finish. Be patient!</p>
-<div id="ba9229a2" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="6">
+<div id="615f8533" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> []</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> <span class="bu">sorted</span>(df[<span class="st">'path'</span>]):</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    X.append(vit(<span class="st">"images/"</span> <span class="op">+</span> p))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>From this point, everything is very similar to what we did last time. We create the training and testing split:</p>
-<div id="88bc9cf2" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="7">
+<div id="1ff5814e" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> df[<span class="st">'label'</span>]</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(X, y, test_size<span class="op">=</span><span class="fl">0.25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>And then run the logistic regression model. Here, I’ve added a few options to make the model more performant with embeddings.</p>
-<div id="302d14af" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="8">
+<div id="e8b9058d" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> LogisticRegressionCV(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    penalty<span class="op">=</span><span class="st">'l2'</span>,</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    max_iter<span class="op">=</span><span class="dv">10000</span>,</span>
@@ -384,15 +390,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> model.fit(X_train, y_train)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>And here is the error rate. You should see that it is a lot smaller than the models we built previously.</p>
-<div id="0d2fda30" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="9">
+<div id="b64fcfad" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>y_pred_lreg <span class="op">=</span> model.predict(X_test)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="op">-</span> accuracy_score(y_test, y_pred_lreg)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
-<pre><code>0.04590163934426228</code></pre>
+<pre><code>0.06557377049180324</code></pre>
 </div>
 </div>
 <p>And we see that the confusion matrix shows that only a few of the images are mis-classified.</p>
-<div id="58d6e2de" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="10">
+<div id="dc107b27" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>ConfusionMatrixDisplay.from_predictions(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    y_test,</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    y_pred_lreg,</span>
@@ -408,7 +414,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>As before, we can explore the data by computing all of the probabilities from the model:</p>
-<div id="fa470450" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="11">
+<div id="9029c222" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> pd.DataFrame(model.predict_proba(X))</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>pred.columns <span class="op">=</span> model.classes_</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>pred[<span class="st">'path'</span>] <span class="op">=</span> df[<span class="st">'path'</span>] </span>
@@ -437,60 +443,60 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">0</td>
-<td>0.988610</td>
-<td>2.197684e-06</td>
-<td>0.002692</td>
-<td>0.000107</td>
-<td>0.008396</td>
-<td>0.000192</td>
+<td>0.970203</td>
+<td>0.000090</td>
+<td>0.000351</td>
+<td>0.000267</td>
+<td>0.017881</td>
+<td>0.011208</td>
 <td>classroom/image-00032.jpg</td>
 <td>classroom</td>
 <td>classroom</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1</td>
-<td>0.967446</td>
-<td>6.254218e-06</td>
-<td>0.002762</td>
-<td>0.000029</td>
-<td>0.029260</td>
-<td>0.000498</td>
+<td>0.966389</td>
+<td>0.000158</td>
+<td>0.000080</td>
+<td>0.000530</td>
+<td>0.022179</td>
+<td>0.010663</td>
 <td>classroom/image-00033.jpg</td>
 <td>classroom</td>
 <td>classroom</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">2</td>
-<td>0.954887</td>
-<td>5.424684e-06</td>
-<td>0.009649</td>
-<td>0.000042</td>
-<td>0.035270</td>
-<td>0.000147</td>
+<td>0.946675</td>
+<td>0.000146</td>
+<td>0.000939</td>
+<td>0.000101</td>
+<td>0.041652</td>
+<td>0.010486</td>
 <td>classroom/image-00034.jpg</td>
 <td>classroom</td>
 <td>classroom</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">3</td>
-<td>0.995464</td>
-<td>8.329557e-07</td>
-<td>0.003075</td>
-<td>0.000026</td>
-<td>0.000803</td>
-<td>0.000631</td>
+<td>0.986725</td>
+<td>0.000052</td>
+<td>0.000280</td>
+<td>0.000265</td>
+<td>0.001889</td>
+<td>0.010789</td>
 <td>classroom/image-00035.jpg</td>
 <td>classroom</td>
 <td>classroom</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">4</td>
-<td>0.892466</td>
-<td>2.275986e-06</td>
-<td>0.009603</td>
-<td>0.000077</td>
-<td>0.097487</td>
-<td>0.000365</td>
+<td>0.937760</td>
+<td>0.000021</td>
+<td>0.000553</td>
+<td>0.000727</td>
+<td>0.050746</td>
+<td>0.010194</td>
 <td>classroom/image-00036.jpg</td>
 <td>classroom</td>
 <td>classroom</td>
@@ -509,60 +515,60 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">1214</td>
-<td>0.013433</td>
-<td>3.568394e-07</td>
-<td>0.003990</td>
-<td>0.000005</td>
-<td>0.013917</td>
-<td>0.968655</td>
+<td>0.000317</td>
+<td>0.000158</td>
+<td>0.000769</td>
+<td>0.000544</td>
+<td>0.006367</td>
+<td>0.991845</td>
 <td>plant/image-01187.jpg</td>
 <td>plant</td>
 <td>plant</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1215</td>
-<td>0.005408</td>
-<td>3.781039e-06</td>
-<td>0.008188</td>
-<td>0.000005</td>
-<td>0.016878</td>
-<td>0.969517</td>
+<td>0.000054</td>
+<td>0.000291</td>
+<td>0.000434</td>
+<td>0.000237</td>
+<td>0.048723</td>
+<td>0.950261</td>
 <td>plant/image-01188.jpg</td>
 <td>plant</td>
 <td>plant</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">1216</td>
-<td>0.004447</td>
-<td>2.388738e-05</td>
-<td>0.001820</td>
-<td>0.000102</td>
-<td>0.043735</td>
-<td>0.949873</td>
+<td>0.000200</td>
+<td>0.000311</td>
+<td>0.000235</td>
+<td>0.001297</td>
+<td>0.085960</td>
+<td>0.911997</td>
 <td>plant/image-01189.jpg</td>
 <td>plant</td>
 <td>plant</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">1217</td>
-<td>0.012321</td>
-<td>1.526117e-06</td>
-<td>0.000718</td>
-<td>0.000347</td>
-<td>0.117854</td>
-<td>0.868758</td>
+<td>0.000991</td>
+<td>0.000093</td>
+<td>0.000068</td>
+<td>0.000641</td>
+<td>0.289711</td>
+<td>0.708495</td>
 <td>plant/image-01190.jpg</td>
 <td>plant</td>
 <td>plant</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">1218</td>
-<td>0.037685</td>
-<td>4.175522e-07</td>
-<td>0.001412</td>
-<td>0.000375</td>
-<td>0.013019</td>
-<td>0.947508</td>
+<td>0.005270</td>
+<td>0.000095</td>
+<td>0.000376</td>
+<td>0.004025</td>
+<td>0.024837</td>
+<td>0.965397</td>
 <td>plant/image-01191.jpg</td>
 <td>plant</td>
 <td>plant</td>
@@ -575,7 +581,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>And then looking at the mis-classified images.</p>
-<div id="8d954432" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="12">
+<div id="3325bf45" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> pred.query(<span class="st">"label != pred"</span>).sort_values(<span class="st">"dog"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>show_images(temp[<span class="st">"path"</span>], temp[<span class="st">"dog"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
@@ -591,11 +597,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="zero-shot" class="level2">
 <h2 class="anchored" data-anchor-id="zero-shot">2. Zero-shot</h2>
 <p>As we saw in the notes, we can also prooduce a zero-shot model to categorize the images without any labeled data. Let’s read in the SigLIP Embedder, which can do both text and image embeddings:</p>
-<div id="5f1758b2" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="13">
+<div id="04ae515a" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>siglip <span class="op">=</span> SigLIPEmbedder()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>We will cycle through all of the images and compute the model embeddings. This again may take a few minutes, so be patient.</p>
-<div id="082fcb4f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="14">
+<div id="09805569" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> []</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> df[<span class="st">'path'</span>].values:</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    Z.append(siglip.embed_image(<span class="st">"images/"</span> <span class="op">+</span> p))</span>
@@ -603,7 +609,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> np.vstack(Z)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>STOP! Are you just quickly running all of the code without reading it? This is a good place to stop because the chunk below has a lot of fun possible things that you can do with it. Run the default to see the images closest to the phrase “A photo of a really cute dog”. But then change it around. Search for generic things, specific things, things that are not even in the data. How well does this model work?</p>
-<div id="3788e370" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="15">
+<div id="33c8590c" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>sim_score <span class="op">=</span> []</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>txt_vec <span class="op">=</span> siglip.embed_text(<span class="st">"A photo of a really cute dog"</span>)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> idx, p <span class="kw">in</span> <span class="bu">enumerate</span>(df[<span class="st">"path"</span>]):</span>
@@ -621,7 +627,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>As we did in the notes, let’s use an embedding of the word “plant” and then store all of the similarity scores in our dataset:</p>
-<div id="18821233" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="16">
+<div id="0f704001" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>sim_score <span class="op">=</span> []</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>txt_vec <span class="op">=</span> siglip.embed_text(<span class="st">"plant"</span>)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> idx, p <span class="kw">in</span> <span class="bu">enumerate</span>(df[<span class="st">"path"</span>]):</span>
@@ -630,7 +636,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"sim_score"</span>] <span class="op">=</span> sim_score</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Plotting these relative to the labels, we see that the scores are clearly related (but not perfectly so) to the labels:</p>
-<div id="0c2486f2" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="17">
+<div id="b63b0efd" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="17">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  ggplot(df, aes(<span class="st">"sim_score"</span>, <span class="st">"label"</span>))</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">+</span> geom_point()</span>
@@ -644,7 +650,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, let’s cycle through all of the labels to get the best prediction using the zero-shot model.</p>
-<div id="64522c3e" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="18">
+<div id="b3308e04" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="18">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> <span class="bu">list</span>(<span class="bu">set</span>(df[<span class="st">'label'</span>].values))</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>label_emb <span class="op">=</span> []</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> idx, lab <span class="kw">in</span> <span class="bu">enumerate</span>(labels):</span>
@@ -667,14 +673,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> df[<span class="st">'label'</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Using these predictions, we can compute the error rate:</p>
-<div id="cab0f156" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="19">
+<div id="07f29e5f" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="19">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="op">-</span> accuracy_score(y, label_pred)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="18">
 <pre><code>0.12715340442986056</code></pre>
 </div>
 </div>
 <p>And a confusion matrix:</p>
-<div id="cecdd4e9" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="20">
+<div id="a24cdbfa" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="20">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>ConfusionMatrixDisplay.from_predictions(</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    y,</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    label_pred,</span>
@@ -693,18 +699,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="bonus-unsupervised-visualization" class="level2">
 <h2 class="anchored" data-anchor-id="bonus-unsupervised-visualization">3. Bonus: Unsupervised Visualization</h2>
 <p>Let’s do a quick example of some unsupervised learning to round out the week. The sklearn module has great support for unsupervised learning and we can load on the models that will be great for this dataset called <code>TSNE</code> using the following:</p>
-<div id="2641f645" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="21">
+<div id="b87521a7" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="21">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.manifold <span class="im">import</span> TSNE</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>The t-SNE model is part of a large class of algorithms that focus on a task called <em>dimensionality reduction</em>. The goal is take a dataset that have a of columns and create a small set of new features that represent certain structures in the larger dataset. The embedding that we did above with the ViT model is actually itself a form of dimensionality reduction, though it was trained in a supervised way. We can use t-SNE to take the matrix Z and generate a new representation of the data in just two dimensions. This new version will lose much of the rich information in the original, but it works by attempting to preserve which points are closest to which other points. Here is how it works:</p>
-<div id="f1cdc775" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="22">
+<div id="39455860" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="22">
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> TSNE(n_components<span class="op">=</span><span class="dv">2</span>, init<span class="op">=</span><span class="st">"random"</span>, learning_rate<span class="op">=</span><span class="st">"auto"</span>)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>df_tsne <span class="op">=</span> model.fit_transform(Z)</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"tsne1"</span>] <span class="op">=</span> df_tsne[:, <span class="dv">0</span>]</span>
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"tsne2"</span>] <span class="op">=</span> df_tsne[:, <span class="dv">1</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>There are many applications of dimensionality reduction, but one particularly imporant one that helps add some depth to our task above is visualization. Now that we have the images represented as only two dimensions, we can easily plot the relationships implied by the ViT model:</p>
-<div id="f2bd55dc" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="23">
+<div id="77655316" class="cell" data-tags="[&quot;noclear&quot;]" data-execution_count="23">
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  ggplot(df, aes(<span class="st">"tsne1"</span>, <span class="st">"tsne2"</span>))</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">+</span> geom_point(aes(color<span class="op">=</span><span class="st">'label'</span>))</span>

@@ -44,6 +44,8 @@ website:
         text: notebook14a.qmd
       - file: notebook16a.qmd
         text: notebook16a.qmd
+      - file: exam04.qmd
+        text: exam04.qmd
 
 format:
   html:
